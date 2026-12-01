@@ -1,0 +1,19 @@
+grid-rows: 4
+grid-columns: 2
+horizontal-gap: 80
+vertical-gap: 70
+
+capp: "client process"
+ckern: "client kernel"
+gap: "" {style.opacity: 0}
+nat: "NAT router:\nforgets idle flows"
+relay: "proxy process:\nrelays bytes"
+pkern: "proxy kernel"
+sapp: "server process"
+skern: "server kernel"
+
+capp -> relay: "heartbeat"
+relay -> sapp: "heartbeat"
+ckern -> nat: "probe"
+nat -> pkern: "probe"
+pkern -> skern: "its own probes"
