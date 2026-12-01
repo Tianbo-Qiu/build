@@ -34,7 +34,7 @@ The signals behind the common codes, with their numbers on x86 and ARM from sign
 - SIGKILL, like SIGSTOP, can't be caught, blocked, or ignored. So SIGTERM is a request a process can act on, and SIGKILL is not.
 - A few signals have other numbers on some architectures, but SIGKILL is 9 and SIGTERM is 15 everywhere.
 - A container's main process is PID 1 in its own PID namespace, and PID 1 gets special treatment. The kernel delivers a signal to it only if it installed a handler for that signal. Processes in an ancestor namespace, such as the container runtime, can still force SIGKILL.
-- So a container whose main process doesn't handle SIGTERM ignores the stop signal. `sleep 1000` as PID 1 ignored SIGTERM, and `docker stop` took 10.2 s: it waited its 10-second default, then sent SIGKILL, and the container exited with 137. With `docker run --init`, a small init process (tini) is PID 1 and passes SIGTERM on; `sleep` died at once, and the container exited with 143.
+- So a container whose main process doesn't handle SIGTERM ignores the stop signal. `sleep 1000` as PID 1 ignored SIGTERM, and `docker stop` took 10.2 s: it waited its 10-second default, then sent SIGKILL, and the container exited with 137. With `docker run --init`, a small init process (tini) is PID 1 and passes SIGTERM on; `sleep` died at once, and the container exited with 143. A Dockerfile's shell form can put a [shell]({{< ref "shell" >}}) in the same place, between the stop signal and the app.
 - Inside the container, even root couldn't stop PID 1: bash as PID 1 survived both SIGTERM and SIGKILL sent from another process in the container.
 
 ## Common codes
