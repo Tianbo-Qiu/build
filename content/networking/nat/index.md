@@ -5,6 +5,8 @@ date = '2026-11-20T18:23:56Z'
 
 Network address translation (NAT) is a router rewriting the addresses in packets as they pass through it, and remembering each rewrite so it can undo it on the replies. Its common job is letting many hosts with private addresses share one public IPv4 address. A private address, such as `192.168.50.10`, isn't routed on the internet, so a server could receive a packet from it but couldn't reply. The alternative, a public address for every host, ran out with IPv4; IPv6 has enough to make it possible again.
 
+Routing decides where a packet goes; NAT changes what the packet says about where it came from or where it's going. Each translation is three steps: rewrite the packet on the way through, remember the rewrite in a table, and undo it on the replies. The connection itself stays one connection from end to end.
+
 NAT has these parts:
 
 - Source NAT (SNAT): rewrite the source of outgoing packets to the router's address. Masquerade is source NAT to whatever address the outgoing interface has.
@@ -12,13 +14,29 @@ NAT has these parts:
 - Destination NAT (DNAT): rewrite the destination of incoming packets, as in port forwarding, Docker's `-p`, and Kubernetes Services.
 - Connection tracking: a table of every flow through the router, with its original and translated addresses, which reverses the rewrite on replies.
 
-![Outbound NAT. laptop at 192.168.50.10 and laptop2 at 192.168.50.11 both connect from port 40002 to the router, which has 192.168.50.254 at home and 203.0.113.2 outside. The router forwards both connections to server at 203.0.113.80, one from 203.0.113.2:40002 and one from 203.0.113.2:20358, a new port, since both can't use 40002.](outbound.svg)
+![Source NAT, a request and its reply, as packets before and after the router. The laptop, 192.168.50.10, sends from port 59784 to the server, 203.0.113.80 port 80. The router changes the source address to its outside address, 203.0.113.2, and keeps the port. Conntrack remembers 192.168.50.10:59784 as 203.0.113.2:59784. The reply arrives addressed to 203.0.113.2:59784, and the router changes the destination back to 192.168.50.10:59784.](snat.svg)
+
+In each diagram on this page, the part of a packet the router rewrites is in blue, and the line above the packets says what changed. The addresses are the lab's.
 
 The lab is a router container with two networks. Outside is a Docker network, `203.0.113.0/24`, a range reserved for documentation, holding the router at `203.0.113.2` and a server at `203.0.113.80`. Inside, on a bridge in the router's own network namespace, two network namespaces stand in for laptops at `192.168.50.10` and `.11`, routed through the router at `192.168.50.254`. The router runs Linux nftables and conntrack-tools. A web page on the server, and one on the laptop, printed the address each request came from.
 
 ## Without NAT
 
 With forwarding on but no NAT rule, the laptop's request to the server timed out. A capture on the server showed the SYN arrive from `192.168.50.10`, and the server answered nothing: it had no route to `192.168.50.0/24`, so `ip route get 192.168.50.10` returned `Network unreachable`. On the internet, a router would usually drop a packet from a private address before it got that far.
+
+## Where NAT fits
+
+NAT sits in a router next to other jobs that are easy to mix up with it:
+
+| Job | Decides or changes | The connection |
+|---|---|---|
+| Routing | Picks the next hop from the destination address; changes only the TTL and the link-layer header | Untouched |
+| NAT | Rewrites the source or destination address and port, and remembers it | One connection, end to end |
+| Firewall | Accepts or drops packets; changes nothing | Untouched, or cut off |
+| Proxy | Ends the client's connection and opens its own to the server | Two connections |
+
+- The server behind NAT talks to the client's connection, rewritten. Behind a proxy, it talks to the proxy's own connection, so TCP keepalive probes, for example, stop at the proxy, as the [keepalive]({{< ref "/networking/keepalive" >}}) page measured.
+- NAT is often taken for a firewall, because inbound packets with no table entry have nowhere to go. That blocking is a side effect of having no mapping; a firewall rule is what drops traffic on purpose.
 
 ## Source NAT
 
@@ -56,12 +74,9 @@ tcp 6 119 TIME_WAIT src=192.168.50.10 dst=203.0.113.80 sport=59784 dport=80
 
 ## Port translation
 
-Both laptops connected to the server from the same port, 40002, at the same time. The server saw `203.0.113.2:40002` for one and `203.0.113.2:20358` for the other. The router keeps a port when it's free and picks another when the public address and port are already taken for that destination:
+Both laptops connected to the server from the same port, 40002, at the same time. The router keeps a port when it's free and picks another when the public address and port are already taken for that destination:
 
-| Laptop | Sent from | Server saw |
-|---|---|---|
-| laptop2, `192.168.50.11` | `:40002` | `203.0.113.2:40002` |
-| laptop, `192.168.50.10` | `:40002` | `203.0.113.2:20358` |
+![Port translation. laptop2, 192.168.50.11, and laptop, 192.168.50.10, both connect from port 40002 to the server, 203.0.113.80 port 80. laptop2 goes first; its port is free, so only the source address changes, to 203.0.113.2:40002. For laptop, port 40002 is taken, so the router changes the port too, to 203.0.113.2:20358.](ports.svg)
 
 A connection is unique by its addresses and ports together, so one public address can carry about 64,000 connections to each server address and port, and far more in total.
 
@@ -82,6 +97,19 @@ chain prerouting {
 - `dnat to 192.168.50.10:80` rewrites the destination address and port.
 
 The server's request to `203.0.113.2:8080` then reached the laptop's page, which answered `you are 203.0.113.80:45920`: with destination NAT alone, the inside host sees the real client. conntrack recorded `src=203.0.113.80 dst=203.0.113.2 dport=8080` and the expected reply `src=192.168.50.10 sport=80`.
+
+![Destination NAT, port forwarding, as packets before and after the router. The server, 203.0.113.80, connects from port 45920 to the router, 203.0.113.2 port 8080. The router changes the destination to the laptop, 192.168.50.10 port 80, and keeps the source. Conntrack remembers 203.0.113.2:8080 as 192.168.50.10:80. The laptop replies from port 80, and the router changes the reply's source back to 203.0.113.2:8080.](dnat.svg)
+
+The two kinds side by side:
+
+| | Source NAT | Destination NAT |
+|---|---|---|
+| Rewrites on the first packet | Source | Destination |
+| Rewrites on replies | Destination | Source |
+| Connection started by | A host inside | A host outside |
+| nftables hook | `postrouting`, after routing | `prerouting`, before routing |
+| The other end sees | The router's address | Its real peer, the client |
+| Examples | Home routers, Docker containers going out | Port forwarding, `docker run -p`, Kubernetes Services |
 
 ## Timeouts and the table
 

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 588" width="960" height="588" role="img" aria-label="Destination NAT, port forwarding. The server, 203.0.113.80, connects from port 45920 to the router, 203.0.113.2 port 8080. The router changes the destination to the laptop, 192.168.50.10 port 80, and keeps the source, so the laptop sees the real client. The laptop replies from port 80, and the router changes the reply source back to 203.0.113.2:8080.">
+<style>
+.ink{fill:#222} .muted{fill:#666} .new{fill:#0645ad;font-weight:700}
+.box{fill:none;stroke:#222;stroke-width:2} .pkt{fill:#f6f6f6;stroke:#999;stroke-width:2}
+.mem{fill:none;stroke:#999;stroke-width:2;stroke-dasharray:8 6} .arrow{stroke:#222;stroke-width:2.5;fill:none} .head{fill:#222}
+text{font-family:"Libre Franklin",-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:24px}
+.mono{font-family:"JetBrains Mono",Menlo,Consolas,monospace;font-size:23px} .addr{font-family:"JetBrains Mono",Menlo,Consolas,monospace;font-size:20px} .name{font-weight:600}
+@media (prefers-color-scheme: dark){.ink{fill:#ddd}.muted{fill:#aaa}.new{fill:#8ab4f8}.box{stroke:#ddd}.pkt{fill:#1a1a1a;stroke:#666}.mem{stroke:#777}.arrow{stroke:#ddd}.head{fill:#ddd}}
+</style>
+<rect class="box" x="20" y="20" width="280" height="118" rx="10"/>
+<text class="ink name" x="160" y="60" text-anchor="middle">server</text>
+<text class="muted addr" x="160" y="94" text-anchor="middle">203.0.113.80</text>
+<rect class="box" x="340" y="20" width="280" height="118" rx="10"/>
+<text class="ink name" x="480" y="60" text-anchor="middle">router</text>
+<text class="muted addr" x="480" y="94" text-anchor="middle">192.168.50.254 inside</text>
+<text class="muted addr" x="480" y="124" text-anchor="middle">203.0.113.2 outside</text>
+<rect class="box" x="660" y="20" width="280" height="118" rx="10"/>
+<text class="ink name" x="800" y="60" text-anchor="middle">laptop</text>
+<text class="muted addr" x="800" y="94" text-anchor="middle">192.168.50.10</text>
+<text class="muted" x="20" y="194" xml:space="preserve"><tspan class="ink">Request: the router changes the destination address and port</tspan></text>
+<rect class="pkt" x="20" y="212" width="400" height="102" rx="8"/>
+<text class="mono" x="42" y="254" xml:space="preserve"><tspan class="ink">src 203.0.113.80:45920</tspan></text>
+<text class="mono" x="42" y="290" xml:space="preserve"><tspan class="ink">dst 203.0.113.2:8080</tspan></text>
+<rect class="pkt" x="540" y="212" width="400" height="102" rx="8"/>
+<text class="mono" x="562" y="254" xml:space="preserve"><tspan class="ink">src 203.0.113.80:45920</tspan></text>
+<text class="mono" x="562" y="290" xml:space="preserve"><tspan class="ink">dst </tspan><tspan class="new">192.168.50.10:80</tspan></text>
+<line class="arrow" x1="430" y1="263.0" x2="518" y2="263.0"/><path class="head" d="M530 263.0 L514 254.0 L514 272.0 Z"/>
+<rect class="mem" x="100" y="338" width="760" height="56" rx="8"/>
+<text class="mono" x="480" text-anchor="middle" y="375" xml:space="preserve"><tspan class="ink">conntrack: 203.0.113.2:8080 = 192.168.50.10:80</tspan></text>
+<text class="muted" x="20" y="444" xml:space="preserve"><tspan class="ink">Reply: the router changes the source back</tspan></text>
+<rect class="pkt" x="20" y="462" width="400" height="102" rx="8"/>
+<text class="mono" x="42" y="504" xml:space="preserve"><tspan class="ink">src </tspan><tspan class="new">203.0.113.2:8080</tspan></text>
+<text class="mono" x="42" y="540" xml:space="preserve"><tspan class="ink">dst 203.0.113.80:45920</tspan></text>
+<rect class="pkt" x="540" y="462" width="400" height="102" rx="8"/>
+<text class="mono" x="562" y="504" xml:space="preserve"><tspan class="ink">src 192.168.50.10:80</tspan></text>
+<text class="mono" x="562" y="540" xml:space="preserve"><tspan class="ink">dst 203.0.113.80:45920</tspan></text>
+<line class="arrow" x1="530" y1="513.0" x2="442" y2="513.0"/><path class="head" d="M430 513.0 L446 504.0 L446 522.0 Z"/>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 508" width="960" height="508" role="img" aria-label="Port translation. laptop2, 192.168.50.11, and laptop, 192.168.50.10, both connect from port 40002 to the server, 203.0.113.80 port 80, at the same time. The router gives laptop2 203.0.113.2:40002, keeping its port, and gives laptop 203.0.113.2:20358, a new port, because 40002 is already taken for that server.">
+<style>
+.ink{fill:#222} .muted{fill:#666} .new{fill:#0645ad;font-weight:700}
+.box{fill:none;stroke:#222;stroke-width:2} .pkt{fill:#f6f6f6;stroke:#999;stroke-width:2}
+.mem{fill:none;stroke:#999;stroke-width:2;stroke-dasharray:8 6} .arrow{stroke:#222;stroke-width:2.5;fill:none} .head{fill:#222}
+text{font-family:"Libre Franklin",-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:24px}
+.mono{font-family:"JetBrains Mono",Menlo,Consolas,monospace;font-size:23px} .addr{font-family:"JetBrains Mono",Menlo,Consolas,monospace;font-size:20px} .name{font-weight:600}
+@media (prefers-color-scheme: dark){.ink{fill:#ddd}.muted{fill:#aaa}.new{fill:#8ab4f8}.box{stroke:#ddd}.pkt{fill:#1a1a1a;stroke:#666}.mem{stroke:#777}.arrow{stroke:#ddd}.head{fill:#ddd}}
+</style>
+<rect class="box" x="20" y="20" width="280" height="118" rx="10"/>
+<text class="ink name" x="160" y="60" text-anchor="middle">laptops</text>
+<text class="muted addr" x="160" y="94" text-anchor="middle">laptop2 192.168.50.11</text>
+<text class="muted addr" x="160" y="124" text-anchor="middle">laptop 192.168.50.10</text>
+<rect class="box" x="340" y="20" width="280" height="118" rx="10"/>
+<text class="ink name" x="480" y="60" text-anchor="middle">router</text>
+<text class="muted addr" x="480" y="94" text-anchor="middle">192.168.50.254 inside</text>
+<text class="muted addr" x="480" y="124" text-anchor="middle">203.0.113.2 outside</text>
+<rect class="box" x="660" y="20" width="280" height="118" rx="10"/>
+<text class="ink name" x="800" y="60" text-anchor="middle">server</text>
+<text class="muted addr" x="800" y="94" text-anchor="middle">203.0.113.80</text>
+<text class="muted" x="20" y="194" xml:space="preserve"><tspan class="ink">laptop2 first: its port is free, so only the address changes</tspan></text>
+<rect class="pkt" x="20" y="212" width="400" height="102" rx="8"/>
+<text class="mono" x="42" y="254" xml:space="preserve"><tspan class="ink">src 192.168.50.11:40002</tspan></text>
+<text class="mono" x="42" y="290" xml:space="preserve"><tspan class="ink">dst 203.0.113.80:80</tspan></text>
+<rect class="pkt" x="540" y="212" width="400" height="102" rx="8"/>
+<text class="mono" x="562" y="254" xml:space="preserve"><tspan class="ink">src </tspan><tspan class="new">203.0.113.2</tspan><tspan class="ink">:40002</tspan></text>
+<text class="mono" x="562" y="290" xml:space="preserve"><tspan class="ink">dst 203.0.113.80:80</tspan></text>
+<line class="arrow" x1="430" y1="263.0" x2="518" y2="263.0"/><path class="head" d="M530 263.0 L514 254.0 L514 272.0 Z"/>
+<text class="muted" x="20" y="364" xml:space="preserve"><tspan class="ink">laptop next: port 40002 is taken, so the port changes too</tspan></text>
+<rect class="pkt" x="20" y="382" width="400" height="102" rx="8"/>
+<text class="mono" x="42" y="424" xml:space="preserve"><tspan class="ink">src 192.168.50.10:40002</tspan></text>
+<text class="mono" x="42" y="460" xml:space="preserve"><tspan class="ink">dst 203.0.113.80:80</tspan></text>
+<rect class="pkt" x="540" y="382" width="400" height="102" rx="8"/>
+<text class="mono" x="562" y="424" xml:space="preserve"><tspan class="ink">src </tspan><tspan class="new">203.0.113.2:20358</tspan></text>
+<text class="mono" x="562" y="460" xml:space="preserve"><tspan class="ink">dst 203.0.113.80:80</tspan></text>
+<line class="arrow" x1="430" y1="433.0" x2="518" y2="433.0"/><path class="head" d="M530 433.0 L514 424.0 L514 442.0 Z"/>
+</svg>
