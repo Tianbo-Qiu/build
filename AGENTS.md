@@ -25,7 +25,7 @@ Style:
 Accuracy:
 
 - Check every claim against a primary source (man pages, official docs, specs).
-- Prefer precise words: "process", not "program"; "instance", not "copy" when it isn't one.
+- Prefer precise words: "process", not "program"; "instance", not "copy" when it isn't one; "connection", not "session", for TCP. A session belongs to a layer above, such as a TLS session or a login, and can span several connections.
 - Don't overgeneralize. If a detail holds only by default or only in one case, say so.
 
 To show a short definition of a term on hover, tap, or keyboard focus, add it to `data/glossary.toml` and write `{{< term kubelet >}}` in the note, or `{{< term kubelet "Kubelet" >}}` to show different text. Mark only terms the note relies on but doesn't explain, and only where the term first appears. Glossary definitions follow the same accuracy rules as notes. Every entry is also listed on the Glossary page (`/glossary/`, `layouts/glossary.html`), sorted by name, each with its own anchor such as `/glossary/#kubelet`. Keep a definition to one or two sentences; a term that needs more gets a note, and the entry's `note` field links to it.
