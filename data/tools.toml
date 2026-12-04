@@ -100,6 +100,16 @@ desc = 'A static search library that indexes a built website and runs searches i
 site = 'https://pagefind.app'
 source = 'https://github.com/Pagefind/pagefind'
 
+[pytorch]
+name = 'PyTorch'
+org = 'PyTorch Foundation'
+org_url = 'https://pytorch.org/foundation/'
+category = 'AI'
+desc = 'A Python library for deep learning, with tensor computation on GPUs and neural networks trained through automatic differentiation.'
+site = 'https://pytorch.org'
+docs = 'https://docs.pytorch.org/docs/stable/'
+source = 'https://github.com/pytorch/pytorch'
+
 [threejs]
 name = 'three.js'
 category = '3D graphics'
