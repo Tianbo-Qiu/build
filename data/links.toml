@@ -19,3 +19,9 @@ name = 'Papers with Code'
 category = 'Catalogs'
 desc = 'A catalog of trending machine-learning papers, with their methods, benchmarks, datasets, and open-source implementations.'
 url = 'https://paperswithcode.co'
+
+[hf-trending-papers]
+name = 'Hugging Face Trending Papers'
+category = 'Catalogs'
+desc = 'A list of trending AI research papers, each with a page that links the models, datasets, and demos built on it; paperswithcode.com now redirects here.'
+url = 'https://huggingface.co/papers/trending'
