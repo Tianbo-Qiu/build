@@ -17,6 +17,7 @@ The lab is four Alpine containers on Linux 6.12. `client` is at `10.70.1.10` and
 |---|---|---|
 | Described as | Connection-oriented | Connectionless |
 | Unit of data | A stream of bytes | A datagram, one per `send()` |
+| Kinds of socket | A listening socket, which accepts connections and carries no data, and a connected socket for each peer | One kind, bound to a port, which receives from any sender |
 | Before the first data | A three-way handshake creates a connection | Nothing; the first datagram carries data |
 | State in the kernel | A connection with each peer: sequence numbers, windows, timers | A socket and its receive queue, nothing per peer |
 | A lost packet | Retransmitted | Gone; the program sees a gap |
@@ -115,6 +116,13 @@ The client's own outgoing queue can drop datagrams too. With its interface limit
 - With the `IP_RECVERR` socket option set, the same run reported the drops: 9,881 calls failed with `ENOBUFS`, and 113 succeeded. 6 calls failed with `ECONNREFUSED`, because nothing listened on the server's port and its port unreachable messages reached the socket.
 - Nothing slows a UDP sender down. A sender that sends faster than the path can carry loses the difference, and RFC 8085 asks protocols on UDP to add their own congestion control.
 
+## One kind of socket
+
+- TCP has two kinds of socket. A listening socket only accepts new connections, and each accepted or dialed connection gets its own socket that carries data to one peer.
+- UDP has one kind. Every UDP socket is bound to a local port, and the kernel puts any datagram that arrives for that port on its queue, whoever sent it.
+- A client's socket is the same kind of thing as a server's. The server's port is known in advance; the client's is picked by the kernel, but any host that learns it can send to it.
+- On an unconnected socket, `recvfrom()` returns each datagram with its sender's address, and only the program can tell a reply from a stranger's datagram. The unconnected socket on port 9031, below, received the datagram from `other` exactly as it received the client's.
+
 ## connect() on a UDP socket
 
 - `connect()` on a UDP socket sends nothing. On the server it returned in 7 µs, and the capture showed no packet. It records a default peer in the socket, and if the socket had no port, it picks one: an unbound client socket got `10.70.1.10:54234`.
@@ -126,7 +134,16 @@ The client's own outgoing queue can drop datagrams too. With its interface limit
 | Client, 10.70.1.10:40001 | Received | Received |
 | `other`, 10.70.2.30 | Not received; the server's kernel answered with ICMP port unreachable | Received |
 
-- A connected socket also receives the ICMP errors for its peer, such as port unreachable, as `ECONNREFUSED` on a later call, as the [ICMP]({{< ref "/networking/icmp" >}}) page shows.
+A connected socket also learns of errors from its peer. A dialed Go socket sent to port 9059, where nothing listened:
+
+| Call | Returned | Why |
+|---|---|---|
+| `Dial` | No error | `connect()` sends nothing, so there's nothing to refuse |
+| First `Write` | No error | The datagram left; the server's kernel answered with ICMP port unreachable a moment later |
+| Second `Write` | `connection refused` | The kernel had matched the ICMP error to the socket and stored `ECONNREFUSED`; the next call reported it |
+
+- The error belongs to an earlier datagram, so it comes back from the call after the one that caused it. The next `Read` reports it the same way. It's reported once and then cleared, so a third call can succeed, as the [ICMP]({{< ref "/networking/icmp" >}}) page shows.
+- An unconnected socket gets no such error by default: Linux passes ICMP errors only to connected sockets unless the program sets `IP_RECVERR`. With it set, the send-side test's unconnected socket got `ECONNREFUSED` 6 times.
 - `ss -uan` listed the connected socket as `ESTAB` and the unconnected one as `UNCONN`. `ESTAB` here means only that the socket has a default peer. The peer's kernel knows nothing about it, and no connection exists.
 - A NAT router or firewall on the path tracks UDP flows by addresses and ports and forgets them after an idle timeout, as the [NAT]({{< ref "/networking/nat" >}}) page shows. That state belongs to the device, not to UDP.
 
@@ -169,8 +186,10 @@ In Go:
 
 - `net.ListenUDP("udp", &net.UDPAddr{Port: 9050})` opened an unconnected socket on `[::]:9050`, which accepts IPv4 and IPv6. `ReadFromUDP` returns one datagram and the sender's address, and `WriteToUDP` sends to any address.
 - `net.DialUDP` calls `connect()`: no packet is sent, and `LocalAddr()` already showed `10.70.1.10:34618`.
+- "Listen" in `net.ListenPacket` and `net.ListenUDP` means only binding a port; it isn't TCP's listening socket. `net.ListenPacket("udp", "127.0.0.1:0")` gives a client socket on a port the kernel picks, and it receives from anyone, like a server's.
+- A socket that talks to one peer, such as a DNS client, gets the kernel's sender check and ICMP errors from `Dial`. A socket that talks to many peers, such as a server or a client querying several servers at once, comes from `ListenPacket`, and the program compares each sender's address itself.
 - `ReadFromUDP` into a 10-byte buffer returned 10 and no error for a 100-byte datagram: the truncation was silent. `ReadMsgUDP` returns the flags, and `MSG_TRUNC` was set.
-- On a dialed socket to a port with no listener, the first `Write` returned no error and the second returned `connection refused`.
+- On a dialed socket to a port with no listener, the first `Write` returned no error and the second returned `connection refused`, as the `connect()` section explains. A socket from `ListenPacket` never sees that error.
 - A `Write` of 70,000 bytes returned `message too long`.
 - `SetReadBuffer(4 << 20)` returned no error, but `SO_RCVBUF` became 425,984: the kernel's cap applied without a word.
 - `SetReadDeadline` makes a read return a timeout error, the program's own timer for resending a request that got no answer.
