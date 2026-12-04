@@ -13,3 +13,9 @@ name = 'CNCF Landscape'
 category = 'Catalogs'
 desc = 'A map of projects and products in the cloud native space, grouped by category.'
 url = 'https://landscape.cncf.io'
+
+[papers-with-code]
+name = 'Papers with Code'
+category = 'Catalogs'
+desc = 'A catalog of trending machine-learning papers, with their methods, benchmarks, datasets, and open-source implementations.'
+url = 'https://paperswithcode.co'

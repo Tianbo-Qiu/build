@@ -42,6 +42,13 @@ desc = 'A web UI for Kubernetes clusters, extensible with plugins, that runs in 
 site = 'https://headlamp.dev'
 source = 'https://github.com/kubernetes-sigs/headlamp'
 
+[huggingface]
+name = 'Hugging Face'
+category = 'AI'
+desc = 'A platform that hosts machine-learning models, datasets, and demo apps, each in a Git repository, along with open-source libraries such as Transformers.'
+site = 'https://huggingface.co'
+docs = 'https://huggingface.co/docs/hub'
+
 [hugo]
 name = 'Hugo'
 category = 'Static site generators'
