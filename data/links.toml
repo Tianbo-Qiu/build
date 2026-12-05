@@ -39,7 +39,7 @@ desc = 'A ranking of language models and apps by the tokens they process each we
 url = 'https://openrouter.ai/rankings'
 
 [arena]
-name = 'Arena (formerly LMArena)'
+name = 'Arena'
 category = 'Leaderboards'
 desc = 'A set of leaderboards built from votes between two anonymous models, whose names are shown only after the vote, for text, code, vision, image, video, and search.'
 url = 'https://arena.ai/leaderboard'
