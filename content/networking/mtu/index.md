@@ -77,7 +77,7 @@ A tunnel wraps each packet in another packet, so the inner packet loses room to 
 | WireGuard | 1,420 | 80, room for an outer IPv6 header; over IPv4 the overhead is 60 |
 
 - The tunnel's MTU is what programs above it see. A host inside a VPN, or a container on a VXLAN overlay, has a path MTU below 1,500 when the physical links under it are 1,500.
-- A tunnel whose MTU is set too high sends outer packets too large for the link under it, and those meet the same fragment-or-drop choice as any other packet.
+- A tunnel whose MTU is set too high sends outer packets too large for the link under it, and those meet the same fragment-or-drop choice as any other packet, as [jumbo frames under a tunnel](#jumbo-frames-under-a-tunnel) shows.
 
 ## Too big: fragment or drop
 
@@ -189,6 +189,8 @@ A path MTU black hole is a path that drops large packets without any ICMP messag
 
 ## Jumbo frames
 
+A jumbo frame is an Ethernet frame that carries more than 1,500 bytes, often 9,000. The Ethernet standard doesn't define them, so devices differ in the largest size they accept, and every host and switch on a link has to be set to match. A link whose ends disagree is a black hole for large packets, as [black holes](#black-holes) shows.
+
 A larger MTU means fewer packets for the same data, and much of the kernel's work is per packet rather than per byte. Client to server over the direct networks, 3 seconds of `iperf3`, the median of three runs:
 
 | Offloads | MTU 1,500 | MTU 9,000 |
@@ -198,6 +200,28 @@ A larger MTU means fewer packets for the same data, and much of the kernel's wor
 
 - With offloads on, the kernel already handled 64 KB at a time, so the MTU made no difference. With offloads off, every 1,500-byte packet went through the stack on its own, and the CPU limited the transfer.
 - These links are virtual, so the numbers show the per-packet cost, not a network card's speed. A jumbo MTU helps only on paths where every link carries jumbo frames; the rest of the path still limits packets to its own MTU.
+
+## Jumbo frames under a tunnel
+
+A tunnel's overhead comes out of the MTU of the hosts inside it. A physical network with jumbo frames leaves room for that overhead, so a VXLAN overlay on it can give its hosts a full 1,500. Two more containers, each on a 9,000-byte network and a 1,500-byte network, ran a VXLAN link with an MTU of 1,500 over each:
+
+| Underlay | 1,472-byte ping with DF, inside the tunnel | On the underlay |
+|---|---|---|
+| MTU 9,000 | Answered | One outer packet of 1,550 bytes |
+| MTU 1,500 | Answered | Two outer fragments, 1,500 and 70 bytes |
+| MTU 1,500, VXLAN `df set` | First ping lost; then `Message too large` at once | The kernel lowered the inner path MTU to 1,450 |
+
+- Created without naming the link under it (`dev eth0`), each VXLAN interface started at 1,500, whatever the underlay. Created with `dev eth0` on the 1,500 link, as in the tunnels section, it started at 1,450.
+- Linux leaves DF clear on VXLAN's outer packets by default, so the inner packet's DF didn't stop the outer packet from being fragmented. The ping worked, but every full-size packet in the tunnel crossed as two fragments.
+- With `df set`, the outer packets carried DF. The first 1,550-byte outer packet didn't fit, so the kernel dropped it and lowered the cached path MTU inside the tunnel: `ip route get` showed `mtu 1450`. After that a 1,422-byte ping fit.
+
+Cloud networks set their own limits:
+
+| Network | Default MTU | Largest MTU | Where larger packets stop |
+|---|---|---|---|
+| AWS EC2 | Not stated; every instance type supports 1,500 | 9,001 on current-generation instance types | 1,500 through an internet gateway, over VPN, and between regions without a transit gateway; 8,500 over inter-region VPC peering |
+| Google Cloud VPC | 1,460 | 8,896, set per VPC network | Google's docs note that the internet generally uses 1,500 |
+| Azure | 1,500 | 9,000 with the Microsoft Azure Network Adapter, 3,900 with Mellanox adapters | Only within the virtual network and directly peered networks in the same region; not through gateways, global peering, or to the internet |
 
 ## The kernel and the program
 
@@ -229,4 +253,4 @@ In Go, the `syscall` package reaches the socket options through `SyscallConn`. A
 
 [IP packets]({{< ref "/networking/ip" >}}) covers fragment fields, [ICMP]({{< ref "/networking/icmp" >}}) the error messages, [TCP]({{< ref "/networking/tcp" >}}) the handshake that carries MSS, and [UDP]({{< ref "/networking/udp" >}}) datagram sizes.
 
-References: [RFC 791: Internet Protocol](https://www.rfc-editor.org/rfc/rfc791), [RFC 8200: IPv6](https://www.rfc-editor.org/rfc/rfc8200), [RFC 1191: Path MTU discovery](https://www.rfc-editor.org/rfc/rfc1191), [RFC 8201: Path MTU discovery for IPv6](https://www.rfc-editor.org/rfc/rfc8201), [RFC 2923: TCP problems with path MTU discovery](https://www.rfc-editor.org/rfc/rfc2923), [RFC 4821: Packetization layer path MTU discovery](https://www.rfc-editor.org/rfc/rfc4821), [RFC 8899: Datagram PLPMTUD](https://www.rfc-editor.org/rfc/rfc8899), [RFC 9293: TCP, maximum segment size](https://www.rfc-editor.org/rfc/rfc9293#section-3.7.1), [RFC 1812: Requirements for IPv4 routers](https://www.rfc-editor.org/rfc/rfc1812), [RFC 2516: PPPoE](https://www.rfc-editor.org/rfc/rfc2516), [RFC 7348: VXLAN](https://www.rfc-editor.org/rfc/rfc7348), [RFC 8926: Geneve](https://www.rfc-editor.org/rfc/rfc8926), [WireGuard protocol](https://www.wireguard.com/protocol/), [RFC 9000: QUIC, datagram size](https://www.rfc-editor.org/rfc/rfc9000#section-14), [ip(7)](https://man7.org/linux/man-pages/man7/ip.7.html), [tcp(7)](https://man7.org/linux/man-pages/man7/tcp.7.html), [Linux IP sysctl](https://docs.kernel.org/networking/ip-sysctl.html), [Linux segmentation offloads](https://docs.kernel.org/networking/segmentation-offloads.html), [iptables-extensions(8), TCPMSS](https://man7.org/linux/man-pages/man8/iptables-extensions.8.html), [tracepath(8)](https://man7.org/linux/man-pages/man8/tracepath.8.html), [Go syscall package](https://pkg.go.dev/syscall)
+References: [RFC 791: Internet Protocol](https://www.rfc-editor.org/rfc/rfc791), [RFC 8200: IPv6](https://www.rfc-editor.org/rfc/rfc8200), [RFC 1191: Path MTU discovery](https://www.rfc-editor.org/rfc/rfc1191), [RFC 8201: Path MTU discovery for IPv6](https://www.rfc-editor.org/rfc/rfc8201), [RFC 2923: TCP problems with path MTU discovery](https://www.rfc-editor.org/rfc/rfc2923), [RFC 4821: Packetization layer path MTU discovery](https://www.rfc-editor.org/rfc/rfc4821), [RFC 8899: Datagram PLPMTUD](https://www.rfc-editor.org/rfc/rfc8899), [RFC 9293: TCP, maximum segment size](https://www.rfc-editor.org/rfc/rfc9293#section-3.7.1), [RFC 1812: Requirements for IPv4 routers](https://www.rfc-editor.org/rfc/rfc1812), [RFC 2516: PPPoE](https://www.rfc-editor.org/rfc/rfc2516), [RFC 7348: VXLAN](https://www.rfc-editor.org/rfc/rfc7348), [RFC 8926: Geneve](https://www.rfc-editor.org/rfc/rfc8926), [WireGuard protocol](https://www.wireguard.com/protocol/), [RFC 9000: QUIC, datagram size](https://www.rfc-editor.org/rfc/rfc9000#section-14), [ip(7)](https://man7.org/linux/man-pages/man7/ip.7.html), [tcp(7)](https://man7.org/linux/man-pages/man7/tcp.7.html), [Linux IP sysctl](https://docs.kernel.org/networking/ip-sysctl.html), [Linux segmentation offloads](https://docs.kernel.org/networking/segmentation-offloads.html), [iptables-extensions(8), TCPMSS](https://man7.org/linux/man-pages/man8/iptables-extensions.8.html), [tracepath(8)](https://man7.org/linux/man-pages/man8/tracepath.8.html), [ip-link(8), VXLAN](https://man7.org/linux/man-pages/man8/ip-link.8.html), [Amazon EC2 network MTU](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/network_mtu.html), [Google Cloud VPC MTU](https://docs.cloud.google.com/vpc/docs/mtu), [Azure VM MTU](https://learn.microsoft.com/en-us/azure/virtual-network/how-to-virtual-machine-mtu), [Go syscall package](https://pkg.go.dev/syscall)
