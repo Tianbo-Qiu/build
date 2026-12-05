@@ -25,3 +25,21 @@ name = 'Hugging Face Trending Papers'
 category = 'Catalogs'
 desc = 'A list of trending AI research papers, each with a page that links the models, datasets, and demos built on it; paperswithcode.com now redirects here.'
 url = 'https://huggingface.co/papers/trending'
+
+[artificial-analysis]
+name = 'Artificial Analysis'
+category = 'Leaderboards'
+desc = 'A set of leaderboards that compare AI models on its own intelligence index, speed, and price, and compare the API providers that serve each model on speed, latency, and price.'
+url = 'https://artificialanalysis.ai'
+
+[openrouter-rankings]
+name = 'OpenRouter Rankings'
+category = 'Leaderboards'
+desc = 'A ranking of language models and apps by the tokens they process each week through OpenRouter, a service that sends requests to many model providers through one API.'
+url = 'https://openrouter.ai/rankings'
+
+[arena]
+name = 'Arena (formerly LMArena)'
+category = 'Leaderboards'
+desc = 'A set of leaderboards built from votes between two anonymous models, whose names are shown only after the vote, for text, code, vision, image, video, and search.'
+url = 'https://arena.ai/leaderboard'
