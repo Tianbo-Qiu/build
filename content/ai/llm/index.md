@@ -181,7 +181,7 @@ A benchmark is a fixed set of tasks with known answers, scored automatically. A 
 | [GPQA](https://arxiv.org/abs/2311.12022) (2023) | 448 graduate-level questions in biology, physics, and chemistry, written so that searching the web doesn't help. |
 | [SWE-bench](https://arxiv.org/abs/2310.06770) (2023) | Fixing 2,294 real issues from 12 Python projects on GitHub, checked by the projects' own tests. |
 | [Humanity's Last Exam](https://arxiv.org/abs/2501.14249) (2025) | 2,500 hard questions from experts in dozens of subjects. |
-| [LMArena](https://arxiv.org/abs/2403.04132) (2023) | Which of two anonymous models' replies people prefer, from crowdsourced votes, turned into a ranking. |
+| [Chatbot Arena](https://arxiv.org/abs/2403.04132) (2023), now Arena | Which of two anonymous models' replies people prefer, from crowdsourced votes, turned into a ranking. |
 
 Benchmarks saturate: once the best models score near the top, a benchmark stops telling them apart, so new, harder ones keep appearing. Questions can also leak into training data, which inflates scores. Some newer benchmarks keep part of their questions private, or use problems written after the models were trained.
 

@@ -11,15 +11,16 @@ org_url = 'https://www.blender.org/about/foundation/'
 category = '3D graphics'
 desc = 'A free and open-source 3D creation suite for modeling, animation, simulation, and rendering, scriptable in Python.'
 site = 'https://www.blender.org'
+docs = 'https://docs.blender.org/manual/en/latest/'
 source = 'https://projects.blender.org/blender/blender'
 
 [d2]
 name = 'D2'
 org = 'Terrastruct'
-org_url = 'https://terrastruct.com'
 category = 'Diagramming'
 desc = 'A diagram scripting language that turns text into diagrams, rendered to SVG by its command-line tool.'
 site = 'https://d2lang.com'
+docs = 'https://d2lang.com/tour/intro'
 source = 'https://github.com/d2lang/d2'
 
 [envoy]
@@ -40,6 +41,7 @@ org_url = 'https://github.com/kubernetes-sigs'
 category = 'Kubernetes'
 desc = 'A web UI for Kubernetes clusters, extensible with plugins, that runs in the cluster or locally as a desktop app.'
 site = 'https://headlamp.dev'
+docs = 'https://headlamp.dev/docs/latest/'
 source = 'https://github.com/kubernetes-sigs/headlamp'
 
 [huggingface]
@@ -48,12 +50,14 @@ category = 'AI'
 desc = 'A platform that hosts machine-learning models, datasets, and demo apps, each in a Git repository, along with open-source libraries such as Transformers.'
 site = 'https://huggingface.co'
 docs = 'https://huggingface.co/docs/hub'
+note = '/ai/llm'
 
 [hugo]
 name = 'Hugo'
 category = 'Static site generators'
 desc = 'A static site generator, written in Go, that builds a website from Markdown content and templates.'
 site = 'https://gohugo.io'
+docs = 'https://gohugo.io/documentation/'
 source = 'https://github.com/gohugoio/hugo'
 
 [kind]
@@ -80,6 +84,7 @@ name = 'Ollama'
 category = 'AI'
 desc = 'A tool for running open-weight language models locally, with one command per model and an HTTP API for programs.'
 site = 'https://ollama.com'
+docs = 'https://docs.ollama.com'
 source = 'https://github.com/ollama/ollama'
 note = '/ai/llm'
 
@@ -98,6 +103,7 @@ name = 'Pagefind'
 category = 'Search'
 desc = 'A static search library that indexes a built website and runs searches in the browser, with no search server.'
 site = 'https://pagefind.app'
+docs = 'https://pagefind.app/docs/'
 source = 'https://github.com/Pagefind/pagefind'
 
 [pytorch]
@@ -115,6 +121,7 @@ name = 'three.js'
 category = '3D graphics'
 desc = 'A JavaScript 3D library that draws scenes in the browser with WebGL or WebGPU.'
 site = 'https://threejs.org'
+docs = 'https://threejs.org/docs/'
 source = 'https://github.com/mrdoob/three.js'
 
 [uv]
