@@ -1,0 +1,13 @@
+grid-rows: 1
+horizontal-gap: 150
+**.style.font-size: 26
+
+client: "client"
+r1: "r1"
+r2: "r2"
+server: "server"
+
+client -> r1: "MTU 1500"
+r1 -> r2: "MTU 1400:\npath MTU"
+r2 -> server: "MTU 1500"
+(* -> *)[*].style.font-size: 24

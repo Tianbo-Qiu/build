@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430" role="img" aria-label="Bytes 4 to 7 of the IPv4 header in three captured packets: identification, 16 bits; a reserved bit; DF; MF; and fragment offset, 13 bits. A TCP segment: identification 0x201b, DF 1, MF 0, offset 0. The first fragment of a 2,000-byte UDP datagram: identification 0xbed3, DF 0, MF 1, offset 0. Its second fragment: identification 0xbed3, DF 0, MF 0, offset 185, which is byte 1,480.">
+<style>
+.ink{fill:#222} .muted{fill:#666} .new{fill:#0645ad}
+.box{fill:none;stroke:#222;stroke-width:2} .pay{fill:none;stroke:#0645ad;stroke-width:2.5}
+text{font-family:"Libre Franklin",-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:24px}
+.num{font-family:"JetBrains Mono",Menlo,Consolas,monospace;font-size:20px} .name{font-weight:600}
+@media (prefers-color-scheme: dark){.ink{fill:#ddd}.muted{fill:#aaa}.new{fill:#8ab4f8}.box{stroke:#ddd}.pay{stroke:#8ab4f8}}
+</style>
+<text class="ink name" x="20" y="36">A TCP segment: DF set, so no router may split it</text>
+<rect class="box" x="20" y="50" width="380" height="74"/>
+<text class="ink" x="210" y="82" text-anchor="middle">Identification</text>
+<text class="muted num" x="210" y="110" text-anchor="middle">0x201b</text>
+<rect class="box" x="400" y="50" width="130" height="74"/>
+<text class="ink" x="465" y="82" text-anchor="middle">reserved</text>
+<text class="muted num" x="465" y="110" text-anchor="middle">0</text>
+<rect class="pay" x="530" y="50" width="70" height="74"/>
+<text class="new" x="565" y="82" text-anchor="middle">DF</text>
+<text class="new num" x="565" y="110" text-anchor="middle">1</text>
+<rect class="box" x="600" y="50" width="70" height="74"/>
+<text class="ink" x="635" y="82" text-anchor="middle">MF</text>
+<text class="muted num" x="635" y="110" text-anchor="middle">0</text>
+<rect class="box" x="670" y="50" width="270" height="74"/>
+<text class="ink" x="805" y="82" text-anchor="middle">Fragment offset</text>
+<text class="muted num" x="805" y="110" text-anchor="middle">0</text>
+<text class="ink name" x="20" y="176">A 2,000-byte UDP datagram, first fragment: MF set, more follow</text>
+<rect class="box" x="20" y="190" width="380" height="74"/>
+<text class="ink" x="210" y="222" text-anchor="middle">Identification</text>
+<text class="muted num" x="210" y="250" text-anchor="middle">0xbed3</text>
+<rect class="box" x="400" y="190" width="130" height="74"/>
+<text class="ink" x="465" y="222" text-anchor="middle">reserved</text>
+<text class="muted num" x="465" y="250" text-anchor="middle">0</text>
+<rect class="box" x="530" y="190" width="70" height="74"/>
+<text class="ink" x="565" y="222" text-anchor="middle">DF</text>
+<text class="muted num" x="565" y="250" text-anchor="middle">0</text>
+<rect class="pay" x="600" y="190" width="70" height="74"/>
+<text class="new" x="635" y="222" text-anchor="middle">MF</text>
+<text class="new num" x="635" y="250" text-anchor="middle">1</text>
+<rect class="box" x="670" y="190" width="270" height="74"/>
+<text class="ink" x="805" y="222" text-anchor="middle">Fragment offset</text>
+<text class="muted num" x="805" y="250" text-anchor="middle">0</text>
+<text class="ink name" x="20" y="316">Its second fragment: offset 185, in 8-byte units, so byte 1,480</text>
+<rect class="box" x="20" y="330" width="380" height="74"/>
+<text class="ink" x="210" y="362" text-anchor="middle">Identification</text>
+<text class="muted num" x="210" y="390" text-anchor="middle">0xbed3</text>
+<rect class="box" x="400" y="330" width="130" height="74"/>
+<text class="ink" x="465" y="362" text-anchor="middle">reserved</text>
+<text class="muted num" x="465" y="390" text-anchor="middle">0</text>
+<rect class="box" x="530" y="330" width="70" height="74"/>
+<text class="ink" x="565" y="362" text-anchor="middle">DF</text>
+<text class="muted num" x="565" y="390" text-anchor="middle">0</text>
+<rect class="box" x="600" y="330" width="70" height="74"/>
+<text class="ink" x="635" y="362" text-anchor="middle">MF</text>
+<text class="muted num" x="635" y="390" text-anchor="middle">0</text>
+<rect class="pay" x="670" y="330" width="270" height="74"/>
+<text class="new" x="805" y="362" text-anchor="middle">Fragment offset</text>
+<text class="new num" x="805" y="390" text-anchor="middle">185</text>
+</svg>

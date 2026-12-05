@@ -260,7 +260,7 @@ def = 'A 16-bit number that names an endpoint inside a host, so that many progra
 
 [mtu]
 name = 'MTU'
-note = '/networking/basics'
+note = '/networking/mtu'
 def = 'Maximum transmission unit: the largest payload one frame on a link can carry, 1,500 bytes on standard Ethernet.'
 
 [nat]

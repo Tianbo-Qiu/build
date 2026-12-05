@@ -1,0 +1,13 @@
+shape: sequence_diagram
+**.style.font-size: 30
+(** -> **)[*].style.font-size: 26
+
+client: "client"
+r1: "r1\nnext link\nMTU 1400"
+server: "server"
+
+client -> server: "SYN, MSS 1460"
+server -> client: "SYN-ACK, MSS 1460"
+client -> r1: "1,500 bytes, DF"
+r1 -> r1: "drops it; a filter\ndrops its ICMP"
+client -> r1: "1,500 bytes again,\nafter 0.2, 0.4, 0.8 s…"
