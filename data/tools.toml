@@ -116,3 +116,12 @@ category = '3D graphics'
 desc = 'A JavaScript 3D library that draws scenes in the browser with WebGL or WebGPU.'
 site = 'https://threejs.org'
 source = 'https://github.com/mrdoob/three.js'
+
+[uv]
+name = 'uv'
+org = 'Astral'
+org_url = 'https://astral.sh'
+category = 'Python'
+desc = 'A Python package and project manager, written in Rust, that installs packages and Python versions, keeps a lockfile and virtual environment per project, and runs scripts and tools.'
+docs = 'https://docs.astral.sh/uv/'
+source = 'https://github.com/astral-sh/uv'
