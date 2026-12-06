@@ -3,7 +3,7 @@ title = 'Keepalive'
 date = '2026-12-01T05:40:47Z'
 +++
 
-A keepalive is a small message sent on an idle connection to check that the other end is still there, or to keep devices on the path from forgetting the connection. An idle TCP connection sends nothing at all. If the peer loses power or its network, no FIN or RST arrives, and the connection looks open forever. If a NAT router or firewall drops the connection's state after an idle timeout, the next packet is dropped or reset. Keepalives turn both into errors on a known schedule.
+A keepalive is a small message sent on an idle connection to check that the other end is still there, or to keep devices on the path from forgetting the connection. An idle {{< term tcp >}} connection sends nothing at all. If the peer loses power or its network, no FIN or RST arrives, and the connection looks open forever. If a {{< term nat >}} router or firewall drops the connection's state after an idle timeout, the next packet is dropped or reset. Keepalives turn both into errors on a known schedule.
 
 Keepalive happens at two levels:
 
@@ -13,7 +13,7 @@ Keepalive happens at two levels:
 
 ![Four rows, processes on the left and kernels on the right: client, then a NAT router that forgets idle flows, then a proxy, then the server. Heartbeat arrows run from the client process to the proxy process, which relays bytes, and on to the server process, so a heartbeat reaches the server. Probe arrows run from the client kernel through the NAT router and end at the proxy kernel, which sends its own probes to the server kernel.](paths.svg)
 
-The lab is three Alpine containers on Linux 6.12: `client` at `10.60.1.10`, `router` with an address on each network, `10.60.1.254` and `10.60.2.254`, and `server` at `10.60.2.20`. A Python server on port 9000 answers `ping` with `pong`, and a Python client sets the keepalive options per run. `tcpdump` captured on the client and server, `iptables` on the router dropped or tracked traffic, and `conntrack` showed the router's table.
+The lab is three Alpine containers on Linux 6.12: `client` at `10.60.1.10`, `router` with an address on each network, `10.60.1.254` and `10.60.2.254`, and `server` at `10.60.2.20`. A Python server on {{< term port >}} 9000 answers `ping` with `pong`, and a Python client sets the keepalive options per run. `tcpdump` captured on the client and server, `iptables` on the router dropped or tracked traffic, and `conntrack` showed the router's table.
 
 ## The kernel and the program
 

@@ -3,7 +3,7 @@ title = 'Networking basics'
 date = '2026-11-15T17:25:56Z'
 +++
 
-A computer network is a set of nodes, such as computers, phones, and routers, that exchange data over shared links. Every network has a shape, the topology; two measures of speed, bandwidth and latency; and a stack of layers that each solve one part of moving data. Each layer wraps the data from the layer above in its own header, so a program sends bytes and the layers below turn them into frames on a wire.
+A computer network is a set of nodes, such as computers, phones, and routers, that exchange data over shared links. Every network has a shape, the topology; two measures of speed, {{< term bandwidth >}} and {{< term latency >}}; and a stack of layers that each solve one part of moving data. Each layer wraps the data from the layer above in its own header, so a program sends bytes and the layers below turn them into frames on a wire.
 
 ## Topology
 
@@ -24,7 +24,7 @@ A topology is the pattern of links between nodes. It decides what each link cost
 - Bandwidth: how much data a link can carry per second, in bits per second (Mbit/s, Gbit/s).
 - Throughput: how much data actually arrives per second, which is at most the bandwidth.
 - Latency: how long one piece of data takes to get from sender to receiver. It adds up from propagation (distance at the speed of the signal, about 200,000 km/s in fiber), transmission (putting the bits on the wire), queuing in busy routers, and processing.
-- Round-trip time (RTT): latency there and back, which is what `ping` reports. Every request that waits for a reply costs at least one RTT.
+- Round-trip time ({{< term rtt >}}): latency there and back, which is what `ping` reports. Every request that waits for a reply costs at least one RTT.
 - Jitter: how much latency varies from one packet to the next.
 
 Bandwidth decides how long large transfers take; latency decides how long small ones take. More bandwidth doesn't lower latency. Two containers on one host, with the server's traffic shaped by Linux's `tc netem`, fetched files over HTTP, each on a new {{< term tcp TCP >}} connection:
@@ -47,7 +47,7 @@ Programs on high-latency links send fewer round trips: they reuse connections, b
 
 A layer is one part of the job of moving data, with a defined service to the layer above. Each layer uses only the one below and doesn't depend on how it works, so Wi-Fi can replace Ethernet without changing TCP, and HTTP runs over any network IP runs over.
 
-The OSI (Open Systems Interconnection) reference model, ISO/IEC 7498-1, has seven layers. It's a vocabulary more than a protocol suite: "layer 2" and "layer 7" in everyday use come from it.
+The {{< term osi-model "OSI (Open Systems Interconnection) reference model" >}}, ISO/IEC 7498-1, has seven layers. It's a vocabulary more than a protocol suite: "layer 2" and "layer 7" in everyday use come from it.
 
 | # | OSI layer | Job | Examples |
 |---|---|---|---|
@@ -64,8 +64,8 @@ The internet uses the TCP/IP model, described in RFC 1122, with four layers. Its
 | TCP/IP layer | OSI layers | Unit of data | Address |
 |---|---|---|---|
 | Application | 5–7 | message | host name, URL |
-| Transport | 4 | segment (TCP), datagram (UDP) | port |
-| Internet | 3 | datagram, usually called a packet | IP address |
+| Transport | 4 | segment (TCP), datagram (UDP) | {{< term port >}} |
+| Internet | 3 | datagram, usually called a packet | {{< term ip-address >}} |
 | Link | 1–2 | frame | MAC address |
 
 ## Encapsulation
@@ -81,7 +81,7 @@ A packet capture of `curl http://web/` between two containers showed the request
 - IPv4, 20 bytes: the minimum, with source 172.22.0.3, destination 172.22.0.2, and protocol 6 for TCP.
 - Ethernet, 14 bytes: destination MAC, source MAC, 6 bytes each, and the type `0x0800` for IPv4. A 4-byte checksum at the end of the frame is checked and removed by the network card, so captures don't show it.
 
-Other headers: UDP 8 bytes, IPv6 40 bytes. A frame's payload has a maximum size, the MTU (maximum transmission unit), which is 1,500 bytes on standard Ethernet. The TCP connection's first packet announced an MSS (maximum segment size) of 1,460: 1,500 minus 20 for IP and 20 for TCP. Larger data is split across segments.
+Other headers: UDP 8 bytes, IPv6 40 bytes. A frame's payload has a maximum size, the {{< term mtu >}} (maximum transmission unit), which is 1,500 bytes on standard Ethernet. The TCP connection's first packet announced an MSS (maximum segment size) of 1,460: 1,500 minus 20 for IP and 20 for TCP. Larger data is split across segments.
 
 ## Addresses at each layer
 

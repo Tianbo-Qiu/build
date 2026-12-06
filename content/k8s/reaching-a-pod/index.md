@@ -3,11 +3,11 @@ title = 'Reaching a pod while testing'
 date = '2026-11-14T19:07:17Z'
 +++
 
-A pod's IP address works only inside the cluster, as the [network model]({{< ref "/k8s/network-model" >}}) describes, so a laptop can't open it directly. Before a pod has a [Service]({{< ref "/k8s/service" >}}), or when a Service doesn't work, there are three ways to talk to it straight away:
+A {{< term pod >}}'s {{< term ip-address >}} works only inside the cluster, as the [network model]({{< ref "/k8s/network-model" >}}) describes, so a laptop can't open it directly. Before a pod has a [Service]({{< ref "/k8s/service" >}}), or when a Service doesn't work, there are three ways to talk to it straight away:
 
-- From a node: open a shell on a node and connect to the pod IP. The model requires that a node reach its own pods, so from the pod's own node this has the fewest hops.
+- From a {{< term node >}}: open a shell on a node and connect to the pod IP. The model requires that a node reach its own pods, so from the pod's own node this has the fewest hops.
 - From another pod: start a temporary pod with a client tool and connect to the pod IP over the pod network.
-- With port forwarding: `kubectl port-forward` listens on a local port on the laptop and carries each connection through the Kubernetes API to the pod.
+- With {{< term port >}} forwarding: `kubectl port-forward` listens on a local port on the laptop and carries each connection through the Kubernetes API to the pod.
 
 ![Three routes to nginx in pod web at 10.244.2.9 on node kind-worker. Route 1, from the node: a shell on kind-worker runs curl 10.244.2.9, and nginx sees the client as 10.244.2.1. Route 2, from a pod: a temporary pod tmp at 10.244.1.7 on kind-worker2 connects, and nginx sees 10.244.1.7. Route 3, port forwarding: on the laptop, curl localhost:8080 goes to kubectl port-forward pod/web 8080:80, which streams over the Kubernetes API to the API server, then to the kubelet on kind-worker, which connects inside the pod to localhost:80, and nginx sees 127.0.0.1.](routes.svg)
 
@@ -44,7 +44,7 @@ The pod landed on kind-worker2, and nginx logged the client as `10.244.1.7`, the
 
 ## With port forwarding
 
-Port forwarding needs no pod IP, only the pod's name and port, and works from any machine where kubectl can reach the API server:
+Port forwarding needs no pod IP, only the pod's name and port, and works from any machine where {{< term kubectl >}} can reach the API server:
 
 {{< parts >}}
 kubectl port-forward | Listen on a local port and forward connections to a pod.

@@ -3,7 +3,7 @@ title = 'Prompting techniques'
 date = '2026-11-08T18:36:16Z'
 +++
 
-A prompting technique is a way of wording the text sent to a {{< term llm >}} so that one call gives a better answer. The model's weights don't change. Only the prompt does, and the model continues whatever text it's given. The three common techniques are zero-shot, few-shot, and chain-of-thought prompting. They all stay within one call. [Agentic design patterns]({{< ref "/ai/agentic-patterns" >}}) such as reflection go further, with several calls.
+A prompting technique is a way of wording the text sent to a {{< term llm >}} so that one call gives a better answer. The model's weights don't change. Only the prompt does, and the model continues whatever text it's given. The three common techniques are zero-shot, few-shot, and {{< term chain-of-thought >}} prompting. They all stay within one call. [Agentic design patterns]({{< ref "/ai/agentic-patterns" >}}) such as {{< term reflection >}} go further, with several calls.
 
 ![Four ways to get an answer. Zero-shot, 1 call: an instruction goes to the LLM, which gives an answer. Few-shot, 1 call: examples plus an instruction go to the LLM, which gives an answer. Chain-of-thought, 1 call: an instruction plus "think step by step" goes to the LLM, which writes its reasoning, then the answer. Reflection, 3 calls: the LLM answers, the LLM critiques the answer, and the LLM writes a revised answer.](calls.svg)
 
@@ -18,7 +18,7 @@ cheese =>
 
 ## Few-shot
 
-A few-shot prompt puts a few worked examples before the task, so the model continues the pattern. The examples show the format, the style, and the kind of answer wanted, which an instruction alone can leave unclear. The GPT-3 paper (2020) made this widely known: the model was given "tasks and few-shot demonstrations specified purely via text interaction," with no fine-tuning. One example is called one-shot. The examples take up room in the context window, and the model can copy their quirks along with their pattern.
+A few-shot prompt puts a few worked examples before the task, so the model continues the pattern. The examples show the format, the style, and the kind of answer wanted, which an instruction alone can leave unclear. The GPT-3 paper (2020) made this widely known: the model was given "tasks and few-shot demonstrations specified purely via text interaction," with no fine-tuning. One example is called one-shot. The examples take up room in the {{< term context-window >}}, and the model can copy their quirks along with their pattern.
 
 ```text
 Translate English to French:
@@ -30,7 +30,7 @@ cheese =>
 
 ## Chain-of-thought
 
-A chain-of-thought prompt gets the model to write its reasoning steps before the answer. Each token the model writes becomes input for the next one, so written steps let it work through a problem it would otherwise answer in one jump. Wei et al. (2022) gave the model eight examples with worked reasoning, a few-shot form. Kojima et al. (2022) found that adding only "Let's think step by step" works zero-shot: with InstructGPT, accuracy on the MultiArith math problems rose from 17.7% to 78.7%.
+A chain-of-thought prompt gets the model to write its reasoning steps before the answer. Each {{< term token >}} the model writes becomes input for the next one, so written steps let it work through a problem it would otherwise answer in one jump. Wei et al. (2022) gave the model eight examples with worked reasoning, a few-shot form. Kojima et al. (2022) found that adding only "Let's think step by step" works zero-shot: with InstructGPT, accuracy on the MultiArith math problems rose from 17.7% to 78.7%.
 
 ```text
 Q: A juggler can juggle 16 balls. Half of the balls

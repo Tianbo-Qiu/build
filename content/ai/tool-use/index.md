@@ -95,7 +95,7 @@ The ids are shortened here. The model now has both numbers and answers in text, 
 
 ## Model Context Protocol
 
-Every application used to define its own tools in its own code. The Model Context Protocol (MCP), published by Anthropic in November 2024, is an open standard that lets one program offer tools to any application that speaks it. It is built on JSON-RPC, a format for sending requests and responses as JSON:
+Every application used to define its own tools in its own code. The Model Context Protocol ({{< term mcp >}}), published by Anthropic in November 2024, is an open standard that lets one program offer tools to any application that speaks it. It is built on JSON-RPC, a format for sending requests and responses as JSON:
 
 - Host: the application the user works in, such as a chat app or a coding agent. It talks to the model and decides what runs.
 - Client: a connection inside the host, one per server.
@@ -107,7 +107,7 @@ The client asks a server for its tools with `tools/list`, and the server answers
 
 ## Risks
 
-- Untrusted results: a tool result goes into the model's context as text, and the model can follow instructions written in it. Greshake et al. (2023) showed attacks that plant instructions in web pages and emails that an application later retrieves, called indirect prompt injection.
+- Untrusted results: a tool result goes into the model's context as text, and the model can follow instructions written in it. Greshake et al. (2023) showed attacks that plant instructions in web pages and emails that an application later retrieves, called indirect {{< term prompt-injection >}}.
 - Side effects: a tool that sends email, moves money, or deletes data acts in the world. The MCP specification says there "SHOULD always be a human in the loop with the ability to deny tool invocations," with confirmation prompts for such operations.
 - Arguments as input: arguments come from the model, so the function validates them like any outside input. The `items_sold` function above passes the month as a query parameter, so a strange argument can't change the SQL.
 

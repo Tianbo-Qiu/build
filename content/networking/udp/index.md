@@ -3,7 +3,7 @@ title = 'UDP'
 date = '2026-12-02T17:50:21Z'
 +++
 
-UDP (User Datagram Protocol) adds two things to IP: ports, which name a process's socket on each host, and a checksum over the data. Each `send()` becomes one datagram, and each `recv()` returns one datagram. UDP adds no connection, numbering, acknowledgments, or retransmission. A lost datagram is gone, and datagrams arrive in whatever order the network delivers them. The alternative, TCP, provides those guarantees and pays for them in state and in waiting.
+UDP (User Datagram Protocol) adds two things to IP: {{< term port "ports" >}}, which name a process's socket on each host, and a checksum over the data. Each `send()` becomes one datagram, and each `recv()` returns one datagram. UDP adds no connection, numbering, acknowledgments, or retransmission. A lost datagram is gone, and datagrams arrive in whatever order the network delivers them. The alternative, {{< term tcp >}}, provides those guarantees and pays for them in state and in waiting.
 
 The mental model: UDP is IP with ports. The kernel keeps no state about the peer, so anything beyond delivering one datagram, such as order, retries, or pacing, is up to the program.
 
@@ -29,7 +29,7 @@ The lab is four Alpine containers on Linux 6.12. `client` is at `10.70.1.10` and
 | Broadcast and multicast | No; a connection has two ends | Yes |
 
 - A connection is the state both TCP ends keep for one pair of addresses and ports. A handshake creates it, and a FIN or RST ends it. RFC 9293 calls TCP connection-oriented. RFC 768 calls UDP transaction oriented, with no guarantee of delivery or against duplicates.
-- A session is a different thing at another layer: a TLS session, which can be resumed on a new connection, or a login that lasts across many connections. The OSI model's session layer sits above transport. TCP has connections, not sessions.
+- A session is a different thing at another layer: a TLS session, which can be resumed on a new connection, or a login that lasts across many connections. The {{< term osi-model >}}'s session layer sits above transport. TCP has connections, not sessions.
 
 ## The kernel and the program
 
@@ -83,7 +83,7 @@ The router's link to the server had `tc netem` set to delay 10 ms, lose 5%, dupl
 |---|---|---|
 | Messages received | 939 of 1,000, plus 9 duplicates | 1,000, in order |
 | Arrived after a higher-numbered one | 99 | 0 |
-| Median latency | 10.0 ms | 12.1 ms |
+| Median {{< term latency >}} | 10.0 ms | 12.1 ms |
 | 99th-percentile latency | 10.1 ms | 231.8 ms |
 | Messages later than 20 ms | 0 | 216 |
 
@@ -145,7 +145,7 @@ A connected socket also learns of errors from its peer. A dialed Go socket sent 
 - The error belongs to an earlier datagram, so it comes back from the call after the one that caused it. The next `Read` reports it the same way. It's reported once and then cleared, so a third call can succeed, as the [ICMP]({{< ref "/networking/icmp" >}}) page shows.
 - An unconnected socket gets no such error by default: Linux passes ICMP errors only to connected sockets unless the program sets `IP_RECVERR`. With it set, the send-side test's unconnected socket got `ECONNREFUSED` 6 times.
 - `ss -uan` listed the connected socket as `ESTAB` and the unconnected one as `UNCONN`. `ESTAB` here means only that the socket has a default peer. The peer's kernel knows nothing about it, and no connection exists.
-- A NAT router or firewall on the path tracks UDP flows by addresses and ports and forgets them after an idle timeout, as the [NAT]({{< ref "/networking/nat" >}}) page shows. That state belongs to the device, not to UDP.
+- A {{< term nat >}} router or firewall on the path tracks UDP flows by addresses and ports and forgets them after an idle timeout, as the [NAT]({{< ref "/networking/nat" >}}) page shows. That state belongs to the device, not to UDP.
 
 ## Size
 
@@ -153,7 +153,7 @@ A connected socket also learns of errors from its peer. A dialed Go socket sent 
 |---|---|---|
 | Largest IPv4 datagram | 65,507 | IPv4's 16-bit total length, minus 20 for IP and 8 for UDP |
 | Largest IPv6 datagram | 65,527 | IPv6's 16-bit payload length, minus 8 for UDP |
-| Fits one packet on a 1,500-byte MTU, IPv4 | 1,472 | 1,500 minus 20 for IP and 8 for UDP |
+| Fits one packet on a 1,500-byte {{< term mtu >}}, IPv4 | 1,472 | 1,500 minus 20 for IP and 8 for UDP |
 
 - A `sendto()` of 65,508 bytes over IPv4 failed with `EMSGSIZE`, and so did 65,528 over IPv6.
 - A 65,507-byte datagram left the client as 45 IP fragments, and only the first carried the UDP header. Losing any fragment loses the whole datagram. [IP]({{< ref "/networking/ip" >}}) covers fragmentation.

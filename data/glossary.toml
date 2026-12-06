@@ -202,6 +202,7 @@ def = "A helper container in a pod that runs beside the main application for the
 
 [init-container]
 name = 'init container'
+note = '/k8s/sidecar'
 def = 'A container in a pod that runs to completion before the app containers start, for setup work such as waiting for a dependency.'
 
 [ephemeral-container]
@@ -246,6 +247,7 @@ def = 'Round-trip time: the time for data to reach the other end and a reply to 
 
 [tcp]
 name = 'TCP'
+note = '/networking/tcp'
 def = 'Transmission Control Protocol: the transport protocol that gives two programs a reliable, ordered stream of bytes over IP, on a connection opened with a handshake.'
 
 [ip-address]
@@ -265,4 +267,51 @@ def = 'Maximum transmission unit: the largest payload one frame on a link can ca
 
 [nat]
 name = 'NAT'
+note = '/networking/nat'
 def = 'Network address translation: rewriting the IP addresses, and often the ports, of packets as they pass a router, such as to share one public address among many hosts.'
+
+[autograd]
+name = 'autograd'
+note = '/ai/deep-learning/autograd'
+def = "The part of a deep learning framework that computes gradients automatically. It records each operation as the forward pass runs, then applies the chain rule backward from the result."
+
+[computation-graph]
+name = 'computation graph'
+note = '/ai/deep-learning/autograd'
+def = "The record of how a result, such as a model's loss, was computed: one node per operation, linked to the nodes that produced its inputs. Walking it backward from the loss gives each weight's gradient."
+
+[gradient]
+name = 'gradient'
+note = '/ai/deep-learning/autograd'
+def = "The derivatives of a result, such as a model's loss, with respect to each input, such as each weight. Each one's sign says which way to move that input to lower the result."
+
+[gradient-descent]
+name = 'gradient descent'
+note = '/ai/deep-learning/autograd'
+def = 'Training by moving every weight a small step against its derivative, again and again, so the loss falls. The learning rate sets the size of each step.'
+
+[loss]
+name = 'loss'
+note = '/ai/deep-learning/autograd'
+def = "One number that scores a model's outputs against the expected ones, lower when they are better. Training changes the weights to lower it."
+
+[backpropagation]
+name = 'backpropagation'
+note = '/ai/deep-learning/autograd'
+def = "The method that computes a neural network's gradients by applying the chain rule from the loss back through the network's operations. It is a special case of reverse-mode automatic differentiation."
+
+[neural-network]
+name = 'neural network'
+def = 'A model built from layers of simple operations, mostly multiplying inputs by learned numbers called weights and passing the sums through simple nonlinear functions. Training sets the weights.'
+
+[deep-learning-framework]
+name = 'deep learning framework'
+def = 'A library for building and training neural networks, such as PyTorch or JAX. It runs operations on tensors, on CPUs or GPUs, and computes gradients.'
+
+[dag]
+name = 'directed acyclic graph (DAG)'
+def = 'A set of nodes joined by one-way links with no loops, so following the links never leads back to where they started.'
+
+[vector-jacobian-product]
+name = 'vector-Jacobian product'
+def = "An operation's Jacobian lists the derivative of each output number with respect to each input number. In the backward pass, multiplying the derivatives that reached the outputs by it gives the derivatives for the inputs."

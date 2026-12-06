@@ -3,14 +3,14 @@ title = 'Autograd'
 date = '2026-12-06T04:06:48Z'
 +++
 
-Autograd is the part of a deep learning framework that computes gradients automatically. A gradient says how much a result, such as a model's loss, changes as each input changes. The forward pass computes the loss and records how; the backward pass reads the record in reverse to find each weight's gradient.
+Autograd is the part of a {{< term deep-learning-framework >}} that computes {{< term gradient "gradients" >}} automatically. A gradient says how much a result, such as a model's {{< term loss >}}, changes as each input changes. The forward pass computes the loss and records how; the backward pass reads the record in reverse to find each weight's gradient.
 
 Training needs those gradients. A model's weights usually start as random numbers, and a loss function scores the model's outputs with one number that is lower when they are better. Each training step moves every weight in the direction that lowers the loss, and the gradient gives that direction. Without autograd, someone works out the derivatives by hand and codes them for each model. Or they estimate them by nudging one weight at a time and running the model again, which takes one extra run per weight.
 
 Autograd has four parts:
 
 - The forward pass: the code that computes the loss. It records each operation on a tensor that requires gradients.
-- The computation graph: that record, one node per operation, linked to the nodes of its inputs.
+- The {{< term computation-graph >}}: that record, one node per operation, linked to the nodes of its inputs.
 - The backward pass: `loss.backward()` walks the graph from the loss back to the weights, applying the chain rule.
 - Gradients: the result, added to each weight's `.grad`, which an optimizer uses to change the weight.
 
@@ -22,7 +22,7 @@ Recording, in the forward pass:
 
 - Tensor: an array of numbers, the values a model computes with. Weights, inputs, and the loss are all tensors.
 - `requires_grad`: the flag that turns recording on for a tensor. It is set on the weights, and any result computed from such a tensor has it too.
-- Computation graph: the record of how the loss was computed, a directed acyclic graph with one node per recorded operation. PyTorch builds a new one on every forward pass.
+- Computation graph: the record of how the loss was computed, a {{< term dag "directed acyclic graph" >}} with one node per recorded operation. PyTorch builds a new one on every forward pass.
 - Node, or `grad_fn`: one recorded operation, such as `MulBackward0`, stored in the tensor it produced. It knows its operation's derivative and keeps the values that derivative needs.
 - Leaf: a tensor the program created directly, not by an operation, such as a weight. The backward pass ends at the leaves.
 - Root: the result the backward pass starts from, usually the loss.
@@ -38,7 +38,7 @@ Computing gradients, in the backward pass:
 
 Using gradients, in the update:
 
-- Gradient descent: moving each weight a small step against its derivative, to w − η × ∂loss/∂w.
+- {{< term gradient-descent "Gradient descent" >}}: moving each weight a small step against its derivative, to w − η × ∂loss/∂w.
 - Learning rate: η, the size of that step.
 - Optimizer: an object that makes the update for a list of weights, such as `torch.optim.SGD`.
 - `torch.no_grad()`: a block in which nothing is recorded, used for the update and for running a trained model.
@@ -104,13 +104,13 @@ The intermediate results p, z, and d aren't leaves. Their derivatives pass throu
 
 When a value feeds more than one operation, the derivatives arriving from each use are added. For w × w at w = 2, `w.grad` is 4, 2 from each use.
 
-Real models compute with tensors of many numbers, not single numbers. Each node then does the same for all of them at once, as a vector-Jacobian product.
+Real models compute with tensors of many numbers, not single numbers. Each node then does the same for all of them at once, as a {{< term vector-jacobian-product >}}.
 
 ## Reverse mode
 
 Autograd is reverse-mode automatic differentiation: it applies the chain rule from the one output back to all the inputs. So one backward pass gives every weight's gradient. Counted in operations, that pass typically costs 2 to 3 times the forward pass, and always under 6 times, however many weights there are.
 
-Forward mode, the other way to apply the chain rule, runs alongside the forward pass. It needs one pass per input, as nudging weights does. A model has many weights and one loss, so reverse mode fits training. Backpropagation, the method that computes a neural network's gradients, is a special case of reverse mode.
+Forward mode, the other way to apply the chain rule, runs alongside the forward pass. It needs one pass per input, as nudging weights does. A model has many weights and one loss, so reverse mode fits training. {{< term backpropagation "Backpropagation" >}}, the method that computes a {{< term neural-network >}}'s gradients, is a special case of reverse mode.
 
 ## Freeing the graph
 

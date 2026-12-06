@@ -3,7 +3,7 @@ title = 'The Kubernetes API'
 date = '2026-11-07T20:47:34Z'
 +++
 
-The Kubernetes API is the HTTP interface through which everything reads and changes a cluster. Every part of the cluster is described by an object stored behind it: each Deployment, pod, Service, and node. Every component reads and changes cluster state only through it. kubectl, the {{< term controller "controllers" >}}, the {{< term scheduler >}}, and the {{< term kubelet >}} are all clients of the {{< term api-server >}}, which stores the objects in {{< term etcd >}}. One shared store of objects lets each component work alone: it reads the objects it cares about, does its job, and writes the result back.
+The Kubernetes API is the HTTP interface through which everything reads and changes a cluster. Every part of the cluster is described by an object stored behind it: each {{< term deployment >}}, {{< term pod >}}, {{< term service >}}, and {{< term node >}}. Every component reads and changes cluster state only through it. {{< term kubectl >}}, the {{< term controller "controllers" >}}, the {{< term scheduler >}}, and the {{< term kubelet >}} are all clients of the {{< term api-server >}}, which stores the objects in {{< term etcd >}}. One shared store of objects lets each component work alone: it reads the objects it cares about, does its job, and writes the result back.
 
 The API has a few parts:
 
@@ -127,12 +127,12 @@ The metadata fields are the same in every kind. Some are set by you, and some on
 
 | Field | Meaning |
 |---|---|
-| `name` | Unique among objects of one kind in one namespace. Can't change. |
+| `name` | Unique among objects of one kind in one {{< term k8s-namespace "namespace" >}}. Can't change. |
 | `namespace` | The namespace the object lives in. Can't change. |
 | `uid` | Unique across the cluster's whole history. Set by the API server. |
 | `labels` | Key-value pairs that selectors match, as a Service's selector does. |
 | `annotations` | Key-value pairs for tools. Selectors can't match them. |
-| `ownerReferences` | The objects this one belongs to. A pod lists its ReplicaSet. When all owners are deleted, the object is garbage collected. |
+| `ownerReferences` | The objects this one belongs to. A pod lists its {{< term replicaset >}}. When all owners are deleted, the object is garbage collected. |
 | `resourceVersion` | The version of this copy of the object. Set by the API server. |
 | `generation` | A counter of changes to the spec. Set by the API server. |
 | `finalizers` | Work that must finish before the object is deleted. |

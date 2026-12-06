@@ -3,7 +3,7 @@ title = 'Sidecar containers'
 date = '2026-11-13T18:06:04Z'
 +++
 
-A sidecar container is a second container in a {{< term pod >}} that adds a feature to the main application, such as shipping its logs or encrypting its traffic, without changing the application's code. The containers in one pod run on the same node, share one {{< term network-namespace "network namespace" >}}, and can share {{< term volume "volumes" >}}. So a sidecar can read the files the application writes and reach it on `localhost`. The alternative is building the feature into every application, in every language, and updating each one when the feature changes. A sidecar is built once, as its own image, and added to any pod.
+A sidecar container is a second container in a {{< term pod >}} that adds a feature to the main application, such as shipping its logs or encrypting its traffic, without changing the application's code. The containers in one pod run on the same {{< term node >}}, share one {{< term network-namespace "network namespace" >}}, and can share {{< term volume "volumes" >}}. So a sidecar can read the files the application writes and reach it on `localhost`. The alternative is building the feature into every application, in every language, and updating each one when the feature changes. A sidecar is built once, as its own image, and added to any pod.
 
 A pod with a sidecar has these parts:
 
@@ -28,14 +28,14 @@ In Kubernetes all three are declared the same way, and "sidecar" is the usual na
 ## Common uses
 
 - Log shipping: a log agent, such as Fluent Bit, reads files the application writes to a shared volume and sends them to central storage.
-- Service mesh proxy: a proxy such as Envoy handles all the pod's network traffic, adding encryption, retries, and metrics. Istio injects one into each pod as the `istio-proxy` container.
+- {{< term service-mesh "Service mesh" >}} proxy: a proxy such as Envoy handles all the pod's network traffic, adding encryption, retries, and metrics. Istio injects one into each pod as the `istio-proxy` container.
 - Database proxy: an ambassador such as Google's Cloud SQL Auth Proxy listens on `localhost`, and the application connects to it as if the database were local. The proxy handles authentication and encryption to the real database.
 - File sync: git-sync, a Kubernetes project, pulls a Git repository into a shared volume and keeps it up to date, for a web server or job to read.
 - Metrics exporter: an adapter reads an application's own statistics, such as nginx's status page, and serves them in the Prometheus format.
 
 ## Declaring a sidecar
 
-Kubernetes declares a sidecar as an init container with `restartPolicy: Always`. An ordinary init container runs to completion before the app starts. With `restartPolicy: Always`, it starts before the app and keeps running for the pod's whole life. This form is stable since Kubernetes 1.33, after first appearing in 1.28.
+Kubernetes declares a sidecar as an {{< term init-container >}} with `restartPolicy: Always`. An ordinary init container runs to completion before the app starts. With `restartPolicy: Always`, it starts before the app and keeps running for the pod's whole life. This form is stable since Kubernetes 1.33, after first appearing in 1.28.
 
 ```yaml
 apiVersion: v1

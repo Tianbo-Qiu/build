@@ -98,7 +98,7 @@ The server logged the reason for each: `peer did not return a certificate`, `una
 
 ## Identity after the handshake
 
-After a successful handshake, the server holds the client's verified certificate. The `s_server` status page printed it: `Subject: O=lab, CN=client` and `Issuer: CN=Lab Root CA`. A program reads the same fields and decides what the client may do. In Kubernetes, the API server turns them into a user.
+After a successful handshake, the server holds the client's verified certificate. The `s_server` status page printed it: `Subject: O=lab, CN=client` and `Issuer: CN=Lab Root CA`. A program reads the same fields and decides what the client may do. In Kubernetes, the {{< term api-server >}} turns them into a user.
 
 ## In Kubernetes
 
@@ -106,19 +106,19 @@ The Kubernetes control plane uses mTLS for most of its connections, with certifi
 
 ![Who shows which certificate in a kind cluster. kubectl, with CN=kubernetes-admin and O=kubeadm:cluster-admins, connects to the API server with mTLS. The API server has apiserver.crt and trusts ca.crt for clients. The kubelet on kind-worker connects to the API server with mTLS as CN=system:node:kind-worker. In the other direction, the API server connects to the kubelet with a client certificate, but by default it doesn't check the kubelet's kubelet.crt, which the kubelet made itself, drawn dashed.](k8s.svg)
 
-The kubeconfig that kind wrote holds a client certificate with the subject `O=kubeadm:cluster-admins, CN=kubernetes-admin`, issued by `CN=kubernetes`, allowing client authentication and valid for one year. The API server read it as a user:
+The {{< term kubeconfig >}} that kind wrote holds a client certificate with the subject `O=kubeadm:cluster-admins, CN=kubernetes-admin`, issued by `CN=kubernetes`, allowing client authentication and valid for one year. The API server read it as a user:
 
 {{< parts >}}
 kubectl auth whoami | Show the user the API server authenticated this request as.
 {{< /parts >}}
 
-It printed the username `kubernetes-admin`, the groups `kubeadm:cluster-admins` and `system:authenticated`, and a credential ID with the certificate's SHA-256 hash. Each kubelet also connects to the API server with a client certificate. On kind-worker, `/var/lib/kubelet/pki/kubelet-client-current.pem` had the subject `O=system:nodes, CN=system:node:kind-worker`, and the kubelet's `rotateCertificates: true` setting has it request a new one before the old one expires.
+It printed the username `kubernetes-admin`, the groups `kubeadm:cluster-admins` and `system:authenticated`, and a credential ID with the certificate's SHA-256 hash. Each {{< term kubelet >}} also connects to the API server with a client certificate. On kind-worker, `/var/lib/kubelet/pki/kubelet-client-current.pem` had the subject `O=system:nodes, CN=system:node:kind-worker`, and the kubelet's `rotateCertificates: true` setting has it request a new one before the old one expires.
 
 The API server also connects to each kubelet, for `kubectl logs` and `kubectl exec`, with its own client certificate, `CN=kube-apiserver-kubelet-client`. That connection is only half checked by default. The kubelet's serving certificate on kind-worker was signed by `kind-worker-ca`, a CA the kubelet created for itself, and the API server has no `--kubelet-certificate-authority` set, so it doesn't verify the kubelet's certificate; the Kubernetes docs call this unsafe on untrusted networks. Kubernetes 1.37 also doesn't support revoking certificates: an issued client certificate works until it expires.
 
 ## In a service mesh
 
-A {{< term service-mesh "service mesh" >}} uses mTLS between every pair of pods without changing the applications. In Istio, an agent in each pod creates a private key and a certificate signing request and sends it to `istiod`, whose CA signs it, and the agent rotates the certificate before it expires. The pod's [sidecar]({{< ref "/k8s/sidecar" >}}), an Envoy proxy, takes the certificate and key, and the client pod's sidecar runs an mTLS handshake with the server pod's sidecar. The certificate names the pod's service account as a SPIFFE ID, a URI in the Subject Alternative Name such as `spiffe://cluster.local/ns/default/sa/curl`, so policies allow or deny by service account rather than by IP address. Istio's default mode, PERMISSIVE, accepts both mTLS and plain text.
+A {{< term service-mesh "service mesh" >}} uses mTLS between every pair of {{< term pod "pods" >}} without changing the applications. In Istio, an agent in each pod creates a private key and a certificate signing request and sends it to `istiod`, whose CA signs it, and the agent rotates the certificate before it expires. The pod's [sidecar]({{< ref "/k8s/sidecar" >}}), an Envoy proxy, takes the certificate and key, and the client pod's sidecar runs an mTLS handshake with the server pod's sidecar. The certificate names the pod's service account as a SPIFFE ID, a URI in the Subject Alternative Name such as `spiffe://cluster.local/ns/default/sa/curl`, so policies allow or deny by service account rather than by {{< term ip-address >}}. Istio's default mode, PERMISSIVE, accepts both mTLS and plain text.
 
 ## In a program
 

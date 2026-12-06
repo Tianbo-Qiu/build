@@ -3,7 +3,7 @@ title = 'Addressing and routing'
 date = '2026-11-19T04:36:07Z'
 +++
 
-The internet layer moves a packet from one host to another across many networks, using IP addresses to name hosts and routing tables to pick each next hop. An IP address has a network part, shared by every host on one link, and a host part. Ports extend an address to one process. On a link, ARP (IPv4) or NDP (IPv6) turns the next hop's IP address into a MAC address. ICMP carries errors and diagnostics, and each router picks the next hop for a packet from its routing table, filled by hand or by routing protocols such as BGP.
+The internet layer moves a packet from one host to another across many networks, using IP addresses to name hosts and routing tables to pick each next hop. An IP address has a network part, shared by every host on one link, and a host part. {{< term port "Ports" >}} extend an address to one process. On a link, ARP (IPv4) or NDP (IPv6) turns the next hop's IP address into a MAC address. ICMP carries errors and diagnostics, and each router picks the next hop for a packet from its routing table, filled by hand or by routing protocols such as BGP.
 
 Examples come from four Alpine containers on two Docker networks, with a container acting as the router between them:
 
@@ -42,7 +42,7 @@ Subnetting moves the boundary between network and host bits to split one network
 
 ## Ports and socket addresses
 
-- A port is a 16-bit number, 0 to 65535, that names an endpoint inside a host. TCP and UDP each have their own ports.
+- A port is a 16-bit number, 0 to 65535, that names an endpoint inside a host. {{< term tcp >}} and UDP each have their own ports.
 - A socket address is an IP address and a port: `10.20.2.20:8080`.
 - A TCP connection is identified by the protocol and both socket addresses. `ss -tn` on the client showed `10.20.1.10:34443` connected to `10.20.2.20:8080`.
 - The server listened on `*:8080`, every address of the host. The client's port, 34443, was picked by the kernel from its temporary range, 32768 to 60999 by default on Linux.

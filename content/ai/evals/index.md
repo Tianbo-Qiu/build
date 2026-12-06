@@ -47,7 +47,7 @@ Once the test set exists, every new prompt, for the first draft or for the refle
 
 A subjective eval has no single right answer, such as whether a chart is clear. People can grade it, but slowly. The other way is an LLM as a judge: a second model, prompted to grade the output.
 
-Asking a judge which of two outputs is better, a pairwise comparison, is unreliable. Zheng et al. (2023) measured three biases in LLM judges:
+Asking a judge which of two outputs is better, a pairwise comparison, is unreliable. Zheng et al. (2023) measured three biases in {{< term llm-as-a-judge "LLM judges" >}}:
 
 - Position bias: favoring the answer in one position, such as the first, regardless of its quality.
 - Verbosity bias: favoring the longer answer.
@@ -55,7 +55,7 @@ Asking a judge which of two outputs is better, a pairwise comparison, is unrelia
 
 ## Rubrics
 
-A rubric is a written list of criteria that an output is graded against. It turns "is this chart good?" into specific questions a judge can answer one at a time, so the grade doesn't depend on the judge's overall impression. A common form grades one output at a time, with each criterion passed or failed, and adds up the passes. Grading one output at a time also avoids position bias, because there is no second answer to favor.
+A {{< term rubric >}} is a written list of criteria that an output is graded against. It turns "is this chart good?" into specific questions a judge can answer one at a time, so the grade doesn't depend on the judge's overall impression. A common form grades one output at a time, with each criterion passed or failed, and adds up the passes. Grading one output at a time also avoids position bias, because there is no second answer to favor.
 
 ```text
 Grade the attached chart. Answer yes or no for each item.

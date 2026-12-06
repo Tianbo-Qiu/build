@@ -3,7 +3,7 @@ title = 'Services'
 date = '2026-11-03T21:30:00Z'
 +++
 
-A Service gives a changing set of pods one stable name and IP address, and spreads connections across them. Pods already reach each other directly: each has its own IP address on one flat network, and packets between pods aren't translated, whichever nodes they run on. But a pod's address lasts only as long as the pod, and a [Deployment]({{< ref "/k8s/deployment" >}}) replaces failed pods with new ones at new addresses. A Service puts one fixed address in front of all the replicas, so clients don't track pod addresses.
+A Service gives a changing set of {{< term pod "pods" >}} one stable name and {{< term ip-address >}}, and spreads connections across them. Pods already reach each other directly: each has its own IP address on one flat network, and packets between pods aren't translated, whichever nodes they run on. But a pod's address lasts only as long as the pod, and a [Deployment]({{< ref "/k8s/deployment" >}}) replaces failed pods with new ones at new addresses. A Service puts one fixed address in front of all the replicas, so clients don't track pod addresses.
 
 A Service has three parts:
 
@@ -15,7 +15,7 @@ A Service has three parts:
 
 ## Selecting pods
 
-A Service selects pods by label, the same way a ReplicaSet does. A pod belongs to the Service when its labels include every label in the selector; its other labels don't matter. Only pods in the Service's namespace can match. A pod that matches but isn't ready stays out of the set until it is.
+A Service selects pods by label, the same way a {{< term replicaset >}} does. A pod belongs to the Service when its labels include every label in the selector; its other labels don't matter. Only pods in the Service's {{< term k8s-namespace "namespace" >}} can match. A pod that matches but isn't ready stays out of the set until it is.
 
 ## The objects of one application
 
@@ -23,11 +23,11 @@ An application on Kubernetes is a few objects in the API. A Deployment owns a Re
 
 ![The objects of one application. The Deployment web, with 3 replicas, owns the ReplicaSet web-6d4cf56db6, which owns three pods: …-x8r2k at 10.244.1.5, …-b7q4m at 10.244.2.7, and …-q2w7n at 10.244.3.5. Each pod is labeled app=web and runs one nginx container. The Service web, with the selector app=web and the cluster IP 10.96.0.20, selects the same three pods, shown with dashed arrows. Solid arrows mean owns; dashed arrows mean selects.](objects.svg)
 
-Solid arrows show ownership, which the pods record in their metadata. Dashed arrows show selection, which the EndpointSlice controller recomputes from labels as pods come and go.
+Solid arrows show ownership, which the pods record in their metadata. Dashed arrows show selection, which the {{< term endpointslice >}} controller recomputes from labels as pods come and go.
 
 ## Ports
 
-Each port of a Service has a number clients connect to, `port`, and the number on the pods it forwards to, `targetPort`, which defaults to the same value. The target port can also name a port from the pod template, so pods with different port numbers can sit behind one Service port. A Service with more than one port must name each one. The protocol is TCP by default; UDP and SCTP also work.
+Each {{< term port >}} of a Service has a number clients connect to, `port`, and the number on the pods it forwards to, `targetPort`, which defaults to the same value. The target port can also name a port from the pod template, so pods with different port numbers can sit behind one Service port. A Service with more than one port must name each one. The protocol is {{< term tcp >}} by default; UDP and SCTP also work.
 
 ## Creating a Service
 
@@ -184,7 +184,7 @@ A connection can go to any ready pod in the cluster, even one in another zone of
 
 ## Readiness probes
 
-A pod is in a Service's set only while it's ready, and the pod's readiness probe decides that. The kubelet runs the probe on each container, and the pod is ready when all its containers are. A probe is a command, an HTTP GET request (any status from 200 to 399 passes), a TCP connection, or a gRPC health check. When the result changes, the change flows to every node:
+A pod is in a Service's set only while it's ready, and the pod's {{< term readiness-probe >}} decides that. The kubelet runs the probe on each container, and the pod is ready when all its containers are. A probe is a command, an HTTP GET request (any status from 200 to 399 passes), a TCP connection, or a gRPC health check. When the result changes, the change flows to every node:
 
 ![The readiness probe of pod …-x8r2k fails, so the kubelet marks the pod not Ready. The EndpointSlice controller marks 10.244.1.5 not ready in the EndpointSlice. kube-proxy on every node watches the EndpointSlice and sends new connections only to ready pods.](change.svg)
 

@@ -141,6 +141,6 @@ These arrangements let SIGTERM reach the program:
 - A script that stays as PID 1, for example to run cleanup after the program exits, installs a handler with the `trap` builtin and sends the signal on to the program itself.
 - A small init process, such as tini (`docker run --init`): it runs as PID 1 and forwards signals to its child.
 
-In Kubernetes, a preStop hook is a command the kubelet runs in the container before it sends SIGTERM. A hook that sends SIGTERM to the program also reaches it past a shell, but the shell stays in the way of every other signal.
+In Kubernetes, a preStop hook is a command the {{< term kubelet >}} runs in the container before it sends SIGTERM. A hook that sends SIGTERM to the program also reaches it past a shell, but the shell stays in the way of every other signal.
 
 References: [execve(2)](https://man7.org/linux/man-pages/man2/execve.2.html), [fork(2)](https://man7.org/linux/man-pages/man2/fork.2.html), [pipe(2)](https://man7.org/linux/man-pages/man2/pipe.2.html), [dup(2)](https://man7.org/linux/man-pages/man2/dup.2.html), [POSIX Shell Command Language](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html), [dash(1)](https://man7.org/linux/man-pages/man1/dash.1.html), [Go os/exec](https://pkg.go.dev/os/exec), [Dockerfile reference](https://docs.docker.com/reference/dockerfile/), [pid_namespaces(7)](https://man7.org/linux/man-pages/man7/pid_namespaces.7.html), [Container lifecycle hooks](https://kubernetes.io/docs/concepts/containers/container-lifecycle-hooks/)

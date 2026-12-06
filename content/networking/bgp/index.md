@@ -7,7 +7,7 @@ BGP (Border Gateway Protocol) is the routing protocol that networks run between 
 
 BGP has these parts:
 
-- Sessions: two routers, called peers or neighbors, hold a TCP connection on port 179. eBGP runs between ASes; iBGP runs inside one.
+- Sessions: two routers, called peers or neighbors, hold a {{< term tcp >}} connection on {{< term port >}} 179. eBGP runs between ASes; iBGP runs inside one.
 - Routes: a prefix, such as `203.0.113.0/24`, with path attributes. The AS path lists the ASes a route passed through; the next hop is the address to forward to.
 - Best-path selection: each router keeps every route it hears for a prefix and picks one, by a fixed list of checks.
 - Policy: route maps and filters on each session decide which routes come in, which go out, and with what changes.
@@ -125,8 +125,8 @@ RPKI (Resource Public Key Infrastructure) lets an address holder sign a ROA (rou
 
 ## In Kubernetes
 
-- Calico can run BGP on every node to announce pod addresses, so the network routes pods without an overlay. By default, all nodes use AS 64512 and form an iBGP full mesh; Calico's docs suggest route reflectors past about 100 nodes, or peering with top-of-rack routers.
-- MetalLB in BGP mode has each node peer with the network's routers and announce the IPs of `LoadBalancer` Services. Routers that support multipath spread traffic across the nodes; when a node is removed, the router's hash can move existing connections to other nodes.
+- Calico can run BGP on every {{< term node >}} to announce {{< term pod >}} addresses, so the network routes pods without an overlay. By default, all nodes use AS 64512 and form an iBGP full mesh; Calico's docs suggest route reflectors past about 100 nodes, or peering with top-of-rack routers.
+- MetalLB in BGP mode has each node peer with the network's routers and announce the IPs of `LoadBalancer` {{< term service "Services" >}}. Routers that support multipath spread traffic across the nodes; when a node is removed, the router's hash can move existing connections to other nodes.
 
 ## In a program
 

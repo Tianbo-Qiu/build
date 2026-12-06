@@ -49,8 +49,8 @@ Communication:
 - gRPC: a remote procedure call system that lets a program call methods on another machine as if they were local, using Protocol Buffers to define the interface and encode messages.
 - Message broker: a server that receives messages from senders and delivers them to receivers, so the two needn't be running at the same time. Kafka and RabbitMQ are examples.
 - Event: a message that something happened, such as "order placed". The sender doesn't know or wait for who receives it.
-- Service discovery: how a service finds the current address of another. In Kubernetes, a [Service]({{< ref "/k8s/service" >}}) gives a set of pods one stable name and address.
-- Service mesh: a layer of proxies, one beside each service, that handles retries, encryption, and metrics for all calls between services.
+- Service discovery: how a service finds the current address of another. In Kubernetes, a [Service]({{< ref "/k8s/service" >}}) gives a set of {{< term pod "pods" >}} one stable name and address.
+- {{< term service-mesh "Service mesh" >}}: a layer of proxies, one beside each service, that handles retries, encryption, and metrics for all calls between services.
 
 Data:
 

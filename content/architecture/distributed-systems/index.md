@@ -9,7 +9,7 @@ A distributed system is a set of programs on different machines that work togeth
 
 A 1994 paper from Sun Microsystems, "A Note on Distributed Computing", names four differences between a remote call and a local one:
 
-- Latency: a network call takes far longer than a function call, and the time varies.
+- {{< term latency "Latency" >}}: a network call takes far longer than a function call, and the time varies.
 - Memory access: the two sides don't share memory, so data has to be copied into messages.
 - Partial failure: one side can fail while the other keeps running, and the caller can't always tell what happened.
 - Concurrency: the parts run at the same time, with no single order of events.

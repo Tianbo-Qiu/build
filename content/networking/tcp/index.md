@@ -7,7 +7,7 @@ TCP (Transmission Control Protocol) turns IP's separate, unreliable packets into
 
 TCP has these parts:
 
-- Connection: state on both hosts, named by protocol, source address and port, and destination address and port. A three-way handshake creates it.
+- Connection: state on both hosts, named by protocol, source address and {{< term port >}}, and destination address and port. A three-way handshake creates it.
 - Sequence numbers: every byte has one. Each segment carries the number of its first byte.
 - Acknowledgments: the receiver reports the next byte it expects, so one ACK confirms everything before it.
 - Retransmission: the sender resends a segment that no ACK covers, after a timer or after hints from later ACKs.
@@ -72,7 +72,7 @@ The lab's kernel settings:
 
 - The client's SYN carries its initial sequence number (ISN), `2551007285`. The server's SYN-ACK carries its own, `2648549757`, and acknowledges the client's plus one. A SYN and a FIN each use up one sequence number, though they carry no data.
 - Each side picks its ISN from a clock and a keyed hash of the connection's addresses and ports, so an attacker off the path can't guess it, and a new connection on the same ports starts far from an old one's numbers.
-- Options exist only in the SYN and SYN-ACK. MSS 1460 is the largest segment each side accepts: a 1,500-byte MTU minus 20 bytes of IP and 20 of TCP header. SACK permitted allows selective acknowledgments. Window scale 7 multiplies every later window by 128. Timestamps put the sender's clock in every segment, for measuring round trips.
+- Options exist only in the SYN and SYN-ACK. MSS 1460 is the largest segment each side accepts: a 1,500-byte {{< term mtu >}} minus 20 bytes of IP and 20 of TCP header. SACK permitted allows selective acknowledgments. Window scale 7 multiplies every later window by 128. Timestamps put the sender's clock in every segment, for measuring round trips.
 - `connect()` returned after 55.7 ms, one round trip. The reply to the 3-byte request arrived at 106.4 ms, a second round trip.
 - The server's kernel answered the SYN and completed the handshake; the program's `accept()` only took the finished connection.
 
@@ -121,13 +121,13 @@ The sender may have more segments in flight than its congestion window allows. I
 | 6 | 320 |
 | 7 | 61, the rest |
 
-The whole 1 MB took 432 ms, about 8 round trips, and was acknowledged by 404 ms after the SYN. On a new connection, round trips, not bandwidth, limited it.
+The whole 1 MB took 432 ms, about 8 round trips, and was acknowledged by 404 ms after the SYN. On a new connection, round trips, not {{< term bandwidth >}}, limited it.
 
 ## Loss and retransmission
 
 The sender finds a lost segment in one of two ways:
 
-- Retransmission timeout (RTO): the sender keeps a timer from its measured round-trip time, the smoothed RTT plus four times its variation, at least 200 ms on Linux. When the 3-byte request was dropped, the client resent it 257 ms later, and the reply came at 363 ms instead of 106.
+- Retransmission timeout (RTO): the sender keeps a timer from its measured round-trip time, the smoothed {{< term rtt >}} plus four times its variation, at least 200 ms on Linux. When the 3-byte request was dropped, the client resent it 257 ms later, and the reply came at 363 ms instead of 106.
 - Duplicate ACKs and SACK: when a later segment arrives, the receiver ACKs again with the same number and a SACK block listing the bytes it did get. The sender resends the hole without waiting for the timer.
 
 When one data segment of the 1 MB transfer was dropped 160 ms in:

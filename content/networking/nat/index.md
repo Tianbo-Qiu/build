@@ -10,15 +10,15 @@ Routing decides where a packet goes; NAT changes what the packet says about wher
 NAT has these parts:
 
 - Source NAT (SNAT): rewrite the source of outgoing packets to the router's address. Masquerade is source NAT to whatever address the outgoing interface has.
-- Port translation: rewrite the source port too when two hosts would collide, so one public address carries thousands of connections. Together with source NAT, this is NAPT, what home routers do.
-- Destination NAT (DNAT): rewrite the destination of incoming packets, as in port forwarding, Docker's `-p`, and Kubernetes Services.
+- {{< term port "Port" >}} translation: rewrite the source port too when two hosts would collide, so one public address carries thousands of connections. Together with source NAT, this is NAPT, what home routers do.
+- Destination NAT (DNAT): rewrite the destination of incoming packets, as in port forwarding, Docker's `-p`, and Kubernetes {{< term service "Services" >}}.
 - Connection tracking: a table of every flow through the router, with its original and translated addresses, which reverses the rewrite on replies.
 
 ![Source NAT, a request and its reply, as packets before and after the router. The laptop, 192.168.50.10, sends from port 59784 to the server, 203.0.113.80 port 80. The router changes the source address to its outside address, 203.0.113.2, and keeps the port. Conntrack remembers 192.168.50.10:59784 as 203.0.113.2:59784. The reply arrives addressed to 203.0.113.2:59784, and the router changes the destination back to 192.168.50.10:59784.](snat.svg)
 
 In each diagram on this page, the part of a packet the router rewrites is in blue, and the line above the packets says what changed. The addresses are the lab's.
 
-The lab is a router container with two networks. Outside is a Docker network, `203.0.113.0/24`, a range reserved for documentation, holding the router at `203.0.113.2` and a server at `203.0.113.80`. Inside, on a bridge in the router's own network namespace, two network namespaces stand in for laptops at `192.168.50.10` and `.11`, routed through the router at `192.168.50.254`. The router runs Linux nftables and conntrack-tools. A web page on the server, and one on the laptop, printed the address each request came from.
+The lab is a router container with two networks. Outside is a Docker network, `203.0.113.0/24`, a range reserved for documentation, holding the router at `203.0.113.2` and a server at `203.0.113.80`. Inside, on a bridge in the router's own {{< term network-namespace >}}, two network namespaces stand in for laptops at `192.168.50.10` and `.11`, routed through the router at `192.168.50.254`. The router runs Linux nftables and conntrack-tools. A web page on the server, and one on the laptop, printed the address each request came from.
 
 ## Without NAT
 
@@ -35,7 +35,7 @@ NAT sits in a router next to other jobs that are easy to mix up with it:
 | Firewall | Accepts or drops packets; changes nothing | Untouched, or cut off |
 | Proxy | Ends the client's connection and opens its own to the server | Two connections |
 
-- The server behind NAT talks to the client's connection, rewritten. Behind a proxy, it talks to the proxy's own connection, so TCP keepalive probes, for example, stop at the proxy, as the [keepalive]({{< ref "/networking/keepalive" >}}) page measured.
+- The server behind NAT talks to the client's connection, rewritten. Behind a proxy, it talks to the proxy's own connection, so {{< term tcp >}} keepalive probes, for example, stop at the proxy, as the [keepalive]({{< ref "/networking/keepalive" >}}) page measured.
 - NAT is often taken for a firewall, because inbound packets with no table entry have nowhere to go. That blocking is a side effect of having no mapping; a firewall rule is what drops traffic on purpose.
 
 ## Source NAT
@@ -124,7 +124,7 @@ Every tracked flow expires after it's idle for a while. When an entry expires, t
 
 - A UDP flow from the laptop to port 5000, with no reply, showed 27 seconds left, and 17 ten seconds later.
 - Home and carrier routers often use much shorter timeouts. Long-lived connections send keepalives so the mapping survives idle periods.
-- A full table drops new connections. On busy NAT gateways and Kubernetes nodes, this shows up as random connection failures.
+- A full table drops new connections. On busy NAT gateways and Kubernetes {{< term node "nodes" >}}, this shows up as random connection failures.
 - Peer-to-peer programs, such as video calls, use STUN to learn the public address and port their NAT gave them, and send it to the other side.
 
 ## Docker port publishing
@@ -141,7 +141,7 @@ Docker's rules also affect containers' own traffic. In an earlier version of thi
 
 ## Kubernetes Services
 
-A Service's cluster IP, such as `10.96.6.249`, belongs to no machine. kube-proxy, in its iptables mode on kind, turns it into destination NAT rules on every node. For a Service `natweb` with two pods:
+A Service's cluster IP, such as `10.96.6.249`, belongs to no machine. {{< term kube-proxy >}}, in its iptables mode on kind, turns it into destination NAT rules on every node. For a Service `natweb` with two {{< term pod "pods" >}}:
 
 ![How kube-proxy routes a Service. A client pod connects to 10.96.6.249:80. The KUBE-SERVICES chain matches the cluster IP and jumps to the KUBE-SVC chain for Service natweb. With probability 0.5, it jumps to a KUBE-SEP chain that does DNAT to 10.244.1.10:80; otherwise, to one that does DNAT to 10.244.2.15:80.](service.svg)
 

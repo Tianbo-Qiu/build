@@ -3,7 +3,7 @@ title = 'IP packets'
 date = '2026-11-28T17:10:00Z'
 +++
 
-An IP packet is a header followed by a payload, and the header is all a router reads to move the packet one hop closer to its destination. IP makes no promise beyond that: a packet may be lost, duplicated, delayed, or reordered, and nothing tells the sender. The header carries just what the network itself needs: where the packet goes, how long it may live, how to put it back together if it was split, and which protocol the payload holds. Everything else, such as ports, ordering, and retransmission, belongs to TCP or UDP inside the payload.
+An IP packet is a header followed by a payload, and the header is all a router reads to move the packet one hop closer to its destination. IP makes no promise beyond that: a packet may be lost, duplicated, delayed, or reordered, and nothing tells the sender. The header carries just what the network itself needs: where the packet goes, how long it may live, how to put it back together if it was split, and which protocol the payload holds. Everything else, such as {{< term port "ports" >}}, ordering, and retransmission, belongs to {{< term tcp >}} or UDP inside the payload.
 
 The IPv4 header has these parts:
 
@@ -74,11 +74,11 @@ IPv6 extension headers use the same numbers: 0 hop-by-hop options, 43 routing, 4
 From the lab's client:
 
 - A ping had protocol 1, and a ping over IPv6 next header 58.
-- Over an IP-in-IP tunnel, the same 84-byte ping traveled inside a 104-byte packet of protocol 4: a second IPv4 header of 20 bytes. Over a GRE tunnel, it was 108 bytes, protocol 47: 20 bytes of IPv4 and 4 of GRE. The tunnels' MTUs were 1,480 and 1,476 for the same reason.
+- Over an IP-in-IP tunnel, the same 84-byte ping traveled inside a 104-byte packet of protocol 4: a second IPv4 header of 20 bytes. Over a GRE tunnel, it was 108 bytes, protocol 47: 20 bytes of IPv4 and 4 of GRE. The tunnels' {{< term mtu "MTUs" >}} were 1,480 and 1,476 for the same reason.
 - Inside the tunnels, the ping's TTL arrived as 64: the router lowered only the outer header's TTL, and never saw the inner one.
 - An SCTP association to port 9132 had protocol 132 and opened with four packets, INIT, INIT_ACK, COOKIE_ECHO, and COOKIE_ACK, instead of TCP's three.
 
-Many protocols have no number of their own because they ride on UDP or TCP. QUIC, DNS, WireGuard, and VXLAN all show as 17, and only the port tells them apart. A NAT router tells connections apart by their ports, which it can find only in protocols it knows, mostly TCP, UDP, and ICMP, so a packet of another number often can't cross one. A new transport such as QUIC is built on UDP for that reason.
+Many protocols have no number of their own because they ride on UDP or TCP. QUIC, DNS, WireGuard, and VXLAN all show as 17, and only the port tells them apart. A {{< term nat >}} router tells connections apart by their ports, which it can find only in protocols it knows, mostly TCP, UDP, and ICMP, so a packet of another number often can't cross one. A new transport such as QUIC is built on UDP for that reason.
 
 ## Identification and fragmentation
 

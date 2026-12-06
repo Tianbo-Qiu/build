@@ -3,7 +3,7 @@ title = 'Exit codes'
 date = '2026-11-29T18:05:05Z'
 +++
 
-An exit code is the number from 0 to 255 that a process leaves behind when it ends: 0 means success, and any other value means failure. A container is a process, so its exit code is that process's exit code, and Docker and Kubernetes report it so a person or a controller can tell how it ended. The alternative would be reading logs for every stopped container. One small number answers the first question: did the process finish its work, fail on its own, or get killed?
+An exit code is the number from 0 to 255 that a process leaves behind when it ends: 0 means success, and any other value means failure. A container is a process, so its exit code is that process's exit code, and Docker and Kubernetes report it so a person or a {{< term controller >}} can tell how it ended. The alternative would be reading logs for every stopped container. One small number answers the first question: did the process finish its work, fail on its own, or get killed?
 
 An exit code comes from three places in turn:
 
@@ -115,13 +115,13 @@ Stopped by Kubernetes:
 - A liveness probe is a check the kubelet runs on a container; when it fails, the kubelet stops the container and starts it again. The test probe always failed.
 - With `sleep` as PID 1, SIGTERM was ignored, and SIGKILL came when the 5-second grace period ended: 137, 6 seconds after the container started.
 - With `shareProcessNamespace: true`, all containers in the pod share one PID namespace, and PID 1 is the pod's pause container, a tiny process Kubernetes starts in every pod. `sleep` wasn't PID 1, so SIGTERM ended it at once: 143, 2 seconds after start.
-- Deleting a pod stops its containers the same way. So does eviction, when the kubelet removes pods from a node that runs short of memory, disk, or process IDs, except that a hard eviction gives no grace period at all.
+- Deleting a pod stops its containers the same way. So does eviction, when the kubelet removes pods from a {{< term node >}} that runs short of memory, disk, or process IDs, except that a hard eviction gives no grace period at all.
 - A program that handles SIGTERM and calls `exit(0)` ends with 0.
 
 Other scenarios:
 
 - Command not found: Kubernetes with containerd reports 128 with reason `StartError` and an error message from runc, the low-level tool that starts the container's process, such as `exec: "nosuchcmd": executable file not found in $PATH`. Docker reports 127 or 126, the codes a shell would give.
 - Crash in native code: a segmentation fault gives 139, and `abort()` gives 134. The kernel sends the signal, so the process writes no error message of its own.
-- Exit code 0 with `restartPolicy: Always`: a Deployment's pods use this policy, so a container that finishes its work is started again anyway, and `CrashLoopBackOff` follows even though every run succeeded.
+- Exit code 0 with `restartPolicy: Always`: a {{< term deployment >}}'s pods use this policy, so a container that finishes its work is started again anyway, and `CrashLoopBackOff` follows even though every run succeeded.
 
 References: [exit(3)](https://man7.org/linux/man-pages/man3/exit.3.html), [wait(2)](https://man7.org/linux/man-pages/man2/wait.2.html), [signal(7)](https://man7.org/linux/man-pages/man7/signal.7.html), [kill(1)](https://man7.org/linux/man-pages/man1/kill.1.html), [abort(3)](https://man7.org/linux/man-pages/man3/abort.3.html), [pid_namespaces(7)](https://man7.org/linux/man-pages/man7/pid_namespaces.7.html), [Bash exit status](https://www.gnu.org/software/bash/manual/html_node/Exit-Status.html), [docker run exit status](https://docs.docker.com/reference/cli/docker/container/run/#exit-status), [Pod lifecycle](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/), [Jobs](https://kubernetes.io/docs/concepts/workloads/controllers/job/), [Node-pressure eviction](https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/), [Kubelet configuration](https://kubernetes.io/docs/reference/config-api/kubelet-config.v1beta1/), [Control Group v2](https://docs.kernel.org/admin-guide/cgroup-v2.html)

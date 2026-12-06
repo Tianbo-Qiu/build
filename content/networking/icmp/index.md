@@ -53,7 +53,7 @@ What ping reported as the network changed:
 
 - mdev is the spread of the round-trip times, so a high one means jitter. The host that ignored echo requests had `icmp_echo_ignore_all` set.
 - Ping doesn't retransmit; a lost request or reply is just counted as loss.
-- No reply doesn't mean no host. `quiet` ignored every echo request, yet a TCP connection to its port 80 was refused at once, with an RST, so it was up.
+- No reply doesn't mean no host. `quiet` ignored every echo request, yet a {{< term tcp >}} connection to its {{< term port >}} 80 was refused at once, with an RST, so it was up.
 - The first ping to a new address on a link took 105 ms instead of 52, because the kernel first resolved the address with ARP.
 
 ## The kernel answers
@@ -87,7 +87,7 @@ Errors the lab produced:
 
 - A TCP port with no listener sends an RST, not ICMP, and `connect()` reported the same `Connection refused` after 53 ms. A firewall can reject with either.
 - The UDP socket learned of the error late. Its first `send()` succeeded; the error then arrived and was reported by the second `send()`; the third succeeded again.
-- Fragmentation needed, type 3 code 4, puts the next link's MTU in the unused field, which is how [path MTU discovery]({{< ref "/networking/addressing" >}}) learns it.
+- Fragmentation needed, type 3 code 4, puts the next link's {{< term mtu >}} in the unused field, which is how [path MTU discovery]({{< ref "/networking/addressing" >}}) learns it.
 - A host never sends an error about an ICMP error, about a broadcast or multicast packet, or about any fragment but the first, so errors can't multiply.
 
 Common types:

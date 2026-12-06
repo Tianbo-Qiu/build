@@ -19,7 +19,7 @@ When tuning prompts or adding self-critique stops improving an application's [ev
 
 - Run it: execute generated code and return its output, error message, or failing tests. Self-Debugging (Chen et al., 2023) and Reflexion (Shinn et al., 2023) work this way.
 - Match it: search the output for text it must not contain, such as competitors' names, with a regular expression.
-- Count it: measure the output against a limit, such as words or characters. Models write in tokens, not words, so code counts words more reliably than the model does.
+- Count it: measure the output against a limit, such as words or characters. Models write in {{< term token "tokens" >}}, not words, so code counts words more reliably than the model does.
 - Look it up: compare a claim with a trusted source, through web search or a database.
 
 A lookup example: a draft says the Taj Mahal was built in 1648. A search returns UNESCO's description, that it was built "between 1631 and 1648" by order of the Mughal emperor Shah Jahan. Given that text, the revision can give the full period instead of the end year.

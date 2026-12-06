@@ -5,7 +5,7 @@ date = '2026-12-05T18:50:32Z'
 
 The MTU (maximum transmission unit) is the largest IP packet a link can carry in one frame, headers included: 1,500 bytes on Ethernet. Every link has its own MTU, and a packet crosses many links between two hosts. The smallest MTU along the way is the path MTU, and it limits every packet on that path. A packet larger than the next link's MTU is either split into fragments or dropped with an ICMP error that tells the sender to send smaller ones.
 
-The mental model: the MTU belongs to the link, and IP has to live with it. TCP sizes its own segments to fit, so a TCP program never chooses a packet size. UDP and ICMP send what the program hands them, so a UDP program has to stay within the path MTU itself.
+The mental model: the MTU belongs to the link, and IP has to live with it. {{< term tcp >}} sizes its own segments to fit, so a TCP program never chooses a packet size. UDP and ICMP send what the program hands them, so a UDP program has to stay within the path MTU itself.
 
 ![Four hosts in a row: client, r1, r2, and server. The link from client to r1 has MTU 1500, the link from r1 to r2 has MTU 1400, and the link from r2 to server has MTU 1500. The smallest, 1400, is the path MTU.](path.svg)
 
@@ -82,7 +82,7 @@ A tunnel wraps each packet in another packet, so the inner packet loses room to 
 ## Too big: fragment or drop
 
 - A packet larger than the next link's MTU is fragmented if DF is clear, and dropped if DF is set. The router that drops it sends ICMP "fragmentation needed", type 3 code 4, with the next link's MTU in it. [IP packets]({{< ref "/networking/ip" >}}) shows the fragments' fields.
-- Fragments are fragile. Losing one loses the whole packet. Only the first fragment carries the port numbers, so a firewall or NAT router that filters on ports can't match the rest without reassembling them first. Linux holds fragments in memory for up to 30 seconds waiting for the set.
+- Fragments are fragile. Losing one loses the whole packet. Only the first fragment carries the {{< term port >}} numbers, so a firewall or {{< term nat >}} router that filters on ports can't match the rest without reassembling them first. Linux holds fragments in memory for up to 30 seconds waiting for the set.
 - IPv6 routers never fragment. They drop the packet and send ICMPv6 "packet too big". With the middle link at 1,400, a 1,452-byte ping got `Packet too big: mtu=1400` from `r1`. After that, the client fragmented it itself: 1,352 bytes of data in the first fragment, the most that fits under 1,400 with the 40-byte header and an 8-byte fragment header.
 - Linux sets DF on every TCP packet and, by default, on UDP datagrams that fit the path MTU. A UDP datagram larger than the path MTU is fragmented by the sender instead.
 

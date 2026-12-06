@@ -3,7 +3,7 @@ title = 'DNS'
 date = '2026-11-19T04:41:48Z'
 +++
 
-DNS (Domain Name System) is the internet's distributed database that turns names, such as `example.com`, into IP addresses and other data. Programs connect by IP address, but people and configuration use names, and the address behind a name changes as servers move. No single server could hold every name, so DNS splits the namespace into zones, each served by its own authoritative servers, and caches answers along the way.
+DNS (Domain Name System) is the internet's distributed database that turns names, such as `example.com`, into {{< term ip-address "IP addresses" >}} and other data. Programs connect by IP address, but people and configuration use names, and the address behind a name changes as servers move. No single server could hold every name, so DNS splits the namespace into zones, each served by its own authoritative servers, and caches answers along the way.
 
 DNS has these parts:
 
@@ -23,7 +23,7 @@ Examples ran in Alpine containers on Docker with BIND's `dig` 9.20, an unbound 1
 - A name is labels separated by dots, each up to 63 bytes, the whole up to 255. A fully qualified name ends with the root's empty label, written as a trailing dot: `www.example.com.`
 - Each zone's servers answer for the names in it and delegate subzones with NS records. The root zone delegates `com`; the `com` zone delegates `example.com` to Cloudflare's servers.
 - The root zone is served from 13 names, `a` to `m.root-servers.net`, each reached by anycast at many sites worldwide. Resolvers ship with their addresses.
-- A query normally travels over UDP port 53. An answer too large for UDP sets the truncated flag, and the client retries over TCP. The lab's queries advertised a UDP buffer of 1,232 bytes, a size chosen so answers fit in one packet without IP fragmentation.
+- A query normally travels over UDP {{< term port >}} 53. An answer too large for UDP sets the truncated flag, and the client retries over {{< term tcp >}}. The lab's queries advertised a UDP buffer of 1,232 bytes, a size chosen so answers fit in one packet without IP fragmentation.
 
 ## Resource records
 
@@ -93,7 +93,7 @@ The host checks `/etc/hosts` first, by default. Docker gives containers on user-
 
 ## In Kubernetes
 
-Each pod's `/etc/resolv.conf` points at the cluster's DNS Service, CoreDNS:
+Each {{< term pod >}}'s `/etc/resolv.conf` points at the cluster's DNS Service, CoreDNS:
 
 ```text
 search default.svc.cluster.local svc.cluster.local cluster.local

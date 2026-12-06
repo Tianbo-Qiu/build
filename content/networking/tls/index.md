@@ -162,14 +162,14 @@ curl printed `SSL certificate verify ok` and `host "web" matched cert's "web"`. 
 | Change | Result |
 |---|---|
 | No `--cacert`, so the lab CA isn't trusted | `unable to get local issuer certificate` |
-| Connecting by IP address, `https://172.22.0.2/` | `no alternative certificate subject name matches target ipv4 address` |
+| Connecting by {{< term ip-address >}}, `https://172.22.0.2/` | `no alternative certificate subject name matches target ipv4 address` |
 | Server started with a key that isn't the certificate's | The server didn't start: `key values mismatch` |
 
 ## What stays visible
 
 Encryption hides the content, not the connection. In the TLS 1.3 capture, an observer could read:
 
-- IP addresses and ports, which TCP and IP need to deliver packets.
+- IP addresses and {{< term port "ports" >}}, which TCP and IP need to deliver packets.
 - The ClientHello: the server name `web`, carried in the Server Name Indication (SNI) extension so a server with many names can pick the right certificate, and the offered application protocols.
 - The sizes and timing of every packet.
 

@@ -3,14 +3,14 @@ title = 'The Kubernetes network model'
 date = '2026-11-14T18:36:10Z'
 +++
 
-The Kubernetes network model is the set of rules every cluster's network must follow: each {{< term pod >}} gets its own IP address, and every pod can reach every other pod at that address, on any {{< term node >}}, without address translation. Before Kubernetes, a container usually got an address on a private network inside its host, which other hosts couldn't reach. To be reached from another host, a container's port had to be mapped to a port on the host, and two containers couldn't both be published on the host's port 80. Kubernetes drops that: a pod can be treated like a small machine of its own, with its own address and every port free.
+The Kubernetes network model is the set of rules every cluster's network must follow: each {{< term pod >}} gets its own {{< term ip-address >}}, and every pod can reach every other pod at that address, on any {{< term node >}}, without address translation. Before Kubernetes, a container usually got an address on a private network inside its host, which other hosts couldn't reach. To be reached from another host, a container's {{< term port >}} had to be mapped to a port on the host, and two containers couldn't both be published on the host's port 80. Kubernetes drops that: a pod can be treated like a small machine of its own, with its own address and every port free.
 
 The model has these rules:
 
 - One IP per pod: each pod gets a unique address across the whole cluster. The containers in a pod share it, and reach each other over `localhost`.
-- Pod to pod: every pod can reach every other pod directly, on the same node or another, with no proxy and no NAT (network address translation). The receiver sees the sender's real pod IP.
+- Pod to pod: every pod can reach every other pod directly, on the same node or another, with no proxy and no {{< term nat >}} (network address translation). The receiver sees the sender's real pod IP.
 - Node to pod: agents on a node, such as the {{< term kubelet >}}, can reach every pod on that node.
-- Exceptions only on purpose: the rules hold unless the cluster deliberately segments the network, such as with NetworkPolicy.
+- Exceptions only on purpose: the rules hold unless the cluster deliberately segments the network, such as with {{< term network-policy >}}.
 
 ![Two nodes. Node kind-worker2, at 172.21.0.2, has the pod range 10.244.1.0/24 and runs pod client at 10.244.1.6. Node kind-worker, at 172.21.0.4, has the pod range 10.244.2.0/24 and runs pod web at 10.244.2.5. The client pod connects to 10.244.2.5 directly, and the packet arrives from 10.244.1.6, with no NAT. The node kind-worker2 also connects to the web pod directly.](model.svg)
 
@@ -30,9 +30,9 @@ The outside sources show that pod IPs are addresses inside the cluster. A contai
 
 The Kubernetes docs split cluster networking into four problems. The network model covers the first two; [Services]({{< ref "/k8s/service" >}}) build on it for the last two:
 
-- Container to container, in one pod: over `localhost`, because the pod's containers share one network namespace. [Sidecar containers]({{< ref "/k8s/sidecar" >}}) rely on this.
+- Container to container, in one pod: over `localhost`, because the pod's containers share one {{< term network-namespace >}}. [Sidecar containers]({{< ref "/k8s/sidecar" >}}) rely on this.
 - Pod to pod: by pod IP, as the model requires.
-- Pod to Service: by a Service's fixed IP or DNS name, which kube-proxy forwards to a pod IP.
+- Pod to Service: by a Service's fixed IP or DNS name, which {{< term kube-proxy >}} forwards to a pod IP.
 - Outside to Service: through a NodePort, a load balancer, Ingress, or Gateway API.
 
 ## Who assigns addresses
@@ -82,14 +82,14 @@ This is one way to meet the model: plain routes, which work when all nodes share
 
 ## Node to pod
 
-The kubelet sends health checks, such as readiness probes, from the node to each of its pods, so the model requires that a node reach its own pods. From kind-worker2's own network namespace, outside any pod, `curl http://10.244.2.5` returned status 200. So did the same request from the control-plane node. The nginx log showed those requests coming from the nodes' IPs, `172.21.0.2` and `172.21.0.3`. On kind every node reaches every pod, but the model only requires a node to reach the pods on itself.
+The kubelet sends health checks, such as {{< term readiness-probe "readiness probes" >}}, from the node to each of its pods, so the model requires that a node reach its own pods. From kind-worker2's own network namespace, outside any pod, `curl http://10.244.2.5` returned status 200. So did the same request from the control-plane node. The nginx log showed those requests coming from the nodes' IPs, `172.21.0.2` and `172.21.0.3`. On kind every node reaches every pod, but the model only requires a node to reach the pods on itself.
 
 ## Who implements it
 
 Kubernetes defines the model, but most of it is built by other software on each node:
 
-- The container runtime, such as containerd, creates each pod's network namespace through the Container Runtime Interface.
-- A network plugin connects that namespace to the pod network and gives the pod its IP. Most runtimes call it through the Container Network Interface (CNI), so these are called CNI plugins. kind installs kindnet; Calico, Cilium, and Flannel are common elsewhere.
+- The {{< term container-runtime >}}, such as containerd, creates each pod's network namespace through the Container Runtime Interface.
+- A network plugin connects that namespace to the pod network and gives the pod its IP. Most runtimes call it through the Container Network Interface (CNI), so these are called {{< term cni-plugin "CNI plugins" >}}. kind installs kindnet; Calico, Cilium, and Flannel are common elsewhere.
 - kube-proxy, or a network plugin that replaces it, implements Services on top of pod IPs.
 - The network plugin also enforces NetworkPolicy. A plugin that doesn't support it accepts NetworkPolicy objects and ignores them.
 

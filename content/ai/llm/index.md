@@ -3,7 +3,7 @@ title = 'Large language models'
 date = '2026-11-07T23:15:27Z'
 +++
 
-A large language model (LLM) is a neural network trained on a very large amount of text to predict the next token, a small piece of text, from the tokens before it. It writes by repeating that one step: predict a token, append it, and predict again. Answering, translating, summarizing, and writing code are all that same step, because each can be posed as text to continue. Before LLMs, each of those tasks usually needed its own program or its own trained model.
+A large language model (LLM) is a {{< term neural-network >}} trained on a very large amount of text to predict the next {{< term token >}}, a small piece of text, from the tokens before it. It writes by repeating that one step: predict a token, append it, and predict again. Answering, translating, summarizing, and writing code are all that same step, because each can be posed as text to continue. Before LLMs, each of those tasks usually needed its own program or its own trained model.
 
 ## Components
 
@@ -26,7 +26,7 @@ Text in and out:
 
 - Token: the unit a model reads and writes, often a word or part of a word. Limits and API prices are counted in tokens.
 - Prompt: the text given to the model, which it continues.
-- Context window: the most tokens a model can take in at once, prompt and reply together.
+- {{< term context-window "Context window" >}}: the most tokens a model can take in at once, prompt and reply together.
 - Temperature: a setting for how random the choice of each token is. Low values favor the most likely tokens.
 - Multimodal: able to take in, or produce, images, audio, or video as well as text. The other media are turned into tokens too.
 
@@ -51,13 +51,13 @@ Training:
 Using a model:
 
 - System prompt: instructions from the application, placed before the conversation.
-- Hallucination: a fluent statement that is false. A model produces likely text and doesn't look facts up.
+- {{< term hallucination "Hallucination" >}}: a fluent statement that is false. A model produces likely text and doesn't look facts up.
 - Knowledge cutoff: the date the training data ends. The model knows nothing later unless the prompt includes it.
 - Prompting: steering a model through what the prompt says, such as instructions and examples. It changes no weights, unlike fine-tuning.
 - RAG: retrieval-augmented generation. The application searches documents, often by comparing embeddings, and puts the best matches into the prompt, so the model answers from them.
 - Reasoning model: a model trained to work through a long chain of thought before it answers.
 - Reasoning tokens: the tokens a reasoning model writes while thinking, before its answer. Spending more of them, called test-time compute, often improves hard answers, and they're usually billed as output tokens.
-- Tool use: the model writes a request for a tool, such as a search or a command, and the application runs it and returns the result.
+- {{< term tool-use "Tool use" >}}: the model writes a request for a tool, such as a search or a command, and the application runs it and returns the result.
 - Agent: a model that works in a loop of tool calls toward a goal, such as editing code until the tests pass. See [Agentic design patterns]({{< ref "/ai/agentic-patterns" >}}).
 - Open weights: weights published for anyone to download and run, as with Llama, Qwen, and DeepSeek.
 
@@ -84,7 +84,7 @@ qwen2.5:0.5b | The model's name in Ollama's library, then a size tag, here 0.5 b
 - 2018, [GPT](https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf) (paper, OpenAI). Pretrain on raw text first, then fine-tune for a task.
 - 2018, [BERT](https://arxiv.org/abs/1810.04805) (paper, Google). The same pretraining idea, reading text in both directions. It set records on language-understanding benchmarks.
 - 2019, [GPT-2](https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf) (model, OpenAI). 1.5 billion parameters. It began to translate and summarize with no task-specific training.
-- 2020, [Scaling laws](https://arxiv.org/abs/2001.08361) (paper, OpenAI). Loss falls predictably as parameters, data, and compute grow, so bigger runs could be planned.
+- 2020, [Scaling laws](https://arxiv.org/abs/2001.08361) (paper, OpenAI). {{< term loss "Loss" >}} falls predictably as parameters, data, and compute grow, so bigger runs could be planned.
 - 2020, [GPT-3](https://arxiv.org/abs/2005.14165) (paper, OpenAI). 175 billion parameters. It learns a task from a few examples in the prompt, called in-context learning.
 - 2021, [Codex and GitHub Copilot](https://arxiv.org/abs/2107.03374) (product, OpenAI and GitHub). A GPT model trained on public code, completing code inside the editor.
 - 2022, [Chain-of-thought prompting](https://arxiv.org/abs/2201.11903) (paper, Google). Showing step-by-step answers in the prompt improves multi-step reasoning.
