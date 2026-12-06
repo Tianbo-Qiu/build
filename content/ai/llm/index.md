@@ -16,7 +16,7 @@ An LLM in use has four parts:
 
 ![The tokenizer turns "The capital of France is" into the token IDs 464, 3139, 286, 4881, and 318. GPT-2 small runs them through its layers and returns a probability for each of its 50,257 tokens: " the" 8.5%, " now" 4.8%, " a" 4.6%, and so on. One token, " the", is picked and appended, and the model runs again, drawn as a dashed arrow.](overview.svg)
 
-The model's numbers are set by training, in two stages. Pretraining on raw text makes a base model, which continues any text. Post-training on example conversations and feedback turns it into a chat model, which follows instructions and ends its turn.
+The model's numbers are set by [training]({{< ref "/ai/deep-learning/autograd" >}}), in two stages. Pretraining on raw text makes a base model, which continues any text. Post-training on example conversations and feedback turns it into a chat model, which follows instructions and ends its turn.
 
 ![Text from the web, books, and code goes into pretraining, which predicts the next token and produces a base model. The base model goes through supervised fine-tuning on example conversations, then reinforcement learning from feedback, which produces a chat model.](training.svg)
 

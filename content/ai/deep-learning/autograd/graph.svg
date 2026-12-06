@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" role="img" aria-label="The computation graph of loss = (w × x + b − y)², with w = 2, x = 3, b = 1, and y = 10. Forward, left to right: p = w × x is 6 (MulBackward0), z = p + b is 7 (AddBackward0), d = z − y is −3 (SubBackward0), and loss = d² is 9 (PowBackward0). Backward, right to left, in blue: the derivative of the loss is 1 at loss, −6 at d, z, and p, so b.grad is −6 and w.grad is −18. x and y get no gradient.">
+<style>
+.ink{fill:#222} .muted{fill:#666} .new{fill:#0645ad}
+.box{fill:none;stroke:#222;stroke-width:2} .grad{fill:none;stroke:#0645ad;stroke-width:2.5}
+.arrow{stroke:#222;stroke-width:2;fill:none} .head{fill:#222}
+.back{stroke:#0645ad;stroke-width:2.5;fill:none} .bhead{fill:#0645ad}
+text{font-family:"Libre Franklin",-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:22px}
+.num{font-family:"JetBrains Mono",Menlo,Consolas,monospace;font-size:20px} .fn{font-family:"JetBrains Mono",Menlo,Consolas,monospace;font-size:16px}
+@media (prefers-color-scheme: dark){.ink{fill:#ddd}.muted{fill:#aaa}.new{fill:#8ab4f8}.box{stroke:#ddd}.grad{stroke:#8ab4f8}.arrow{stroke:#ddd}.head{fill:#ddd}.back{stroke:#8ab4f8}.bhead{fill:#8ab4f8}}
+</style>
+<rect class="box" x="214" y="20" width="156" height="96" rx="8"/>
+<text class="ink" x="292" y="50" text-anchor="middle">x</text>
+<text class="num muted" x="292" y="78" text-anchor="middle">3</text>
+<text class="muted" x="292" y="106" text-anchor="middle">no grad</text>
+<rect class="grad" x="408" y="20" width="156" height="96" rx="8"/>
+<text class="ink" x="486" y="50" text-anchor="middle">b</text>
+<text class="num muted" x="486" y="78" text-anchor="middle">1</text>
+<text class="new" x="486" y="106" text-anchor="middle">grad −6</text>
+<rect class="box" x="602" y="20" width="156" height="96" rx="8"/>
+<text class="ink" x="680" y="50" text-anchor="middle">y</text>
+<text class="num muted" x="680" y="78" text-anchor="middle">10</text>
+<text class="muted" x="680" y="106" text-anchor="middle">no grad</text>
+<line class="arrow" x1="292.0" y1="116" x2="292.0" y2="152"/><path class="head" d="M292.0 164 L284.0 148 L300.0 148 Z"/>
+<line class="arrow" x1="486.0" y1="116" x2="486.0" y2="152"/><path class="head" d="M486.0 164 L478.0 148 L494.0 148 Z"/>
+<line class="arrow" x1="680.0" y1="116" x2="680.0" y2="152"/><path class="head" d="M680.0 164 L672.0 148 L688.0 148 Z"/>
+<rect class="grad" x="20" y="164" width="156" height="124" rx="8"/>
+<text class="ink" x="98" y="194" text-anchor="middle">w</text>
+<text class="num muted" x="98" y="222" text-anchor="middle">2</text>
+<text class="new" x="98" y="250" text-anchor="middle">grad −18</text>
+<rect class="box" x="214" y="164" width="156" height="124" rx="8"/>
+<text class="ink" x="292" y="194" text-anchor="middle">p = w × x</text>
+<text class="num muted" x="292" y="222" text-anchor="middle">6</text>
+<text class="fn muted" x="292" y="250" text-anchor="middle">MulBackward0</text>
+<text class="fn new" x="292" y="320" text-anchor="middle">∂loss/∂p = −6</text>
+<rect class="box" x="408" y="164" width="156" height="124" rx="8"/>
+<text class="ink" x="486" y="194" text-anchor="middle">z = p + b</text>
+<text class="num muted" x="486" y="222" text-anchor="middle">7</text>
+<text class="fn muted" x="486" y="250" text-anchor="middle">AddBackward0</text>
+<text class="fn new" x="486" y="320" text-anchor="middle">∂loss/∂z = −6</text>
+<rect class="box" x="602" y="164" width="156" height="124" rx="8"/>
+<text class="ink" x="680" y="194" text-anchor="middle">d = z − y</text>
+<text class="num muted" x="680" y="222" text-anchor="middle">−3</text>
+<text class="fn muted" x="680" y="250" text-anchor="middle">SubBackward0</text>
+<text class="fn new" x="680" y="320" text-anchor="middle">∂loss/∂d = −6</text>
+<rect class="box" x="796" y="164" width="156" height="124" rx="8"/>
+<text class="ink" x="874" y="194" text-anchor="middle">loss = d²</text>
+<text class="num muted" x="874" y="222" text-anchor="middle">9</text>
+<text class="fn muted" x="874" y="250" text-anchor="middle">PowBackward0</text>
+<text class="fn new" x="874" y="320" text-anchor="middle">∂loss/∂loss = 1</text>
+<line class="arrow" x1="176" y1="226.0" x2="202" y2="226.0"/><path class="head" d="M214 226.0 L198 218.0 L198 234.0 Z"/>
+<line class="arrow" x1="370" y1="226.0" x2="396" y2="226.0"/><path class="head" d="M408 226.0 L392 218.0 L392 234.0 Z"/>
+<line class="arrow" x1="564" y1="226.0" x2="590" y2="226.0"/><path class="head" d="M602 226.0 L586 218.0 L586 234.0 Z"/>
+<line class="arrow" x1="758" y1="226.0" x2="784" y2="226.0"/><path class="head" d="M796 226.0 L780 218.0 L780 234.0 Z"/>
+<line class="back" x1="952" y1="350" x2="40" y2="350"/><path class="bhead" d="M28 350 L44 342 L44 358 Z"/>
+<text class="new" x="20" y="390">loss.backward(): the chain rule, from loss back to w and b</text>
+</svg>
