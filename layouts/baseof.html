@@ -29,8 +29,8 @@
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme="light"]) { --fg: #ddd; --muted: #999; --bg: #111; --link: #8ab4f8; --line: #333; --code-bg: #1a1a1a; --mark: #383838; }
     }
-    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) :is(.cal a, .label) { background: var(--day-dark, var(--mark)); } }
-    :root[data-theme="dark"] :is(.cal a, .label) { background: var(--day-dark, var(--mark)); }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) :is(.label) { background: var(--day-dark, var(--mark)); } }
+    :root[data-theme="dark"] :is(.label) { background: var(--day-dark, var(--mark)); }
     :root[data-theme="dark"] { color-scheme: dark; --fg: #ddd; --muted: #999; --bg: #111; --link: #8ab4f8; --line: #333; --code-bg: #1a1a1a; --mark: #383838; }
     :root[data-theme="light"] { color-scheme: light; }
     body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.75 var(--serif); }
@@ -103,12 +103,16 @@
     .tool-org a { color: inherit; display: inline-block; padding: .2rem 0; }
     .tool-icon { width: 20px; height: 20px; margin-right: .5em; vertical-align: -4px; padding: 1px; border-radius: 4px; background: #fff; }
     .tool-links { display: block; margin-top: .2em; font: .9rem/1.75 var(--sans); }
-    .cal { display: table; margin: 0 0 1rem; font: .9rem/1 var(--sans); text-align: center; }
-    .cal caption { padding-bottom: .5rem; font-weight: 600; text-align: left; }
-    .cal th, .cal td { width: 2.25rem; height: 2.25rem; padding: 0; border: 0; text-align: center; vertical-align: middle; }
-    .cal th { color: var(--muted); font-weight: 400; }
-    .cal td { color: var(--muted); }
-    .cal a { display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--day, var(--mark)); color: var(--fg); font-weight: 600; text-decoration: none; }
+    .timeline { --pick: color-mix(in srgb, var(--link) 32%, var(--bg)); --pick-dark: color-mix(in srgb, var(--link) 60%, var(--bg)); margin: 0 0 1.5rem; padding-left: 1.25rem; border-left: 2px solid var(--line); }
+    .timeline h3 { margin: 0 0 .6rem; color: var(--muted); font: 600 .8rem/1.6 var(--sans); letter-spacing: .06em; text-transform: uppercase; }
+    .timeline h3:not(:first-child) { margin-top: 1.4rem; }
+    .timeline ol { margin: 0; padding: 0; list-style: none; }
+    .timeline li { position: relative; }
+    .timeline li::before { content: ""; position: absolute; left: calc(-1.25rem - 7px); top: .5rem; box-sizing: border-box; width: 12px; height: 12px; border: 1px solid color-mix(in srgb, var(--fg) 30%, transparent); border-radius: 50%; background: var(--day, var(--pick)); box-shadow: 0 0 0 3px var(--bg); }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .timeline li::before { background: var(--day-dark, var(--pick-dark)); } }
+    :root[data-theme="dark"] .timeline li::before { background: var(--day-dark, var(--pick-dark)); }
+    .timeline .day time { font-weight: 400; color: var(--muted); }
+    .timeline .day .what { font-weight: 600; }
     .label { margin-left: .4em; padding: .1em .5em; border-radius: 1em; background: var(--day); font-size: .8rem; font-weight: 400; }
     .day .what { display: block; font-weight: 400; }
     .day { margin: 0 0 1rem; scroll-margin-top: 1rem; }
