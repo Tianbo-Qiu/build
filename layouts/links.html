@@ -11,7 +11,10 @@
       <h2>{{ $cat }}</h2>
       <dl class="tools">
         {{- range sort (where $links "cat" $cat) "key" }}
-          <dt id="{{ .id }}"><a href="{{ .l.url }}">{{ .l.name }}</a></dt>
+          <dt id="{{ .id }}"><span>
+            {{- $icon := printf "links/%s.png" .id }}
+            {{- if fileExists (printf "static/%s" $icon) }}<img class="tool-icon" src="{{ $icon | relURL }}" alt="" width="20" height="20">{{ end }}
+            {{- "" }}<a href="{{ .l.url }}">{{ .l.name }}</a></span></dt>
           <dd>
             {{ .l.desc }}
             {{- with .l.note }}{{ with site.GetPage . }}<span class="tool-links">Used in <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></span>{{ else }}{{ errorf "data/links.toml: no page %q" . }}{{ end }}{{ end }}
