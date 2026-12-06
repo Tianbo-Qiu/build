@@ -4,13 +4,37 @@ A personal knowledge base about building software, built with Hugo. Notes live i
 
 ## Writing notes
 
-Notes explain how a thing really works, from first principles, the way Feynman would. A reader new to the topic should finish one note understanding it.
+Notes explain how a thing really works, from first principles, the way Feynman would. The test: a person or an agent who knows nothing of the topic reads one note and comes away with both the big idea and the details, without needing another source.
 
-- Open with one sentence that defines the title's term.
-- Say why the thing exists and what the alternative is.
-- Build each idea on the one before it, in plain words, then use the proper term.
-- Add one concrete example that shows the concept at work, written as prose.
-- Keep it short: a few paragraphs, one topic per paragraph, 3–5 sentences each.
+The note forms described below (concept, overview, walkthrough, reference) are starting points, not rules. Choose or adapt whatever layout makes a topic clearest, such as a list of key ideas, a table that sets things side by side, a worked example, or a diagram, and update this file when a new form proves itself.
+
+Structure:
+
+- Start from why: the problem the thing solves, in terms the reader already has, and what people do without it. The Gradients note starts from a model's adjustable weights and a loss to lower.
+- Put the whole picture first. The opening paragraph alone gives the main point, so a reader who stops there still has it. A short list of key ideas follows, and then sections that each add one layer of detail, each step following from the one before.
+- Say what the note assumes, and link the note to read first when it builds on another.
+- Introduce each term where it's first needed, not all up front, and go from a simple example to a harder one.
+- Use headings only when a note has distinct parts. A heading says what its section shows ("Why right to left"), and every heading has text under it.
+
+Explaining:
+
+- New ideas, Feynman's way: a plain picture or a small experiment comes first, and the name after, such as nudging an input to see a derivative before the calculus rule.
+- Compare with something the reader knows, such as a hillside for a gradient, and say where the comparison stops holding.
+- Show the main idea from more than one angle: a number, a picture, an analogy, code.
+- Make it concrete and worked: every rule has an example with real numbers, and no step is skipped. Arithmetic a reader might not know, such as a matrix times a vector, is written out once.
+- Explain why things are the way they are, such as a design choice, a constraint, or history, and give the alternatives or counterexamples where they exist.
+- If an idea won't explain simply, understand it better before writing, rather than writing around it.
+
+Paragraphs:
+
+- The first sentence states the paragraph's point. One topic per paragraph, 3–5 sentences. Several one-sentence paragraphs in a row should be a list.
+
+Figures and code:
+
+- Decide a figure's takeaway before drawing it, and put about one paragraph's worth of information in it. Show the big picture first, then one figure per part, and mark the part to look at in blue.
+- Code is correct and has been run, short but never wrong for the sake of short, and goes from the simplest case to harder ones. Say how to run it.
+
+Finally, read the finished note against its opening: it delivers what the first paragraph promises, and nothing else has crept in.
 
 Style:
 
@@ -18,7 +42,7 @@ Style:
 - Pick one term for each idea and use it every time.
 - Don't explain a term with another unexplained term.
 - No bold for terms or emphasis.
-- No filler headings. A note normally has only its title.
+- No filler headings.
 - No shell commands or command output in concept notes. Walkthrough notes are the exception (see below).
 - Use the serial (Oxford) comma.
 
@@ -46,7 +70,7 @@ Diagrams are written in [D2](https://d2lang.com/). Some words are reserved D2 ke
 
 References go on the last line and point to primary sources only, never to the book or course being studied.
 
-Guides followed: [Google Technical Writing One](https://developers.google.com/tech-writing/one), [Google developer documentation style guide](https://developers.google.com/style), [Microsoft Writing Style Guide](https://learn.microsoft.com/en-us/style-guide/welcome/), and [Diátaxis explanation](https://diataxis.fr/explanation/).
+Guides followed: [Google Technical Writing One](https://developers.google.com/tech-writing/one) and [Two](https://developers.google.com/tech-writing/two), [Google developer documentation style guide](https://developers.google.com/style), [Microsoft Writing Style Guide](https://learn.microsoft.com/en-us/style-guide/welcome/), [Diátaxis explanation](https://diataxis.fr/explanation/), and [Research Debt](https://distill.pub/2017/research-debt/) (Olah and Carter) on why clear explanation is worth the work.
 
 ## Site
 
