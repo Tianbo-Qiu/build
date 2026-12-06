@@ -4,7 +4,7 @@
     {{ .Content }}
     {{- with site.GetPage "/days" }}
       {{- with .RegularPages }}
-        <h2>Days</h2>
+        <div class="days-head"><h2>Days</h2><button class="days-toggle" type="button" hidden>Collapse all</button></div>
         <div class="timeline">
         {{- range .ByDate.Reverse.GroupByDate "January 2006" }}
           <h3>{{ .Key }}</h3>
@@ -12,7 +12,7 @@
           {{- range .Pages }}
             {{- $l := "" }}{{ with .Params.label }}{{ $l = index site.Data.days . }}{{ end }}
             <li{{ with $l }} style="--day: {{ .light }}; --day-dark: {{ .dark }}"{{ end }}>
-              <details class="day" id="{{ .Date.Format "2006-01-02" }}">
+              <details class="day" id="{{ .Date.Format "2006-01-02" }}" open>
                 <summary><time datetime="{{ .Date.Format "2006-01-02T15:04:05-07:00" }}">{{ .Date.Format "Jan 2, 3:04 PM" }}</time>{{ with $l }} <span class="label">{{ .name }}</span>{{ end }}<span class="what">{{ .Title }}</span></summary>
                 {{ .Content }}
               </details>
@@ -22,13 +22,30 @@
         {{- end }}
         </div>
         <script>
-          // Following a link to an entry, such as /about/#2026-12-03, opens it.
+          // Entries start open. Following a link to one, such as /about/#2026-12-03, opens it if it was closed.
           function openDay() {
             var d = location.hash && document.getElementById(location.hash.slice(1));
             if (d && d.tagName === "DETAILS") d.open = true;
           }
           addEventListener("hashchange", openDay);
           openDay();
+
+          // One button collapses every entry, or expands them all when all are closed.
+          var toggle = document.querySelector(".days-toggle");
+          var days = document.querySelectorAll(".timeline details");
+          function label() {
+            var anyOpen = Array.prototype.some.call(days, function (d) { return d.open; });
+            toggle.textContent = anyOpen ? "Collapse all" : "Expand all";
+            return anyOpen;
+          }
+          toggle.addEventListener("click", function () {
+            var open = !label();
+            days.forEach(function (d) { d.open = open; });
+            label();
+          });
+          days.forEach(function (d) { d.addEventListener("toggle", label); });
+          toggle.hidden = false;
+          label();
         </script>
       {{- end }}
     {{- end }}
