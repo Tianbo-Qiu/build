@@ -1,7 +1,7 @@
 +++
 title = 'Autograd'
 date = '2026-12-06T04:06:48Z'
-weight = 1
+weight = 2
 +++
 
 Autograd is the part of a {{< term deep-learning-framework >}} that computes {{< term gradient "gradients" >}} automatically. A gradient says how much a result, such as a model's {{< term loss >}}, changes as each input changes. The forward pass computes the loss and records how; the backward pass reads the record in reverse to find each weight's gradient.
@@ -12,7 +12,7 @@ Autograd has four parts:
 
 - The forward pass: the code that computes the loss. It records each operation on a tensor that requires gradients.
 - The {{< term computation-graph >}}: that record, one node per operation, linked to the nodes of its inputs.
-- The backward pass: `loss.backward()` walks the graph from the loss back to the weights, applying the chain rule.
+- The backward pass: `loss.backward()` walks the graph from the loss back to the weights, applying the {{< term chain-rule >}}.
 - Gradients: the result, added to each weight's `.grad`, which an optimizer uses to change the weight.
 
 ![The computation graph of loss = (w × x + b − y)², with w = 2, x = 3, b = 1, and y = 10. Forward, left to right: p = w × x is 6 (MulBackward0), z = p + b is 7 (AddBackward0), d = z − y is −3 (SubBackward0), and loss = d² is 9 (PowBackward0). Backward, right to left, in blue: the derivative of the loss is 1 at loss, −6 at d, z, and p, so b.grad is −6 and w.grad is −18. x and y get no gradient.](graph.svg)

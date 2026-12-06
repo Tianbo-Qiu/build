@@ -1,0 +1,21 @@
+grid-columns: 2
+grid-gap: 40
+
+chain: "Along a chain, multiply:\ndy/dx = 3 × 14 = 42" {
+  direction: down
+  x: "x = 2"
+  u: "u = 3x + 1 = 7"
+  y: "y = u² = 49"
+  x -> u: "du/dx = 3"
+  u -> y: "dy/du = 2u = 14"
+}
+
+paths: "Across paths, add:\ndy/dx = 2 + 2 = 4" {
+  direction: down
+  x: "x = 2"
+  m: "y = x × x = 4"
+  x -> m: "first use: 2"
+  x -> m: "second use: 2"
+}
+
+(** -> **)[*].style.font-size: 22

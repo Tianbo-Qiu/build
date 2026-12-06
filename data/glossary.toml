@@ -297,7 +297,7 @@ def = "One number that scores a model's outputs against the expected ones, lower
 
 [backpropagation]
 name = 'backpropagation'
-note = '/ai/deep-learning/autograd'
+note = '/ai/deep-learning/backpropagation'
 def = "The method that computes a neural network's gradients by applying the chain rule from the loss back through the network's operations. It is a special case of reverse-mode automatic differentiation."
 
 [neural-network]
@@ -315,3 +315,8 @@ def = 'A set of nodes joined by one-way links with no loops, so following the li
 [vector-jacobian-product]
 name = 'vector-Jacobian product'
 def = "An operation's Jacobian lists the derivative of each output number with respect to each input number. In the backward pass, multiplying the derivatives that reached the outputs by it gives the derivatives for the inputs."
+
+[chain-rule]
+name = 'chain rule'
+note = '/ai/deep-learning/backpropagation'
+def = 'The rule for the derivative of a function of a function: the rates multiply, dy/dx = dy/du × du/dx. When a value reaches the result along several paths, the products for the paths are added.'

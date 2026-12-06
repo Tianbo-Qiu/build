@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" role="img" aria-label="One neuron as a graph, with x = 2, w = 0.5, b = −0.5, and y = 1. Forward, left to right: u = w × x is 1, z = u + b is 0.5, a = σ(z) is 0.6225, and the loss L = −log a is 0.4741, because y is 1. The local derivatives are du/dw = x = 2, dz/du = dz/db = 1, da/dz = 0.235, and dL/da = −1/a. Backward, right to left, in blue: ∂L/∂L is 1, ∂L/∂a is −1.607, ∂L/∂z and ∂L/∂u are −0.378, so b.grad is −0.378 and w.grad is −0.755. x and y get no gradient.">
+<style>
+.ink{fill:#222} .muted{fill:#666} .new{fill:#0645ad}
+.box{fill:none;stroke:#222;stroke-width:2} .grad{fill:none;stroke:#0645ad;stroke-width:2.5}
+.arrow{stroke:#222;stroke-width:2;fill:none} .head{fill:#222}
+.back{stroke:#0645ad;stroke-width:2.5;fill:none} .bhead{fill:#0645ad}
+text{font-family:"Libre Franklin",-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:22px}
+.num{font-family:"JetBrains Mono",Menlo,Consolas,monospace;font-size:20px} .fn{font-family:"JetBrains Mono",Menlo,Consolas,monospace;font-size:16px}
+@media (prefers-color-scheme: dark){.ink{fill:#ddd}.muted{fill:#aaa}.new{fill:#8ab4f8}.box{stroke:#ddd}.grad{stroke:#8ab4f8}.arrow{stroke:#ddd}.head{fill:#ddd}.back{stroke:#8ab4f8}.bhead{fill:#8ab4f8}}
+</style>
+<rect class="box" x="214" y="20" width="156" height="96" rx="8"/>
+<text class="ink" x="292" y="50" text-anchor="middle">x</text>
+<text class="num muted" x="292" y="78" text-anchor="middle">2</text>
+<text class="muted" x="292" y="106" text-anchor="middle">no grad</text>
+<rect class="grad" x="408" y="20" width="156" height="96" rx="8"/>
+<text class="ink" x="486" y="50" text-anchor="middle">b</text>
+<text class="num muted" x="486" y="78" text-anchor="middle">−0.5</text>
+<text class="new" x="486" y="106" text-anchor="middle">grad −0.378</text>
+<rect class="box" x="796" y="20" width="156" height="96" rx="8"/>
+<text class="ink" x="874" y="50" text-anchor="middle">y</text>
+<text class="num muted" x="874" y="78" text-anchor="middle">1</text>
+<text class="muted" x="874" y="106" text-anchor="middle">no grad</text>
+<line class="arrow" x1="292.0" y1="116" x2="292.0" y2="152"/><path class="head" d="M292.0 164 L284.0 148 L300.0 148 Z"/>
+<line class="arrow" x1="486.0" y1="116" x2="486.0" y2="152"/><path class="head" d="M486.0 164 L478.0 148 L494.0 148 Z"/>
+<line class="arrow" x1="874.0" y1="116" x2="874.0" y2="152"/><path class="head" d="M874.0 164 L866.0 148 L882.0 148 Z"/>
+<rect class="grad" x="20" y="164" width="156" height="124" rx="8"/>
+<text class="ink" x="98" y="194" text-anchor="middle">w</text>
+<text class="num muted" x="98" y="222" text-anchor="middle">0.5</text>
+<text class="new" x="98" y="250" text-anchor="middle">grad −0.755</text>
+<rect class="box" x="214" y="164" width="156" height="124" rx="8"/>
+<text class="ink" x="292" y="194" text-anchor="middle">u = w × x</text>
+<text class="num muted" x="292" y="222" text-anchor="middle">1</text>
+<text class="fn muted" x="292" y="250" text-anchor="middle">du/dw = x = 2</text>
+<text class="fn new" x="292" y="320" text-anchor="middle">∂L/∂u = −0.378</text>
+<rect class="box" x="408" y="164" width="156" height="124" rx="8"/>
+<text class="ink" x="486" y="194" text-anchor="middle">z = u + b</text>
+<text class="num muted" x="486" y="222" text-anchor="middle">0.5</text>
+<text class="fn muted" x="486" y="250" text-anchor="middle">dz/du = 1</text>
+<text class="fn new" x="486" y="320" text-anchor="middle">∂L/∂z = −0.378</text>
+<rect class="box" x="602" y="164" width="156" height="124" rx="8"/>
+<text class="ink" x="680" y="194" text-anchor="middle">a = σ(z)</text>
+<text class="num muted" x="680" y="222" text-anchor="middle">0.6225</text>
+<text class="fn muted" x="680" y="250" text-anchor="middle">da/dz = 0.235</text>
+<text class="fn new" x="680" y="320" text-anchor="middle">∂L/∂a = −1.607</text>
+<rect class="box" x="796" y="164" width="156" height="124" rx="8"/>
+<text class="ink" x="874" y="194" text-anchor="middle">L = −log a</text>
+<text class="num muted" x="874" y="222" text-anchor="middle">0.4741</text>
+<text class="fn muted" x="874" y="250" text-anchor="middle">dL/da = −1/a</text>
+<text class="fn new" x="874" y="320" text-anchor="middle">∂L/∂L = 1</text>
+<line class="arrow" x1="176" y1="226.0" x2="202" y2="226.0"/><path class="head" d="M214 226.0 L198 218.0 L198 234.0 Z"/>
+<line class="arrow" x1="370" y1="226.0" x2="396" y2="226.0"/><path class="head" d="M408 226.0 L392 218.0 L392 234.0 Z"/>
+<line class="arrow" x1="564" y1="226.0" x2="590" y2="226.0"/><path class="head" d="M602 226.0 L586 218.0 L586 234.0 Z"/>
+<line class="arrow" x1="758" y1="226.0" x2="784" y2="226.0"/><path class="head" d="M796 226.0 L780 218.0 L780 234.0 Z"/>
+<line class="back" x1="952" y1="350" x2="40" y2="350"/><path class="bhead" d="M28 350 L44 342 L44 358 Z"/>
+<text class="new" x="20" y="390">backward: multiply local derivatives, from L back to w and b</text>
+</svg>
