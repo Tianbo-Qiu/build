@@ -251,7 +251,7 @@ function start(root) {
 
     // ---- controls under the stage ----
     // Lights and LEDs are settings (one pressed in each group); the view buttons are one-shot moves;
-    // Turntable is a toggle.
+    // Turntable is a toggle that only dragging the bear turns off.
     function syncButtons() {
       for (const b of bar.querySelectorAll("[data-group=light] button, [data-group=led] button")) {
         b.setAttribute("aria-pressed", state[b.closest("[data-group]").dataset.group] === b.dataset.v);
@@ -265,8 +265,7 @@ function start(root) {
       const g = b.closest("[data-group]").dataset.group;
       if (g === "spin") {
         setSpin(!state.spin);
-      } else if (g === "view") {
-        setSpin(false);
+      } else if (g === "view") {   // the turntable, if on, carries on from the new view
         const to = new THREE.Vector3(...VIEWS[b.dataset.v]);
         if (reduced) camera.position.copy(to);
         else fly = { from: camera.position.clone(), to, t: performance.now() };
@@ -294,6 +293,7 @@ function start(root) {
         camera.position.setFromSpherical(s).add(TARGET);
         if (k === 1) fly = null;
       }
+      controls.autoRotate = state.spin && !fly;   // hold the turntable while a view swings in
       if (state.led === "cycle" && !still) setLed(hsl.setHSL(((now - t0) / 6000) % 1, 1, 0.55));
       controls.update(dt);
       aimWash();
