@@ -1,10 +1,10 @@
 +++
 title = 'Backpropagation'
 date = '2026-12-06T06:29:58Z'
-weight = 1
+weight = 2
 +++
 
-Backpropagation is how a neural network works out which way to change each weight so that its {{< term loss >}}, the one number that scores its output, gets smaller. It works in two passes:
+Backpropagation is how a neural network works out which way to change each weight so that its {{< term loss >}}, the one number that scores its output, gets smaller. It builds on [Gradients]({{< ref "/ai/deep-learning/gradients" >}}), which explains what a weight's gradient is. It works in two passes:
 
 - Forward: the input goes through the network's steps, such as multiply, add, and squash, and comes out as a loss.
 - Backward: starting from the loss, each step is visited in reverse, and every weight gets its {{< term gradient >}}: how much the loss changes when that weight changes.
@@ -61,6 +61,6 @@ The sigmoid's factor is 0.25 at z = 0, 0.105 at z = 2, and 0.0066 at z = 5, so a
 
 Going left to right instead, the way forward-mode differentiation does, takes one pass per input. That is cheaper only when a function has few inputs and many outputs, the opposite of training, where millions of weights feed one loss.
 
-In a real network the values are tensors, arrays of many numbers. A step's local derivatives then form a Jacobian, a table of the derivative of each output number with respect to each input number, and the backward pass multiplies the gradient that reached a step by that table, a {{< term vector-jacobian-product >}}. [Autograd]({{< ref "/ai/deep-learning/autograd" >}}) shows PyTorch doing this one recorded operation at a time.
+In a real network the values are tensors, arrays of many numbers. A step's local derivatives then form a {{< term jacobian >}}, a table of the derivative of each output number with respect to each input number, and the backward pass multiplies the gradient that reached a step by that table, a {{< term vector-jacobian-product >}}. [Autograd]({{< ref "/ai/deep-learning/autograd" >}}) shows PyTorch doing this one recorded operation at a time.
 
 References: [Deep Learning, sections 6.3 and 6.5: hidden units, and back-propagation](https://www.deeplearningbook.org/contents/mlp.html) and [section 3.10, the sigmoid's derivative](https://www.deeplearningbook.org/contents/prob.html) (Goodfellow, Bengio, and Courville, 2016), [Learning representations by back-propagating errors](https://www.nature.com/articles/323533a0) (Rumelhart, Hinton, and Williams, 1986), [Automatic differentiation in machine learning: a survey](https://arxiv.org/abs/1502.05767) (Baydin et al., JMLR 2018), [CS231n: Backpropagation, Intuitions](https://cs231n.github.io/optimization-2/), [torch.nn.BCELoss](https://docs.pytorch.org/docs/stable/generated/torch.nn.BCELoss.html)

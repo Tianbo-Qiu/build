@@ -1,10 +1,10 @@
 +++
 title = 'Autograd'
 date = '2026-12-06T04:06:48Z'
-weight = 2
+weight = 3
 +++
 
-Autograd is the part of a {{< term deep-learning-framework >}} that computes {{< term gradient "gradients" >}} automatically. A gradient says how much a result, such as a model's {{< term loss >}}, changes as each input changes. The forward pass computes the loss and records how; the backward pass reads the record in reverse to find each weight's gradient.
+Autograd is the part of a {{< term deep-learning-framework >}} that computes {{< term gradient "gradients" >}} automatically. A gradient says how much a result, such as a model's {{< term loss >}}, changes as each input changes. The forward pass computes the loss and records how; the backward pass reads the record in reverse to find each weight's gradient. It is [backpropagation]({{< ref "/ai/deep-learning/backpropagation" >}}) done by the framework: that note works the same steps by hand.
 
 Training needs those gradients. A model's weights usually start as random numbers, and a loss function scores the model's outputs with one number that is lower when they are better. Each training step moves every weight in the direction that lowers the loss, and the gradient gives that direction. Without autograd, someone works out the derivatives by hand and codes them for each model. Or they estimate them by nudging one weight at a time and running the model again, which takes one extra run per weight.
 

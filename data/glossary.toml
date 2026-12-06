@@ -282,7 +282,7 @@ def = "The record of how a result, such as a model's loss, was computed: one nod
 
 [gradient]
 name = 'gradient'
-note = '/ai/deep-learning/autograd'
+note = '/ai/deep-learning/gradients'
 def = "The derivatives of a result, such as a model's loss, with respect to each input, such as each weight. Each one's sign says which way to move that input to lower the result."
 
 [gradient-descent]
@@ -320,3 +320,13 @@ def = "An operation's Jacobian lists the derivative of each output number with r
 name = 'chain rule'
 note = '/ai/deep-learning/backpropagation'
 def = 'The rule for the derivative of a function of a function: the rates multiply, dy/dx = dy/du × du/dx. When a value reaches the result along several paths, the products for the paths are added.'
+
+[partial-derivative]
+name = 'partial derivative'
+note = '/ai/deep-learning/gradients'
+def = 'How a result changes when one of its inputs moves and every other input stays where it is, written ∂f/∂x.'
+
+[jacobian]
+name = 'Jacobian'
+note = '/ai/deep-learning/gradients'
+def = "For a result of several numbers, the table of the derivative of each output number with respect to each input number: one row per output, each row that output's gradient."

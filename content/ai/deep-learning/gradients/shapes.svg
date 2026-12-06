@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 440" width="840" height="440" role="img" aria-label="A weight matrix and its gradient. Forward: W, a 2 × 3 matrix with rows 0.1, 0.2, 0.3 and 0.4, 0.5, 0.6, times x = (1, 2, 3) gives y = (1.4, 3.2), and the loss L = y₁² + y₂² is 12.2. Below, in blue: W.grad is also 2 × 3, with rows 2.8, 5.6, 8.4 and 6.4, 12.8, 19.2, because each entry is 2 times its row’s y, times its column’s x.">
+<style>
+.ink{fill:#222} .muted{fill:#666} .new{fill:#0645ad}
+.cell{fill:none;stroke:#222;stroke-width:1.5} .gcell{fill:none;stroke:#0645ad;stroke-width:2}
+text{font-family:"Libre Franklin",-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:24px}
+.num{font-family:"JetBrains Mono",Menlo,Consolas,monospace;font-size:22px} .op{font-size:30px}
+@media (prefers-color-scheme: dark){.ink{fill:#ddd}.muted{fill:#aaa}.new{fill:#8ab4f8}.cell{stroke:#ddd}.gcell{stroke:#8ab4f8}}
+</style>
+<text class="ink" x="20" y="30" text-anchor="start">Forward: y = W x, then the loss L</text>
+<text class="ink" x="137" y="86" text-anchor="middle">W, 2 × 3</text>
+<rect class="cell" x="20" y="100" width="78" height="48"/>
+<text class="num ink" x="59" y="132" text-anchor="middle">0.1</text>
+<rect class="cell" x="98" y="100" width="78" height="48"/>
+<text class="num ink" x="137" y="132" text-anchor="middle">0.2</text>
+<rect class="cell" x="176" y="100" width="78" height="48"/>
+<text class="num ink" x="215" y="132" text-anchor="middle">0.3</text>
+<rect class="cell" x="20" y="148" width="78" height="48"/>
+<text class="num ink" x="59" y="180" text-anchor="middle">0.4</text>
+<rect class="cell" x="98" y="148" width="78" height="48"/>
+<text class="num ink" x="137" y="180" text-anchor="middle">0.5</text>
+<rect class="cell" x="176" y="148" width="78" height="48"/>
+<text class="num ink" x="215" y="180" text-anchor="middle">0.6</text>
+<text class="ink op" x="282" y="158" text-anchor="middle">×</text>
+<text class="ink" x="349" y="62" text-anchor="middle">x, 3</text>
+<rect class="cell" x="310" y="76" width="78" height="48"/>
+<text class="num ink" x="349" y="108" text-anchor="middle">1</text>
+<rect class="cell" x="310" y="124" width="78" height="48"/>
+<text class="num ink" x="349" y="156" text-anchor="middle">2</text>
+<rect class="cell" x="310" y="172" width="78" height="48"/>
+<text class="num ink" x="349" y="204" text-anchor="middle">3</text>
+<text class="ink op" x="420" y="158" text-anchor="middle">=</text>
+<text class="ink" x="487" y="86" text-anchor="middle">y, 2</text>
+<rect class="cell" x="448" y="100" width="78" height="48"/>
+<text class="num ink" x="487" y="132" text-anchor="middle">1.4</text>
+<rect class="cell" x="448" y="148" width="78" height="48"/>
+<text class="num ink" x="487" y="180" text-anchor="middle">3.2</text>
+<text class="ink op" x="560" y="158" text-anchor="middle">→</text>
+<text class="ink" x="592" y="146" text-anchor="start">L = y₁² + y₂²</text>
+<text class="num ink" x="592" y="180" text-anchor="start">= 12.2</text>
+<text class="new" x="20" y="262" text-anchor="start">Backward: L.backward() fills W.grad, the shape of W</text>
+<text class="new" x="137" y="306" text-anchor="middle">W.grad, 2 × 3</text>
+<rect class="gcell" x="20" y="320" width="78" height="48"/>
+<text class="num new" x="59" y="352" text-anchor="middle">2.8</text>
+<rect class="gcell" x="98" y="320" width="78" height="48"/>
+<text class="num new" x="137" y="352" text-anchor="middle">5.6</text>
+<rect class="gcell" x="176" y="320" width="78" height="48"/>
+<text class="num new" x="215" y="352" text-anchor="middle">8.4</text>
+<rect class="gcell" x="20" y="368" width="78" height="48"/>
+<text class="num new" x="59" y="400" text-anchor="middle">6.4</text>
+<rect class="gcell" x="98" y="368" width="78" height="48"/>
+<text class="num new" x="137" y="400" text-anchor="middle">12.8</text>
+<rect class="gcell" x="176" y="368" width="78" height="48"/>
+<text class="num new" x="215" y="400" text-anchor="middle">19.2</text>
+<text class="new" x="282" y="362" text-anchor="start">each entry = 2 × its row’s y × its column’s x</text>
+<text class="muted" x="282" y="396" text-anchor="start">row 1: 2 × 1.4 × (1, 2, 3)</text>
+<text class="muted" x="282" y="426" text-anchor="start">row 2: 2 × 3.2 × (1, 2, 3)</text>
+</svg>
