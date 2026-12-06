@@ -1,13 +1,19 @@
 {{- /* Diagrams wider than 900px, such as sequence diagrams, would shrink to
-  unreadable text on phones, so they scroll sideways there instead. */ -}}
+  unreadable text on phones, so they scroll sideways there instead. Photos
+  carry their size, so the page doesn't jump when they load, and load only
+  when they near the screen; a landscape photo gets the landscape class. */ -}}
 {{- $src := .Destination }}
 {{- $wide := false }}
+{{- $attrs := "" }}
 {{- with .Page.Resources.Get .Destination }}
   {{- $src = .RelPermalink }}
   {{- if eq .MediaType.SubType "svg" }}
     {{- with findRESubmatch `viewBox="[-\d.]+ [-\d.]+ ([\d.]+)` .Content 1 }}
       {{- $wide = gt (float (index (index . 0) 1)) 900 }}
     {{- end }}
+  {{- else if eq .ResourceType "image" }}
+    {{- $attrs = printf ` width="%d" height="%d" loading="lazy" decoding="async"` .Width .Height }}
+    {{- if gt .Width .Height }}{{ $attrs = printf `%s class="landscape"` $attrs }}{{ end }}
   {{- end }}
 {{- end }}
-{{- if $wide }}<span class="wide">{{ end }}<img src="{{ $src }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ if $wide }}</span>{{ end -}}
+{{- if $wide }}<span class="wide">{{ end }}<img src="{{ $src }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ $attrs | safeHTMLAttr }}>{{ if $wide }}</span>{{ end -}}
