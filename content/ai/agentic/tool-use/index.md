@@ -1,6 +1,8 @@
 +++
 title = 'Tool use'
 date = '2026-11-08T19:05:56Z'
+weight = 1
+aliases = ['/ai/tool-use/']
 +++
 
 Tool use, also called function calling, lets a {{< term llm >}} ask the application around it to run a function and send back the result. A model only produces text. It can't search the web, query a database, or send an email by itself, and its weights hold no facts newer than its training. Tool use keeps the model producing text but gives some of that text a fixed shape: a request to call a named function with given arguments. The application runs the function, and the model reads the result and continues.
@@ -118,6 +120,6 @@ The client asks a server for its tools with `tools/list`, and the server answers
 - 2023, [Function calling](https://openai.com/index/function-calling-and-other-api-updates/) (product, OpenAI, June). Tool definitions as JSON Schema in the API, with calls returned as structured data.
 - 2024, [Model Context Protocol](https://www.anthropic.com/news/model-context-protocol) (standard, Anthropic, November). One protocol for offering tools to many applications.
 
-Tool use is the base of the other [agentic design patterns]({{< ref "/ai/agentic-patterns" >}}): planning chooses which tools to call, and [external feedback]({{< ref "/ai/external-feedback" >}}) often arrives as a tool result.
+Tool use is the base of the other [agentic design patterns]({{< ref "/ai/agentic/patterns" >}}): planning chooses which tools to call, and [external feedback]({{< ref "/ai/agentic/external-feedback" >}}) often arrives as a tool result.
 
 References: [Tool use (Anthropic docs)](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview), [Function calling (OpenAI docs)](https://developers.openai.com/api/docs/guides/function-calling), [MCP specification: tools](https://modelcontextprotocol.io/specification/2025-06-18/server/tools), [MCP specification: architecture](https://modelcontextprotocol.io/specification/2025-06-18/architecture), [Not what you've signed up for (Greshake et al., 2023)](https://arxiv.org/abs/2302.12173), [JSON Schema](https://json-schema.org/)

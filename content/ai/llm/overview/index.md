@@ -1,6 +1,8 @@
 +++
 title = 'Large language models'
+linkTitle = 'Overview'
 date = '2026-11-07T23:15:27Z'
+weight = 1
 +++
 
 A large language model (LLM) is a {{< term neural-network >}} trained on a very large amount of text to predict the next {{< term token >}}, a small piece of text, from the tokens before it. It writes by repeating that one step: predict a token, append it, and predict again. Answering, translating, summarizing, and writing code are all that same step, because each can be posed as text to continue. Before LLMs, each of those tasks usually needed its own program or its own trained model.
@@ -58,7 +60,7 @@ Using a model:
 - Reasoning model: a model trained to work through a long chain of thought before it answers.
 - Reasoning tokens: the tokens a reasoning model writes while thinking, before its answer. Spending more of them, called test-time compute, often improves hard answers, and they're usually billed as output tokens.
 - {{< term tool-use "Tool use" >}}: the model writes a request for a tool, such as a search or a command, and the application runs it and returns the result.
-- Agent: a model that works in a loop of tool calls toward a goal, such as editing code until the tests pass. See [Agentic design patterns]({{< ref "/ai/agentic-patterns" >}}).
+- Agent: a model that works in a loop of tool calls toward a goal, such as editing code until the tests pass. See [Agentic design patterns]({{< ref "/ai/agentic/patterns" >}}).
 - Open weights: weights published for anyone to download and run, as with Llama, Qwen, and DeepSeek.
 
 ## Ways to use a model

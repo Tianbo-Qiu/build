@@ -4,10 +4,10 @@
     {{ .Content }}
     {{- if .IsHome }}{{ partial "robot.html" . }}{{ end }}
     <ul data-pagefind-ignore>
-      {{ range .Sections.ByTitle }}
+      {{ range sort (sort .Sections "Title") "Weight" }}
         <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
       {{ end }}
-      {{ range .RegularPages.ByDate }}
+      {{ range sort (sort .RegularPages "Date") "Weight" }}
         <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
       {{ end }}
     </ul>

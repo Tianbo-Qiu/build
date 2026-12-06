@@ -43,7 +43,7 @@ name = 'Arena'
 category = 'Leaderboards'
 desc = 'A set of leaderboards built from votes between two anonymous models, whose names are shown only after the vote, for text, code, vision, image, video, and search.'
 url = 'https://arena.ai/leaderboard'
-note = '/ai/llm'
+note = '/ai/llm/overview'
 
 [sebastian-raschka]
 name = 'Sebastian Raschka'

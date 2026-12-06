@@ -1,9 +1,11 @@
 +++
 title = 'External feedback'
 date = '2026-11-08T19:01:22Z'
+weight = 3
+aliases = ['/ai/external-feedback/']
 +++
 
-External feedback is information about a model's output that comes from outside the model, such as an error message, a word count, or a search result. A {{< term llm >}} knows only what its weights hold and what its prompt contains. Asked to critique its own draft, as in [reflection]({{< ref "/ai/agentic-patterns" >}}), it reads the same draft with the same knowledge, so it can miss the same mistakes it made while writing. A check outside the model adds facts the model didn't have, and the revision can use them.
+External feedback is information about a model's output that comes from outside the model, such as an error message, a word count, or a search result. A {{< term llm >}} knows only what its weights hold and what its prompt contains. Asked to critique its own draft, as in [reflection]({{< ref "/ai/agentic/patterns" >}}), it reads the same draft with the same knowledge, so it can miss the same mistakes it made while writing. A check outside the model adds facts the model didn't have, and the revision can use them.
 
 ![Two loops side by side. Self-critique: a draft goes to the LLM, which critiques it with the same weights and the same prompt, and the revision has no new facts. External feedback: a draft goes to a check outside the LLM, which runs, matches, counts, or looks up, and the revision has new facts.](feedback.svg)
 
@@ -13,7 +15,7 @@ External feedback is information about a model's output that comes from outside 
 - CRITIC (Gou et al., 2023) had the model check its output with tools, a search engine for facts and a code interpreter for programs, and revise from what the tools returned. It improved results on question answering, math programs, and reducing toxic text.
 - A survey by Kamoi et al. (2024) concluded that self-correction "works well in tasks that can use reliable external feedback," while no prior work showed it working with feedback from prompted LLMs alone, except on tasks unusually suited to it.
 
-When tuning prompts or adding self-critique stops improving an application's [eval]({{< ref "/ai/evals" >}}) scores, a source of new facts can still raise them.
+When tuning prompts or adding self-critique stops improving an application's [eval]({{< ref "/ai/llm/evals" >}}) scores, a source of new facts can still raise them.
 
 ## Kinds of checks
 
@@ -59,7 +61,7 @@ The loop repeats until the check returns no problems, or a round limit is reache
 
 ## Related ideas
 
-- [Evals]({{< ref "/ai/evals" >}}): the same check can grade outputs across a test set. In an eval it scores a version of the application; as feedback it fixes one output while the application runs.
-- [Tool use]({{< ref "/ai/agentic-patterns" >}}): outside information can also arrive before the model writes, as a tool result or as documents retrieved for the prompt. Supplying facts up front is called grounding; feedback supplies them after a draft.
+- [Evals]({{< ref "/ai/llm/evals" >}}): the same check can grade outputs across a test set. In an eval it scores a version of the application; as feedback it fixes one output while the application runs.
+- [Tool use]({{< ref "/ai/agentic/tool-use" >}}): outside information can also arrive before the model writes, as a tool result or as documents retrieved for the prompt. Supplying facts up front is called grounding; feedback supplies them after a draft.
 
 References: [Large Language Models Cannot Self-Correct Reasoning Yet (Huang et al., 2023)](https://arxiv.org/abs/2310.01798), [CRITIC (Gou et al., 2023)](https://arxiv.org/abs/2305.11738), [When Can LLMs Actually Correct Their Own Mistakes? (Kamoi et al., 2024)](https://arxiv.org/abs/2406.01297), [Teaching Large Language Models to Self-Debug (Chen et al., 2023)](https://arxiv.org/abs/2304.05128), [Reflexion (Shinn et al., 2023)](https://arxiv.org/abs/2303.11366), [Taj Mahal (UNESCO World Heritage List)](https://whc.unesco.org/en/list/252/)

@@ -1,12 +1,12 @@
 {{- $current := .current }}
 <ul>
-  {{- range .section.Sections.ByTitle }}
+  {{- range sort (sort .section.Sections "Title") "Weight" }}
     <li>
       <a href="{{ .RelPermalink }}"{{ if $current.Eq . }} aria-current="page"{{ end }}>{{ .LinkTitle }}</a>
       {{- partial "tree.html" (dict "section" . "current" $current) }}
     </li>
   {{- end }}
-  {{- range .section.RegularPages.ByDate }}
+  {{- range sort (sort .section.RegularPages "Date") "Weight" }}
     <li><a href="{{ .RelPermalink }}"{{ if $current.Eq . }} aria-current="page"{{ end }}>{{ .LinkTitle }}</a></li>
   {{- end }}
 </ul>

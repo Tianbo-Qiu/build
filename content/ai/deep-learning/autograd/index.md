@@ -1,6 +1,7 @@
 +++
 title = 'Autograd'
 date = '2026-12-06T04:06:48Z'
+weight = 1
 +++
 
 Autograd is the part of a {{< term deep-learning-framework >}} that computes {{< term gradient "gradients" >}} automatically. A gradient says how much a result, such as a model's {{< term loss >}}, changes as each input changes. The forward pass computes the loss and records how; the backward pass reads the record in reverse to find each weight's gradient.

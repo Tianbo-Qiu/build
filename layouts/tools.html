@@ -22,7 +22,7 @@
             {{- with .t.site }}{{ $links = $links | append (printf "<a href=%q>Site</a>" .) }}{{ end }}
             {{- with .t.docs }}{{ $links = $links | append (printf "<a href=%q>Docs</a>" .) }}{{ end }}
             {{- with .t.source }}{{ $links = $links | append (printf "<a href=%q>Source</a>" .) }}{{ end }}
-            {{- with .t.note }}{{ with site.GetPage . }}{{ $links = $links | append (printf "Used in <a href=%q>%s</a>" .RelPermalink .LinkTitle) }}{{ else }}{{ errorf "data/tools.toml: no page %q" . }}{{ end }}{{ end }}
+            {{- with .t.note }}{{ with site.GetPage . }}{{ $links = $links | append (printf "Used in <a href=%q>%s</a>" .RelPermalink .Title) }}{{ else }}{{ errorf "data/tools.toml: no page %q" . }}{{ end }}{{ end }}
             <span class="tool-links">{{ delimit $links " · " | safeHTML }}</span>
           </dd>
         {{- end }}

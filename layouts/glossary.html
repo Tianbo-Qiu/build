@@ -12,7 +12,7 @@
         <dd>
           {{ .entry.def }}
           {{- with .entry.note }}
-            {{- with site.GetPage . }} See <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>.{{ else }}{{ errorf "data/glossary.toml: no page %q" . }}{{ end }}
+            {{- with site.GetPage . }} See <a href="{{ .RelPermalink }}">{{ .Title }}</a>.{{ else }}{{ errorf "data/glossary.toml: no page %q" . }}{{ end }}
           {{- end }}
         </dd>
       {{- end }}

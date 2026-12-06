@@ -1,9 +1,11 @@
 +++
 title = 'Prompting techniques'
 date = '2026-11-08T18:36:16Z'
+weight = 2
+aliases = ['/ai/prompting/']
 +++
 
-A prompting technique is a way of wording the text sent to a {{< term llm >}} so that one call gives a better answer. The model's weights don't change. Only the prompt does, and the model continues whatever text it's given. The three common techniques are zero-shot, few-shot, and {{< term chain-of-thought >}} prompting. They all stay within one call. [Agentic design patterns]({{< ref "/ai/agentic-patterns" >}}) such as {{< term reflection >}} go further, with several calls.
+A prompting technique is a way of wording the text sent to a {{< term llm >}} so that one call gives a better answer. The model's weights don't change. Only the prompt does, and the model continues whatever text it's given. The three common techniques are zero-shot, few-shot, and {{< term chain-of-thought >}} prompting. They all stay within one call. [Agentic design patterns]({{< ref "/ai/agentic/patterns" >}}) such as {{< term reflection >}} go further, with several calls.
 
 ![Four ways to get an answer. Zero-shot, 1 call: an instruction goes to the LLM, which gives an answer. Few-shot, 1 call: examples plus an instruction go to the LLM, which gives an answer. Chain-of-thought, 1 call: an instruction plus "think step by step" goes to the LLM, which writes its reasoning, then the answer. Reflection, 3 calls: the LLM answers, the LLM critiques the answer, and the LLM writes a revised answer.](calls.svg)
 
@@ -69,6 +71,6 @@ Guides from the makers:
 - [Prompting strategies](https://ai.google.dev/gemini-api/docs/prompting-strategies) (Google).
 - [Prompt engineering interactive tutorial](https://github.com/anthropics/prompt-eng-interactive-tutorial) (Anthropic): nine chapters of exercises in Jupyter notebooks, which need an API key.
 
-Whether a prompt is better shows only in its outputs: two versions are run on the same set of inputs and compared, as in an [eval]({{< ref "/ai/evals" >}}).
+Whether a prompt is better shows only in its outputs: two versions are run on the same set of inputs and compared, as in an [eval]({{< ref "/ai/llm/evals" >}}).
 
 References: [Language Models are Few-Shot Learners (Brown et al., 2020)](https://arxiv.org/abs/2005.14165), [Chain-of-Thought Prompting (Wei et al., 2022)](https://arxiv.org/abs/2201.11903), [Large Language Models are Zero-Shot Reasoners (Kojima et al., 2022)](https://arxiv.org/abs/2205.11916), [Self-Refine (Madaan et al., 2023)](https://arxiv.org/abs/2303.17651)

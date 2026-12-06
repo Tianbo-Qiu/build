@@ -1,6 +1,6 @@
-"""Draws the data charts in content/ai/llm: params.svg and context.svg.
+"""Draws the data charts in content/ai/llm/overview: params.svg and context.svg.
 
-Usage: python3 scripts/llm-charts.py content/ai/llm
+Usage: python3 scripts/llm-charts.py content/ai/llm/overview
 
 The charts are plain SVG in the site's greys, with their own dark-mode
 colors. They are 960px wide, so on phones they scroll sideways instead of

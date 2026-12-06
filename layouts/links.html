@@ -17,7 +17,7 @@
             {{- "" }}<a href="{{ .l.url }}">{{ .l.name }}</a></span></dt>
           <dd>
             {{ .l.desc }}
-            {{- with .l.note }}{{ with site.GetPage . }}<span class="tool-links">Used in <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></span>{{ else }}{{ errorf "data/links.toml: no page %q" . }}{{ end }}{{ end }}
+            {{- with .l.note }}{{ with site.GetPage . }}<span class="tool-links">Used in <a href="{{ .RelPermalink }}">{{ .Title }}</a></span>{{ else }}{{ errorf "data/links.toml: no page %q" . }}{{ end }}{{ end }}
           </dd>
         {{- end }}
       </dl>

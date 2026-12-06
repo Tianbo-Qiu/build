@@ -50,7 +50,7 @@ category = 'AI'
 desc = 'A platform that hosts machine-learning models, datasets, and demo apps, each in a Git repository, along with open-source libraries such as Transformers.'
 site = 'https://huggingface.co'
 docs = 'https://huggingface.co/docs/hub'
-note = '/ai/llm'
+note = '/ai/llm/overview'
 
 [hugo]
 name = 'Hugo'
@@ -77,7 +77,7 @@ org_url = 'https://huggingface.co'
 category = 'AI'
 desc = 'A C/C++ engine for running language models locally, with quantized weights from 1.5 to 8 bits stored in the GGUF format.'
 source = 'https://github.com/ggml-org/llama.cpp'
-note = '/ai/llm'
+note = '/ai/llm/overview'
 
 [ollama]
 name = 'Ollama'
@@ -86,7 +86,7 @@ desc = 'A tool for running open-weight language models locally, with one command
 site = 'https://ollama.com'
 docs = 'https://docs.ollama.com'
 source = 'https://github.com/ollama/ollama'
-note = '/ai/llm'
+note = '/ai/llm/overview'
 
 [opencode]
 name = 'OpenCode'

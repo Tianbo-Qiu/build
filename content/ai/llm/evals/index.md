@@ -1,9 +1,11 @@
 +++
 title = 'Evaluating LLM applications'
 date = '2026-11-08T18:55:11Z'
+weight = 3
+aliases = ['/ai/evals/']
 +++
 
-An eval is a fixed set of test inputs, run through an application built on a {{< term llm >}}, with a way to score each output. It exists because changes to such an application don't have predictable effects. A reworded prompt or an added [reflection step]({{< ref "/ai/agentic-patterns" >}}) can help some inputs and hurt others, and each added step costs calls and time. Trying a few inputs by hand shows only those inputs. An eval gives one number per version, so two versions can be compared on the same inputs.
+An eval is a fixed set of test inputs, run through an application built on a {{< term llm >}}, with a way to score each output. It exists because changes to such an application don't have predictable effects. A reworded prompt or an added [reflection step]({{< ref "/ai/agentic/patterns" >}}) can help some inputs and hurt others, and each added step costs calls and time. Trying a few inputs by hand shows only those inputs. An eval gives one number per version, so two versions can be compared on the same inputs.
 
 An eval has three parts:
 

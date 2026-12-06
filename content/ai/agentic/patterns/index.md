@@ -1,6 +1,8 @@
 +++
 title = 'Agentic design patterns'
 date = '2026-11-08T18:27:04Z'
+weight = 2
+aliases = ['/ai/agentic-patterns/']
 +++
 
 An agentic workflow is an application that completes a task through several steps with a {{< term llm >}}, instead of one prompt and one reply. A single reply has to be right on the first pass, with only what the model already knows. Splitting the work into steps lets the application check a draft, fetch facts, run code, and hand parts of the task to differently prompted calls. Anthropic draws a line inside this: in a workflow, "LLMs and tools are orchestrated through predefined code paths"; in an agent, "LLMs dynamically direct their own processes and tool usage."
@@ -14,7 +16,7 @@ Four patterns cover most ways the steps are combined:
 - Planning: the model decides which steps to take, and in what order.
 - Multi-agent collaboration: several model calls, each prompted with its own role, work on one task.
 
-The patterns combine. A critic in reflection can be a second agent, and the check can be a tool that runs tests. Each pattern adds calls, so it adds cost and time, and the gain is measured with [evaluations]({{< ref "/ai/evals" >}}) on the real task.
+The patterns combine. A critic in reflection can be a second agent, and the check can be a tool that runs tests. Each pattern adds calls, so it adds cost and time, and the gain is measured with [evaluations]({{< ref "/ai/llm/evals" >}}) on the real task.
 
 ## Reflection
 
@@ -44,15 +46,15 @@ Feedback:
 Rewrite the code so that it addresses the feedback.
 ```
 
-The reflection prompt alone is an ordinary [single-call prompt]({{< ref "/ai/prompting" >}}). Reflection is the loop around it, with the critique going into the revision. The same model often finds mistakes in a draft that it didn't avoid while writing it.
+The reflection prompt alone is an ordinary [single-call prompt]({{< ref "/ai/llm/prompting" >}}). Reflection is the loop around it, with the critique going into the revision. The same model often finds mistakes in a draft that it didn't avoid while writing it.
 
 ![A loop. A task, write a function, goes to the LLM, which writes or revises the code. The code, version 1, version 2, and so on, goes to a check: an LLM critique or running the tests. The check sends a critique or test errors back to the LLM. When no issues are left, or a round limit is reached, the final code comes out.](reflection.svg)
 
-The feedback gets better when it comes from [outside the model]({{< ref "/ai/external-feedback" >}}). Running the code and returning the error message, or the failing unit tests, gives the model facts instead of opinions. Self-Refine (2023) used one model to write, critique, and revise, and reported scores about 20 percentage points higher on average than [zero-shot]({{< ref "/ai/prompting" >}}) output, the model's first answer, across seven tasks. Reflexion (2023) added test results and kept the model's written reflections across attempts, and reported 91% pass@1 on the HumanEval coding benchmark, against 80% for GPT-4 alone. Reflection doesn't fix every error: a model can miss its own mistakes, or approve a wrong answer.
+The feedback gets better when it comes from [outside the model]({{< ref "/ai/agentic/external-feedback" >}}). Running the code and returning the error message, or the failing unit tests, gives the model facts instead of opinions. Self-Refine (2023) used one model to write, critique, and revise, and reported scores about 20 percentage points higher on average than [zero-shot]({{< ref "/ai/llm/prompting" >}}) output, the model's first answer, across seven tasks. Reflexion (2023) added test results and kept the model's written reflections across attempts, and reported 91% pass@1 on the HumanEval coding benchmark, against 80% for GPT-4 alone. Reflection doesn't fix every error: a model can miss its own mistakes, or approve a wrong answer.
 
 ## Tool use
 
-A tool is a function that the application offers to the model, described by a name, a purpose, and its parameters. The model doesn't run anything itself. It replies with a tool call, the function's name and arguments, and the application runs the function and sends the result back as more text. The model then continues, either with another call or with the answer. Choosing which tool to call, and when, is the model's part. [Tool use]({{< ref "/ai/tool-use" >}}) has the full loop, the message format, and {{< term mcp >}}.
+A tool is a function that the application offers to the model, described by a name, a purpose, and its parameters. The model doesn't run anything itself. It replies with a tool call, the function's name and arguments, and the application runs the function and sends the result back as more text. The model then continues, either with another call or with the answer. Choosing which tool to call, and when, is the model's part. [Tool use]({{< ref "/ai/agentic/tool-use" >}}) has the full loop, the message format, and {{< term mcp >}}.
 
 ![A sequence diagram. The user asks the application what 100 dollars at 5% a year for 10 years becomes. The application sends the question to the LLM with a tool list holding run_python. The LLM replies with a call to run_python with the code print(100 * 1.05 ** 10). The application runs the code in a code runner, which returns 162.8894626777442. The application sends the result to the LLM, which answers about 162.89 dollars, and the application passes that to the user.](tools.svg)
 

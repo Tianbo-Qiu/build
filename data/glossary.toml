@@ -132,62 +132,62 @@ def = 'A check the kubelet runs on a container, such as an HTTP request, to deci
 
 [llm]
 name = 'large language model (LLM)'
-note = '/ai/llm'
+note = '/ai/llm/overview'
 def = 'A neural network trained on a very large amount of text to predict the next token from the tokens before it. It writes by repeating that prediction one token at a time.'
 
 [token]
 name = 'token'
-note = '/ai/llm'
+note = '/ai/llm/overview'
 def = 'The unit of text a language model reads and writes, often a word or part of a word. Context limits and API prices are counted in tokens.'
 
 [context-window]
 name = 'context window'
-note = '/ai/llm'
+note = '/ai/llm/overview'
 def = 'The most tokens a language model can take in at once, prompt and reply together.'
 
 [hallucination]
 name = 'hallucination'
-note = '/ai/llm'
+note = '/ai/llm/overview'
 def = 'A fluent statement from a language model that is false. Models produce likely text and do not look facts up.'
 
 [rubric]
 name = 'rubric'
-note = '/ai/evals'
+note = '/ai/llm/evals'
 def = 'A written list of criteria that an output is graded against, such as "the chart has a title". Each criterion is often passed or failed, and the passes are added up.'
 
 [tool-use]
 name = 'tool use'
-note = '/ai/tool-use'
+note = '/ai/agentic/tool-use'
 def = 'A way for an LLM to ask the application around it to run a named function with given arguments, and to read the result. Also called function calling.'
 
 [mcp]
 name = 'MCP'
-note = '/ai/tool-use'
+note = '/ai/agentic/tool-use'
 def = 'Model Context Protocol: an open standard, published by Anthropic in November 2024, that lets one program, an MCP server, offer tools to any application that speaks it, over JSON-RPC.'
 
 [prompt-injection]
 name = 'prompt injection'
-note = '/ai/tool-use'
+note = '/ai/agentic/tool-use'
 def = "An attack that hides instructions in text an LLM reads, such as a web page or a tool result, so that the model follows them instead of its application's instructions."
 
 [reflection]
 name = 'reflection'
-note = '/ai/agentic-patterns'
+note = '/ai/agentic/patterns'
 def = 'An agentic pattern in which an LLM critiques an output, often its own draft, and then revises it, over one or more rounds.'
 
 [chain-of-thought]
 name = 'chain-of-thought'
-note = '/ai/prompting'
+note = '/ai/llm/prompting'
 def = 'A prompting technique in which the model writes out intermediate reasoning steps before its answer, which improves results on multi-step problems.'
 
 [eval]
 name = 'eval'
-note = '/ai/evals'
+note = '/ai/llm/evals'
 def = 'A fixed set of test inputs run through an LLM application, with a way to score each output, so that versions of the application can be compared.'
 
 [llm-as-a-judge]
 name = 'LLM-as-a-judge'
-note = '/ai/evals'
+note = '/ai/llm/evals'
 def = 'Using an LLM to grade outputs, such as against a rubric or by comparing two answers. Judges have known biases, such as favoring the first or the longer answer.'
 
 [network-namespace]
