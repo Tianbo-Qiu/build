@@ -129,6 +129,29 @@
     .robot3d--ready canvas { opacity: 1; }
     .robot3d--ready img { opacity: 0; transition: opacity .8s ease .2s; }
     @media (prefers-reduced-motion: reduce) { .robot canvas, .robot img { transition: none; } }
+    .cyberbear { display: flex; flex-direction: column; margin: 1.5rem 0 2rem; }
+    .cyberbear figcaption { order: 1; }
+    .cyberbear-controls { order: 2; }
+    .cyberbear-stage { position: relative; width: 100%; aspect-ratio: 3 / 2; overflow: hidden; border-radius: 6px; background: #8d8983; touch-action: pan-y; }
+    .cyberbear-stage img, .cyberbear-stage canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+    .cyberbear-stage canvas { opacity: 0; transition: opacity .8s ease; cursor: grab; }
+    .cyberbear-stage canvas:active { cursor: grabbing; }
+    .cyberbear3d--ready canvas { opacity: 1; }
+    .cyberbear3d--ready img { opacity: 0; transition: opacity .8s ease .2s; }
+    .cyberbear figcaption { margin-top: .5rem; color: var(--muted); font: .85rem/1.6 var(--sans); }
+    .cyberbear-controls { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin-top: .6rem; font: .8rem/1.5 var(--sans); }
+    .cyberbear-controls > div { display: flex; align-items: center; gap: .45rem; }
+    .cyberbear-controls > div > span:first-child { color: var(--muted); }
+    .cyberbear-controls .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+    .cyberbear-controls button { display: inline-flex; align-items: center; gap: .35em; min-height: 26px; padding: 0 .6rem; border: 0; border-left: 1px solid var(--line); background: none; color: var(--fg); font: inherit; cursor: pointer; }
+    .cyberbear-controls button:first-child { border-left: 0; }
+    .cyberbear-controls button:hover { background: var(--code-bg); }
+    .cyberbear-controls button:focus-visible { outline: 2px solid var(--link); outline-offset: -2px; }
+    .cyberbear-controls button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+    .cyberbear-hint { align-self: center; color: var(--muted); }
+    .cyberbear-controls [data-group=view] button:active { background: var(--mark); }
+    .cyberbear-controls i { width: .7em; height: .7em; border-radius: 50%; box-shadow: 0 0 0 1px color-mix(in srgb, var(--fg) 35%, transparent); }
+    @media (prefers-reduced-motion: reduce) { .cyberbear-stage canvas, .cyberbear-stage img { transition: none; } }
     @media (max-width: 48rem) {
       .layout { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding: 1rem; }
       nav { border-bottom: 1px solid var(--line); padding-bottom: 1rem; }

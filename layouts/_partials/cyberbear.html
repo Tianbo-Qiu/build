@@ -1,0 +1,22 @@
+{{- /* About page CyberBear: a low-poly Blender model drawn with three.js in a studio showroom; drag to orbit, pinch or Ctrl/⌘-scroll to zoom. Assets live in static/cyberbear/. */ -}}
+<figure class="cyberbear" data-cyberbear3d data-model="{{ "cyberbear/cyberbear.glb" | relURL }}" data-env="{{ "cyberbear/studio.hdr" | relURL }}">
+  <div class="cyberbear-stage" role="img" aria-label="A low-poly bear in faceted stainless steel, mid-stride at the top of a concrete wedge edged with LED strips, in a studio showroom.">
+    <img src="{{ "cyberbear/still.webp" | relURL }}" alt="" width="1200" height="800">
+    <canvas></canvas>
+  </div>
+  <div class="cyberbear-controls" hidden>
+    <div data-group="light" role="group" aria-label="Lights"><span>Lights</span><span class="seg"><button type="button" data-v="bright">Bright</button><button type="button" data-v="dim">Dim</button></span></div>
+    <div data-group="led" role="group" aria-label="LEDs"><span>LEDs</span><span class="seg"><button type="button" data-v="off">Off</button><button type="button" data-v="#ff2a3c" aria-label="Red" title="Red"><i style="background:#ff2a3c"></i></button><button type="button" data-v="#3a7bff" aria-label="Blue" title="Blue"><i style="background:#3a7bff"></i></button><button type="button" data-v="#ffffff" aria-label="White" title="White"><i style="background:#fff"></i></button><button type="button" data-v="cycle">Cycle</button></span></div>
+    <div data-group="view" role="group" aria-label="View"><span>View</span><span class="seg"><button type="button" data-v="side">Side</button><button type="button" data-v="front34">Front ¾</button><button type="button" data-v="front">Front</button><button type="button" data-v="back34">Back ¾</button></span></div>
+    <div data-group="spin"><span class="seg"><button type="button" aria-pressed="false">Turntable</button></span></div>
+    <span class="cyberbear-hint"></span>
+  </div>
+  <figcaption>The <a href="https://www.paloaltoonline.com/technology/2024/09/16/tesla-plans-a-grizzly-display-on-page-mill-road/">CyberBear</a> stands outside Tesla's engineering headquarters in Palo Alto: a low-poly grizzly in brushed stainless steel, 5 m long and 3.5 m tall. I modeled it from photos, so the shape is my estimate.</figcaption>
+</figure>
+<script type="importmap">
+{ "imports": {
+  "three": "{{ "robot/vendor/three/build/three.module.min.js" | relURL }}",
+  "three/addons/": "{{ "robot/vendor/three/examples/jsm/" | relURL }}"
+} }
+</script>
+<script type="module" src="{{ "cyberbear/cyberbear3d.js" | relURL }}"></script>

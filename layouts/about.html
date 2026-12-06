@@ -2,6 +2,7 @@
   <article data-pagefind-body>
     <h1>{{ .Title }}</h1>
     {{ .Content }}
+    {{ partial "cyberbear.html" . }}
     {{- with site.GetPage "/days" }}
       {{- with .RegularPages }}
         <div class="days-head"><h2>Days</h2><button class="days-toggle" type="button" hidden>Collapse all</button></div>
