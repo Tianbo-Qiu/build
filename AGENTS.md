@@ -8,6 +8,15 @@ Notes explain how a thing really works, from first principles, the way Feynman w
 
 The note forms described below (concept, overview, walkthrough, reference) are starting points, not rules. Choose or adapt whatever layout makes a topic clearest, such as a list of key ideas, a table that sets things side by side, a worked example, or a diagram, and update this file when a new form proves itself.
 
+This guidance is a living record of what has made notes clearer, not a fixed spec, and it should get sharper over time rather than longer. When writing or reviewing a note turns up a better way to explain something, or a rule that got in the way:
+
+1. Fix the note.
+2. Decide whether the lesson is general or one-off. Only a general lesson changes this file.
+3. Change the rule here, with the example that taught it, and merge, reword, or drop any rule it overlaps or contradicts.
+4. Let older notes catch up when they're next edited, or in an occasional review pass.
+
+Commit guidance changes on their own, with a message that says what was learned; the history of this file is the log of how the writing improved.
+
 Structure:
 
 - Start from why: the problem the thing solves, in terms the reader already has, and what people do without it. The Gradients note starts from a model's adjustable weights and a loss to lower.
