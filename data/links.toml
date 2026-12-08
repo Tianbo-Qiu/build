@@ -8,6 +8,12 @@ category = 'Organizations'
 desc = 'A foundation, part of the nonprofit Linux Foundation, that hosts open-source projects such as Kubernetes, Prometheus, and Envoy, and ranks them as sandbox, incubating, or graduated.'
 url = 'https://www.cncf.io'
 
+[owasp]
+name = 'OWASP'
+category = 'Organizations'
+desc = 'A nonprofit foundation that works to improve the security of software, through free, community-led open-source projects such as the OWASP Top 10 and Juice Shop, local chapters, and conferences.'
+url = 'https://owasp.org'
+
 [cncf-landscape]
 name = 'CNCF Landscape'
 category = 'Catalogs'
