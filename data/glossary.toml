@@ -330,3 +330,58 @@ def = 'How a result changes when one of its inputs moves and every other input s
 name = 'Jacobian'
 note = '/ai/deep-learning/gradients'
 def = "For a result of several numbers, the table of the derivative of each output number with respect to each input number: one row per output, each row that output's gradient."
+
+[relu]
+name = 'ReLU'
+note = '/ai/deep-learning/digit-classifier'
+def = 'Rectified linear unit: the function max(0, z), which keeps positive values and turns negative ones into 0. Placed between the layers of a network, it lets the network compute more than a single linear function.'
+
+[logit]
+name = 'logit'
+note = '/ai/deep-learning/digit-classifier'
+def = "One of a classifier's raw output scores, one per class, before softmax turns them into probabilities. A higher score means the model favors that class more."
+
+[softmax]
+name = 'softmax'
+note = '/ai/deep-learning/digit-classifier'
+def = "A function that turns a list of scores into probabilities that add up to 1: each score's exponential, divided by the sum of all the exponentials."
+
+[cross-entropy]
+name = 'cross-entropy'
+note = '/ai/deep-learning/digit-classifier'
+def = 'A loss for classifiers: minus the natural log of the probability the model gave the right class. It is 0 when that probability is 1 and grows without limit as the probability nears 0.'
+
+[batch]
+name = 'batch'
+note = '/ai/deep-learning/digit-classifier'
+def = 'A small group of training examples, such as 32, whose average loss gives one update of the weights.'
+
+[epoch]
+name = 'epoch'
+note = '/ai/deep-learning/digit-classifier'
+def = 'One pass over the whole training set, in batches. Training runs for many epochs, using each example once in each.'
+
+[learning-rate]
+name = 'learning rate'
+note = '/ai/deep-learning/digit-classifier'
+def = 'The number that scales each update in gradient descent: a weight moves by the learning rate times its gradient. Too small, and training is slow; too large, and the loss can jump around or stop falling.'
+
+[overfitting]
+name = 'overfitting'
+note = '/ai/deep-learning/digit-classifier'
+def = 'When a model fits its training examples, quirks included, more closely than the pattern they share, so it does better on them than on new examples.'
+
+[training-set]
+name = 'training set'
+note = '/ai/deep-learning/digit-classifier'
+def = 'The examples a model learns from: the only data whose loss changes its weights.'
+
+[validation-set]
+name = 'validation set'
+note = '/ai/deep-learning/digit-classifier'
+def = 'Examples held out of training and used to make choices about it, such as which weights to keep. Because choices are made with it, its score tends to read higher than a fair measure would.'
+
+[test-set]
+name = 'test set'
+note = '/ai/deep-learning/digit-classifier'
+def = 'Examples kept apart from training and from every choice about it, used once at the end to measure how a model does on data it has not seen.'

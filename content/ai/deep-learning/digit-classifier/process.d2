@@ -1,0 +1,17 @@
+direction: down
+
+train: "Training set\n2,868 digits\n30 writers"
+val: "Validation set\n955 digits\nsame 30 writers"
+test: "Test set\n1,797 digits\n13 other writers"
+
+loop: "50 epochs; in each,\nfor every batch of 32:\nforward, loss,\nbackward, step"
+
+train -> loop
+keep: "Keep the weights\nif validation\naccuracy is best"
+loop -> keep: "after each epoch"
+val -> keep
+measure: "Test once with\nthe kept weights"
+keep -> measure: "at the end"
+test -> measure
+
+(* -> *)[*].style.font-size: 22
