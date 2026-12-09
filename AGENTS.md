@@ -121,7 +121,7 @@ The home page robot (`layouts/_partials/robot.html`) appears only on the home pa
 - A "Search" link sits under the site title and opens the search page. A muted "⌘K" hint beside it points to the overlay shortcut.
 - A muted "Theme: auto" button sits under the Search link (beside it on phones) and cycles auto, light, and dark. Auto follows the system. A choice is stored in `localStorage` and set as `data-theme` on `<html>` by a small script in `<head>`, before the page draws; colors switch through the `--` tokens, and `color-scheme` makes the diagrams, which carry their own dark styles, follow along. Without JavaScript the button is hidden and the system setting applies.
 - Phones (under 48rem): the tree is hidden. Navigation is the site title, the Search link, the breadcrumb, and section pages that list their notes.
-- Type: Libre Baskerville body at 16px with line height 1.75, Libre Franklin for headings and navigation, JetBrains Mono for code. Fonts are self-hosted in `static/fonts/` (Latin subset, OFL licenses alongside).
+- Type: Libre Baskerville body at 16px with line height 1.75, Libre Franklin for headings and navigation, JetBrains Mono for code. Fonts are self-hosted in `static/fonts/` (Latin subset, OFL licenses alongside). JetBrains Mono comes as two variable files, upright and italic, from Google Fonts' Latin subset, so the bold and italic the syntax colors use are real faces rather than ones the browser fakes.
 - The text column is 36rem, about 65 characters per line.
 - Keep WCAG AA: text contrast at least 4.5:1, link targets at least 24px tall.
 
