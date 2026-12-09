@@ -31,6 +31,7 @@ Explaining:
 - Compare with something the reader knows, such as a hillside for a gradient, and say where the comparison stops holding.
 - Show the main idea from more than one angle: a number, a picture, an analogy, code.
 - Make it concrete and worked: every rule has an example with real numbers, and no step is skipped. Arithmetic a reader might not know, such as a matrix times a vector, is written out once.
+- Put each formula in the step that uses it: a short paragraph, the formula as a display equation, then the code that computes it, as the CS231n case study on a small network does and Digit classifier follows. Say what each symbol stands for and give one sentence on what the formula does, such as "a score 1 higher gets about 2.7 times the probability" for softmax. A key result, such as the softmax gradient p − t, comes with worked numbers; its derivation gets a sentence or nothing. Write a formula at the level the idea needs: one weight's gradient, \((p_i - t_i)\,h_j\), shows the pattern that the matrix form, with its transposes, buries in notation. Don't collect the math in a separate section, and leave out details that don't help the idea, such as how a framework avoids overflow. Write math in LaTeX, `\(…\)` inline and `$$…$$` on its own lines; older notes write formulas in plain Unicode and move to LaTeX when next edited.
 - Explain why things are the way they are, such as a design choice, a constraint, or history, and give the alternatives or counterexamples where they exist.
 - If an idea won't explain simply, understand it better before writing, rather than writing around it.
 
@@ -42,6 +43,8 @@ Figures and code:
 
 - Decide a figure's takeaway before drawing it, and put about one paragraph's worth of information in it. Show the big picture first, then one figure per part, and mark the part to look at in blue.
 - Code is correct and has been run, short but never wrong for the sake of short, and goes from the simplest case to harder ones. Say how to run it.
+- When a note builds a whole program, it sets up the project first: the commands that create it and install its packages, and the folder layout after a run. Its code blocks, in order, are that program, and every number the note quotes comes from running it, as in Digit classifier. Every number in the code has a name that says what it is, or is computed from the data, such as a split from `VAL_FRACTION` or a layer's size from the data's shape, and the note gives its reason. Settings are chosen with the validation set, over several seeds, and the note shows the comparison. A result is shown next to what it should be compared with, such as guessing or a simpler method, so the reader can tell what it's worth.
+- Explain code with comments in the code and short paragraphs after it, not a list of its lines. Use a list only for items that are truly parallel, such as three checks, and never introduce one with a filler line such as "Each line has a reason:".
 
 Finally, read the finished note against its opening: it delivers what the first paragraph promises, and nothing else has crept in.
 
