@@ -14,3 +14,11 @@ enableGitInfo = true
 
 [markup.highlight]
   noClasses = false
+
+# Math: LaTeX between \( \) or $$ $$ is rendered with KaTeX at build
+# time by layouts/_markup/render-passthrough.html, without JavaScript.
+[markup.goldmark.extensions.passthrough]
+  enable = true
+  [markup.goldmark.extensions.passthrough.delimiters]
+    block = [['$$', '$$']]
+    inline = [['\(', '\)']]

@@ -1,0 +1,11 @@
+{{- /* Renders LaTeX with KaTeX at build time: HTML for the look, MathML for
+     screen readers. The page then loads static/katex/katex.min.css. */ -}}
+{{- $opts := dict "output" "htmlAndMathml" "displayMode" (eq .Type "block") }}
+{{- with try (transform.ToMath .Inner $opts) }}
+  {{- with .Err }}
+    {{- errorf "Failed to render math in %s: %s" $.Page.File.Path . }}
+  {{- else }}
+    {{- .Value }}
+    {{- $.Page.Store.Set "hasMath" true }}
+  {{- end }}
+{{- end -}}
