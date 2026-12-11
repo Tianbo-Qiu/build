@@ -1,6 +1,9 @@
 # Links listed on /links/. Each entry: name, category (the page's
 # headings), desc (one sentence, starting with what kind of thing it
 # is), and url. note links to a note on this site that uses the link.
+# focus is a short side note shown below the description: a conference's
+# main focus, or why a resource is useful. pick = true ends it with a
+# coffee emoji for the most relevant; pick = 2, two coffees, for the very best.
 
 [cncf]
 name = 'Cloud Native Computing Foundation (CNCF)'
@@ -62,6 +65,8 @@ name = 'CIDR'
 category = 'Conferences'
 desc = 'A database systems conference, the Conference on Innovative Data Systems Research, founded in 2002 by Michael Stonebraker, Jim Gray, and David DeWitt for new system architecture ideas, systems-building experience, and position papers, held each January since 2020, alternating between California and Amsterdam.'
 url = 'https://www.cidrdb.org'
+focus = 'Innovative data systems'
+pick = true
 
 [cidr-2026-papers]
 name = 'CIDR 2026 papers'
@@ -74,87 +79,108 @@ name = 'ASPLOS'
 category = 'Conferences'
 desc = 'An ACM conference, the International Conference on Architectural Support for Programming Languages and Operating Systems, on computer systems research that spans hardware and software, where computer architecture, programming languages, and operating systems meet.'
 url = 'https://www.asplos-conference.org'
+focus = 'Hardware and software interaction'
 
 [fast]
 name = 'FAST'
 category = 'Conferences'
 desc = 'A USENIX conference on file and storage systems, from file system design, erasure coding, and deduplication to emerging storage technologies and deployment experience.'
 url = 'https://www.usenix.org/conferences/byname/146'
+focus = 'File systems, storage systems, SSDs'
 
 [hotos]
 name = 'HotOS'
 category = 'Conferences'
 desc = "An ACM SIGOPS workshop of position papers, up to five pages, that propose new directions in systems research or report insight from real-world systems, early enough to gain from the community's feedback."
 url = 'https://sigops.org/s/conferences/hotos/'
+focus = 'Experimental and unconventional systems ideas'
+pick = true
 
 [mlsys]
 name = 'MLSys'
 category = 'Conferences'
 desc = 'A yearly conference on research where machine learning and systems meet: systems for machine learning, such as efficient training, inference, serving, and hardware, and machine learning for systems.'
 url = 'https://mlsys.org'
+focus = 'ML infrastructure, GPUs, training and inference'
+pick = true
 
 [nsdi]
 name = 'NSDI'
 category = 'Conferences'
 desc = 'A USENIX symposium on the design, implementation, and practical evaluation of networked and distributed systems, such as cloud and multi-tenant systems, distributed storage, and networked systems for machine learning.'
 url = 'https://www.usenix.org/conferences/byname/178'
+focus = 'Networking and distributed systems'
+pick = true
 
 [osdi]
 name = 'OSDI'
 category = 'Conferences'
 desc = 'A USENIX symposium on the design and implementation of systems software, from operating systems, storage, and distributed systems to cloud computing and systems for machine learning, favoring new research and measured experience.'
 url = 'https://www.usenix.org/conferences/byname/179'
+focus = 'Operating systems, distributed systems, infrastructure'
+pick = true
 
 [sigcomm]
 name = 'SIGCOMM'
 category = 'Conferences'
 desc = "The yearly conference of ACM SIGCOMM, ACM's special interest group on data communication, on network architecture, design, implementation, operations, measurement, and analysis."
 url = 'https://www.sigcomm.org/events/sigcomm-conference'
+focus = 'Network architectures and protocols'
 
 [sosp]
 name = 'SOSP'
 category = 'Conferences'
 desc = 'An ACM SIGOPS symposium on research in computer systems software, from operating systems and storage to distributed systems and cloud computing, held every two years from 1967 and every year since 2023.'
 url = 'https://sosp.org'
+focus = 'Fundamental systems design'
+pick = true
 
 [srecon]
 name = 'SREcon'
 category = 'Conferences'
 desc = 'A USENIX conference for engineers who work on site reliability, systems engineering, and complex distributed systems at scale, held as separate Americas and Europe, Middle East, and Africa editions.'
 url = 'https://www.usenix.org/srecon'
+focus = 'Production infrastructure and reliability'
 
 [vldb]
 name = 'VLDB'
 category = 'Conferences'
 desc = 'A yearly database conference run by the VLDB Endowment, a nonprofit, whose papers are reviewed and published through PVLDB, a journal that takes submissions every month.'
 url = 'https://vldb.org/conference.html'
+focus = 'Database engines, query processing'
 
 [usenix]
 name = 'USENIX'
 category = 'Organizations'
 desc = 'A nonprofit association for the advanced computing systems community, active since 1975, that runs conferences such as OSDI, NSDI, and FAST, has made their papers free to read since 2008, and posts recorded talks after each event.'
 url = 'https://www.usenix.org'
+focus = 'A free library of systems papers and recorded talks'
 
 [sigops]
 name = 'ACM SIGOPS'
 category = 'Organizations'
 desc = "ACM's special interest group on operating systems, which supports systems conferences and workshops, such as SOSP and HotOS, and gives awards, including the Hall of Fame Award."
 url = 'https://www.sigops.org'
+focus = 'Systems research news, conferences, and a blog'
 
 [papers-we-love]
 name = 'Papers We Love'
 category = 'Catalogs'
 desc = 'A community that reads and discusses academic computer science papers, with a GitHub directory of papers sorted by topic and local chapters that hold meetups.'
 url = 'https://github.com/papers-we-love/papers-we-love'
+focus = 'Curated computer science papers, organized by topic'
 
 [sigops-hall-of-fame]
 name = 'SIGOPS Hall of Fame'
 category = 'Catalogs'
 desc = 'An ACM SIGOPS award for the most influential operating systems papers, each published at least ten years before it is chosen, with every winner listed by year.'
 url = 'https://www.sigops.org/awards/hof/'
+focus = 'Papers whose influence has lasted ten years or more'
+pick = 2
 
 [mlsys-proceedings]
 name = 'MLSys Proceedings'
 category = 'Catalogs'
 desc = 'The proceedings of the MLSys conference, one volume per year since 2019, listing each paper with its abstract.'
 url = 'https://proceedings.mlsys.org'
+focus = 'An archive of ML systems research since 2019'

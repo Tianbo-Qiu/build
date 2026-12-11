@@ -17,6 +17,11 @@
             {{- "" }}<a href="{{ .l.url }}">{{ .l.name }}</a></span></dt>
           <dd>
             {{ .l.desc }}
+            {{- $e := . }}
+            {{- $cups := 0 }}
+            {{- with $e.l.pick }}{{ $cups = cond (eq . true) 1 (int .) }}{{ end }}
+            {{- $label := cond (gt $cups 1) "Most relevant" "Highly relevant" }}
+            {{- with $e.l.focus }}<span class="link-focus">{{ . }}{{ if $cups }} <span role="img" aria-label="{{ $label }}" title="{{ $label }}">{{ strings.Repeat $cups "☕" }}</span>{{ end }}</span>{{ end }}
             {{- with .l.note }}{{ with site.GetPage . }}<span class="tool-links">Used in <a href="{{ .RelPermalink }}">{{ .Title }}</a></span>{{ else }}{{ errorf "data/links.toml: no page %q" . }}{{ end }}{{ end }}
           </dd>
         {{- end }}
