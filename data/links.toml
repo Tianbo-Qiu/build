@@ -56,3 +56,15 @@ name = 'Sebastian Raschka'
 category = 'Blogs'
 desc = "A blog by Sebastian Raschka, an LLM research engineer, about large language models: their architectures, training, and new open-weight releases; the site's blog link leads to his Ahead of AI newsletter."
 url = 'https://sebastianraschka.com'
+
+[cidr]
+name = 'CIDR'
+category = 'Conferences'
+desc = 'A database systems conference, the Conference on Innovative Data Systems Research, founded in 2002 by Michael Stonebraker, Jim Gray, and David DeWitt for new system architecture ideas, systems-building experience, and position papers, held each January since 2020, alternating between California and Amsterdam.'
+url = 'https://www.cidrdb.org'
+
+[cidr-2026-papers]
+name = 'CIDR 2026 papers'
+category = 'Conferences'
+desc = 'The proceedings of CIDR 2026, held January 18–21, 2026, in Santa Cruz, California, with every paper as a PDF.'
+url = 'https://vldb.org/cidrdb/2026/'
