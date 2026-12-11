@@ -119,6 +119,7 @@ category = 'LLM inference'
 desc = "An inference server for running language models on Apple silicon Macs, built on Apple's MLX, with OpenAI- and Anthropic-compatible APIs, a cache of earlier context on the SSD, and a menu bar app."
 site = 'https://omlx.ai'
 source = 'https://github.com/jundot/omlx'
+note = '/ai/local-inference/qwen4-35b-a3b'
 
 [opencode]
 name = 'OpenCode'
@@ -129,6 +130,7 @@ desc = 'An open-source coding agent that runs in the terminal, as a desktop app,
 site = 'https://opencode.ai'
 docs = 'https://opencode.ai/docs/'
 source = 'https://github.com/anomalyco/opencode'
+note = '/ai/local-inference/qwen4-35b-a3b'
 
 [pagefind]
 name = 'Pagefind'

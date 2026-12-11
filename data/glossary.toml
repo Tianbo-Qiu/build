@@ -385,3 +385,25 @@ def = 'Examples held out of training and used to make choices about it, such as 
 name = 'test set'
 note = '/ai/deep-learning/digit-classifier'
 def = 'Examples kept apart from training and from every choice about it, used once at the end to measure how a model does on data it has not seen.'
+
+[quantization]
+name = 'quantization'
+note = '/ai/llm/overview'
+def = "Storing a model's weights with fewer bits per number, such as 4 bits instead of 16, to cut memory use and speed up reading weights, usually at a small cost in accuracy."
+
+[mixture-of-experts]
+name = 'mixture of experts (MoE)'
+note = '/ai/llm/overview'
+def = 'A model design in which a router sends each token through only a small subset of the weights, called experts, so total parameters can be large while per-token compute stays small.'
+
+[kv-cache]
+name = 'KV cache'
+def = 'The saved key and value tensors from earlier tokens in an attention layer, reused as each new token is generated so the model does not recompute the whole prompt on every step.'
+
+[ttft]
+name = 'TTFT'
+def = 'Time to first token: how long a language model takes from receiving a prompt until it outputs its first token. It measures prompt processing time plus any queue or cache-load wait.'
+
+[speculative-decoding]
+name = 'speculative decoding'
+def = 'Generating tokens faster by letting a small drafter guess several upcoming tokens at once and having the main model verify them together in one pass. Accepted guesses save full forward passes without changing the output distribution.'

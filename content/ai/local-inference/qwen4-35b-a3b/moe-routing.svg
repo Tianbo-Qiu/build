@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 410" width="840" height="410" role="img" aria-label="Animated illustration of Mixture of Experts routing with SSD offload. As tokens def, http, and sort arrive, the router wakes only a small subset of experts in blue while most stay idle. Eighty percent of experts stay in unified memory and twenty percent live on SSD, streamed only when selected.">
+<style>
+.ink{fill:#222} .muted{fill:#666} .accent{fill:#0645ad}
+.paper{fill:#fff} .panel{fill:#f6f6f6;stroke:#ccc;stroke-width:1.5}
+.card{fill:#fff;stroke:#ccc;stroke-width:1.2}
+.card-hi{fill:#fff;stroke:#0645ad;stroke-width:1.6}
+.bar{fill:#777} .bar-over{fill:#d8d8d8;stroke:#999;stroke-width:1.2}
+.bar-fit{fill:#0645ad} .grid{stroke:#e5e5e5;stroke-width:1}
+.axis{stroke:#999;stroke-width:1.5}
+.limit{stroke:#0645ad;stroke-width:2.5;stroke-dasharray:8 6}
+.pill-on{fill:#0645ad} .pill-txt{fill:#fff;font-weight:600}
+.divider{stroke:#e5e5e5;stroke-width:1}
+.wire{fill:none;stroke:#ccc;stroke-width:1.5}
+.wire-hi{fill:none;stroke:#0645ad;stroke-width:2.5}
+.tile{fill:#fff;stroke:#bbb;stroke-width:1.3}
+.tile-ssd{fill:#f0f0f0;stroke:#bbb;stroke-width:1.3;stroke-dasharray:4 3}
+.tile-on{fill:#0645ad;stroke:#0645ad;stroke-width:1.5}
+.zone-ram{fill:#fafafa;stroke:#ccc;stroke-width:1.3}
+.zone-ssd{fill:#f2f2f2;stroke:#aaa;stroke-width:1.3;stroke-dasharray:6 4}
+.reject{fill:#f6f6f6;stroke:#999;stroke-width:1.3;stroke-dasharray:4 3}
+text{font-family:"Libre Franklin",-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:18px}
+.sm{font-size:16px} .xs{font-size:14px} .title{font-size:20px;font-weight:600}
+.mono{font-family:"JetBrains Mono",Menlo,Consolas,monospace;font-size:15px}
+.mono-lg{font-family:"JetBrains Mono",Menlo,Consolas,monospace;font-size:17px}
+@media (prefers-color-scheme: dark){
+  .ink{fill:#ddd} .muted{fill:#aaa} .accent{fill:#8ab4f8}
+  .paper{fill:#111} .panel{fill:#1a1a1a;stroke:#444}
+  .card{fill:#161616;stroke:#444} .card-hi{fill:#161616;stroke:#8ab4f8}
+  .bar{fill:#888} .bar-over{fill:#2a2a2a;stroke:#666}
+  .bar-fit{fill:#8ab4f8} .grid{stroke:#333} .axis{stroke:#666}
+  .limit{stroke:#8ab4f8} .pill-on{fill:#8ab4f8} .pill-txt{fill:#111}
+  .divider{stroke:#333}
+  .wire{stroke:#444} .wire-hi{stroke:#8ab4f8}
+  .tile{fill:#161616;stroke:#555}
+  .tile-ssd{fill:#1f1f1f;stroke:#555}
+  .tile-on{fill:#8ab4f8;stroke:#8ab4f8}
+  .zone-ram{fill:#151515;stroke:#444}
+  .zone-ssd{fill:#1d1d1d;stroke:#555}
+  .reject{fill:#222;stroke:#666}
+}
+
+    @keyframes slot0 { 0%, 30% { opacity: 1 } 33%, 97% { opacity: 0 } 100% { opacity: 1 } }
+    @keyframes slot1 { 0%, 30% { opacity: 0 } 33%, 63% { opacity: 1 } 66%, 100% { opacity: 0 } }
+    @keyframes slot2 { 0%, 63% { opacity: 0 } 66%, 97% { opacity: 1 } 100% { opacity: 0 } }
+    .s0 { animation: slot0 7.5s infinite; }
+    .s1 { animation: slot1 7.5s infinite; opacity: 0; }
+    .s2 { animation: slot2 7.5s infinite; opacity: 0; }
+    @media (prefers-reduced-motion: reduce) {
+      .s0 { animation: none; opacity: 1; }
+      .s1, .s2 { animation: none; opacity: 0; }
+    }
+    </style>
+<text class="ink title" x="20" y="34">Mixture of Experts (35B-A3B): only a few specialists wake per token</text>
+<text class="muted xs" x="20" y="56">Each layer has 256 experts (shown scaled to 20); each token activates 8 (~3B active of 35B total).</text>
+<text class="muted xs" x="79.0" y="138" text-anchor="middle">Current token</text>
+<rect class="card-hi" x="20" y="150" width="118" height="64" rx="8"/>
+<line class="wire-hi" x1="138" y1="182.0" x2="182" y2="182.0"/>
+<rect class="panel" x="182" y="146" width="108" height="72" rx="8"/>
+<text class="ink sm" x="236.0" y="178" text-anchor="middle">Router</text>
+<text class="muted xs" x="236.0" y="198" text-anchor="middle">picks top 8</text>
+<rect class="zone-ram" x="356" y="82" width="330" height="266" rx="8"/>
+<text class="ink sm" x="368" y="106">Unified memory (80% resident)</text>
+<rect class="zone-ssd" x="702" y="82" width="118" height="266" rx="8"/>
+<text class="muted sm" x="761.0" y="106" text-anchor="middle">SSD (20%)</text>
+<rect class="tile" x="372" y="124" width="64" height="42" rx="5"/>
+<text class="muted xs" x="404.0" y="150" text-anchor="middle">E1</text>
+<rect class="tile" x="448" y="124" width="64" height="42" rx="5"/>
+<text class="muted xs" x="480.0" y="150" text-anchor="middle">E2</text>
+<rect class="tile" x="524" y="124" width="64" height="42" rx="5"/>
+<text class="muted xs" x="556.0" y="150" text-anchor="middle">E3</text>
+<rect class="tile" x="600" y="124" width="64" height="42" rx="5"/>
+<text class="muted xs" x="632.0" y="150" text-anchor="middle">E4</text>
+<rect class="tile" x="372" y="178" width="64" height="42" rx="5"/>
+<text class="muted xs" x="404.0" y="204" text-anchor="middle">E5</text>
+<rect class="tile" x="448" y="178" width="64" height="42" rx="5"/>
+<text class="muted xs" x="480.0" y="204" text-anchor="middle">E6</text>
+<rect class="tile" x="524" y="178" width="64" height="42" rx="5"/>
+<text class="muted xs" x="556.0" y="204" text-anchor="middle">E7</text>
+<rect class="tile" x="600" y="178" width="64" height="42" rx="5"/>
+<text class="muted xs" x="632.0" y="204" text-anchor="middle">E8</text>
+<rect class="tile" x="372" y="232" width="64" height="42" rx="5"/>
+<text class="muted xs" x="404.0" y="258" text-anchor="middle">E9</text>
+<rect class="tile" x="448" y="232" width="64" height="42" rx="5"/>
+<text class="muted xs" x="480.0" y="258" text-anchor="middle">E10</text>
+<rect class="tile" x="524" y="232" width="64" height="42" rx="5"/>
+<text class="muted xs" x="556.0" y="258" text-anchor="middle">E11</text>
+<rect class="tile" x="600" y="232" width="64" height="42" rx="5"/>
+<text class="muted xs" x="632.0" y="258" text-anchor="middle">E12</text>
+<rect class="tile" x="372" y="286" width="64" height="42" rx="5"/>
+<text class="muted xs" x="404.0" y="312" text-anchor="middle">E13</text>
+<rect class="tile" x="448" y="286" width="64" height="42" rx="5"/>
+<text class="muted xs" x="480.0" y="312" text-anchor="middle">E14</text>
+<rect class="tile" x="524" y="286" width="64" height="42" rx="5"/>
+<text class="muted xs" x="556.0" y="312" text-anchor="middle">E15</text>
+<rect class="tile" x="600" y="286" width="64" height="42" rx="5"/>
+<text class="muted xs" x="632.0" y="312" text-anchor="middle">E16</text>
+<rect class="tile-ssd" x="729" y="124" width="64" height="42" rx="5"/>
+<text class="muted xs" x="761.0" y="150" text-anchor="middle">E17</text>
+<rect class="tile-ssd" x="729" y="178" width="64" height="42" rx="5"/>
+<text class="muted xs" x="761.0" y="204" text-anchor="middle">E18</text>
+<rect class="tile-ssd" x="729" y="232" width="64" height="42" rx="5"/>
+<text class="muted xs" x="761.0" y="258" text-anchor="middle">E19</text>
+<rect class="tile-ssd" x="729" y="286" width="64" height="42" rx="5"/>
+<text class="muted xs" x="761.0" y="312" text-anchor="middle">E20</text>
+<g class="s0">
+<text class="accent mono-lg" x="79.0" y="188" text-anchor="middle">&quot;def&quot;</text>
+<path class="wire-hi" d="M 290 182.0 C 369.0 182.0, 369.0 145.0, 448 145.0"/>
+<path class="wire-hi" d="M 290 182.0 C 407.0 182.0, 407.0 199.0, 524 199.0"/>
+<path class="wire-hi" d="M 290 182.0 C 445.0 182.0, 445.0 253.0, 600 253.0"/>
+<path class="wire-hi" stroke-dasharray="6 4" d="M 290 182.0 C 509.5 182.0, 509.5 199.0, 729 199.0"/>
+<rect class="tile-on" x="448" y="124" width="64" height="42" rx="5"/>
+<text class="pill-txt xs" x="480.0" y="150" text-anchor="middle">E2</text>
+<rect class="tile-on" x="524" y="178" width="64" height="42" rx="5"/>
+<text class="pill-txt xs" x="556.0" y="204" text-anchor="middle">E7</text>
+<rect class="tile-on" x="600" y="232" width="64" height="42" rx="5"/>
+<text class="pill-txt xs" x="632.0" y="258" text-anchor="middle">E12</text>
+<rect class="tile-on" x="729" y="178" width="64" height="42" rx="5"/>
+<text class="pill-txt xs" x="761.0" y="204" text-anchor="middle">E18</text>
+<text class="accent sm" x="20" y="384">&quot;def&quot;: 3 experts in RAM + 1 streamed from SSD</text>
+</g>
+<g class="s1">
+<text class="accent mono-lg" x="79.0" y="188" text-anchor="middle">&quot;http&quot;</text>
+<path class="wire-hi" d="M 290 182.0 C 407.0 182.0, 407.0 145.0, 524 145.0"/>
+<path class="wire-hi" d="M 290 182.0 C 369.0 182.0, 369.0 199.0, 448 199.0"/>
+<path class="wire-hi" d="M 290 182.0 C 369.0 182.0, 369.0 253.0, 448 253.0"/>
+<path class="wire-hi" d="M 290 182.0 C 407.0 182.0, 407.0 307.0, 524 307.0"/>
+<rect class="tile-on" x="524" y="124" width="64" height="42" rx="5"/>
+<text class="pill-txt xs" x="556.0" y="150" text-anchor="middle">E3</text>
+<rect class="tile-on" x="448" y="178" width="64" height="42" rx="5"/>
+<text class="pill-txt xs" x="480.0" y="204" text-anchor="middle">E6</text>
+<rect class="tile-on" x="448" y="232" width="64" height="42" rx="5"/>
+<text class="pill-txt xs" x="480.0" y="258" text-anchor="middle">E10</text>
+<rect class="tile-on" x="524" y="286" width="64" height="42" rx="5"/>
+<text class="pill-txt xs" x="556.0" y="312" text-anchor="middle">E15</text>
+<text class="accent sm" x="20" y="384">&quot;http&quot;: all active experts hit RAM (zero SSD read)</text>
+</g>
+<g class="s2">
+<text class="accent mono-lg" x="79.0" y="188" text-anchor="middle">&quot;sort&quot;</text>
+<path class="wire-hi" d="M 290 182.0 C 331.0 182.0, 331.0 145.0, 372 145.0"/>
+<path class="wire-hi" d="M 290 182.0 C 445.0 182.0, 445.0 199.0, 600 199.0"/>
+<path class="wire-hi" d="M 290 182.0 C 369.0 182.0, 369.0 307.0, 448 307.0"/>
+<path class="wire-hi" stroke-dasharray="6 4" d="M 290 182.0 C 509.5 182.0, 509.5 253.0, 729 253.0"/>
+<rect class="tile-on" x="372" y="124" width="64" height="42" rx="5"/>
+<text class="pill-txt xs" x="404.0" y="150" text-anchor="middle">E1</text>
+<rect class="tile-on" x="600" y="178" width="64" height="42" rx="5"/>
+<text class="pill-txt xs" x="632.0" y="204" text-anchor="middle">E8</text>
+<rect class="tile-on" x="448" y="286" width="64" height="42" rx="5"/>
+<text class="pill-txt xs" x="480.0" y="312" text-anchor="middle">E14</text>
+<rect class="tile-on" x="729" y="232" width="64" height="42" rx="5"/>
+<text class="pill-txt xs" x="761.0" y="258" text-anchor="middle">E19</text>
+<text class="accent sm" x="20" y="384">&quot;sort&quot;: 3 experts in RAM + 1 streamed from SSD</text>
+</g>
+</svg>

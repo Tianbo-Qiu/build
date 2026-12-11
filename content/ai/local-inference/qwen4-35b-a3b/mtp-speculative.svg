@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 385" width="840" height="385" role="img" aria-label="Animated diagram comparing normal 1-token-per-pass decoding against Qwen4 Multi-Token Prediction. First a small 1-layer MTP head drafts 3 tokens, next the main 40-layer model verifies all 3 in one parallel pass accepting the matches and fixing the mismatch, and finally the accepted tokens emit together for roughly 2 to 3 times the decode speed with the same output.">
+<style>
+.ink{fill:#222} .muted{fill:#666} .accent{fill:#0645ad}
+.paper{fill:#fff} .panel{fill:#f6f6f6;stroke:#ccc;stroke-width:1.5}
+.card{fill:#fff;stroke:#ccc;stroke-width:1.2}
+.card-hi{fill:#fff;stroke:#0645ad;stroke-width:1.6}
+.bar{fill:#777} .bar-over{fill:#d8d8d8;stroke:#999;stroke-width:1.2}
+.bar-fit{fill:#0645ad} .grid{stroke:#e5e5e5;stroke-width:1}
+.axis{stroke:#999;stroke-width:1.5}
+.limit{stroke:#0645ad;stroke-width:2.5;stroke-dasharray:8 6}
+.pill-on{fill:#0645ad} .pill-txt{fill:#fff;font-weight:600}
+.divider{stroke:#e5e5e5;stroke-width:1}
+.wire{fill:none;stroke:#ccc;stroke-width:1.5}
+.wire-hi{fill:none;stroke:#0645ad;stroke-width:2.5}
+.tile{fill:#fff;stroke:#bbb;stroke-width:1.3}
+.tile-ssd{fill:#f0f0f0;stroke:#bbb;stroke-width:1.3;stroke-dasharray:4 3}
+.tile-on{fill:#0645ad;stroke:#0645ad;stroke-width:1.5}
+.zone-ram{fill:#fafafa;stroke:#ccc;stroke-width:1.3}
+.zone-ssd{fill:#f2f2f2;stroke:#aaa;stroke-width:1.3;stroke-dasharray:6 4}
+.reject{fill:#f6f6f6;stroke:#999;stroke-width:1.3;stroke-dasharray:4 3}
+text{font-family:"Libre Franklin",-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:18px}
+.sm{font-size:16px} .xs{font-size:14px} .title{font-size:20px;font-weight:600}
+.mono{font-family:"JetBrains Mono",Menlo,Consolas,monospace;font-size:15px}
+.mono-lg{font-family:"JetBrains Mono",Menlo,Consolas,monospace;font-size:17px}
+@media (prefers-color-scheme: dark){
+  .ink{fill:#ddd} .muted{fill:#aaa} .accent{fill:#8ab4f8}
+  .paper{fill:#111} .panel{fill:#1a1a1a;stroke:#444}
+  .card{fill:#161616;stroke:#444} .card-hi{fill:#161616;stroke:#8ab4f8}
+  .bar{fill:#888} .bar-over{fill:#2a2a2a;stroke:#666}
+  .bar-fit{fill:#8ab4f8} .grid{stroke:#333} .axis{stroke:#666}
+  .limit{stroke:#8ab4f8} .pill-on{fill:#8ab4f8} .pill-txt{fill:#111}
+  .divider{stroke:#333}
+  .wire{stroke:#444} .wire-hi{stroke:#8ab4f8}
+  .tile{fill:#161616;stroke:#555}
+  .tile-ssd{fill:#1f1f1f;stroke:#555}
+  .tile-on{fill:#8ab4f8;stroke:#8ab4f8}
+  .zone-ram{fill:#151515;stroke:#444}
+  .zone-ssd{fill:#1d1d1d;stroke:#555}
+  .reject{fill:#222;stroke:#666}
+}
+
+    @keyframes step1 { 0%, 92% { opacity: 1 } 96%, 100% { opacity: 0.35 } }
+    @keyframes step2 { 0%, 22% { opacity: 0.25 } 28%, 92% { opacity: 1 } 96%, 100% { opacity: 0.25 } }
+    @keyframes step3 { 0%, 52% { opacity: 0.25 } 58%, 92% { opacity: 1 } 96%, 100% { opacity: 0.25 } }
+    .m1 { animation: step1 6.5s infinite; }
+    .m2 { animation: step2 6.5s infinite; }
+    .m3 { animation: step3 6.5s infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .m1, .m2, .m3 { animation: none; opacity: 1; }
+    }
+    </style>
+<text class="ink title" x="20" y="34">Multi-Token Prediction (MTP): guess ahead, verify in 1 pass</text>
+<text class="muted xs" x="20" y="56">Reading model weights from RAM is the bottleneck; verifying several drafted tokens costs almost the same as one.</text>
+<rect class="panel" x="20" y="76" width="800" height="82" rx="8"/>
+<text class="muted sm" x="36" y="102">Normal decode — 1 full 40-layer pass per token:</text>
+<rect class="card" x="36" y="114" width="180" height="32" rx="6"/>
+<text class="ink mono" x="126.0" y="135" text-anchor="middle">def merge(a, b):</text>
+<rect class="card" x="230" y="114" width="92" height="32" rx="6"/>
+<text class="ink mono" x="276.0" y="135" text-anchor="middle">return</text>
+<text class="muted xs" x="340" y="135" text-anchor="middle">→</text>
+<rect class="card" x="358" y="114" width="92" height="32" rx="6"/>
+<text class="ink mono" x="404.0" y="135" text-anchor="middle">sorted</text>
+<text class="muted xs" x="468" y="135" text-anchor="middle">→</text>
+<rect class="card" x="486" y="114" width="96" height="32" rx="6"/>
+<text class="ink mono" x="534.0" y="135" text-anchor="middle">(a + b)</text>
+<text class="muted xs" x="625" y="135">3 passes = 3 full weight reads</text>
+<rect class="panel" x="20" y="176" width="800" height="190" rx="8"/>
+<text class="accent sm" x="36" y="202">With Qwen4 MTP — draft 3 cheaply, verify all 3 in one pass:</text>
+<g class="m1">
+<rect class="card-hi" x="36" y="218" width="236" height="130" rx="8"/>
+<text class="accent sm" x="50" y="242">1. Draft (1-layer MTP head)</text>
+<text class="muted xs" x="50" y="262">Guesses next 3 tokens fast:</text>
+<rect class="card-hi" x="50" y="278" width="66" height="32" rx="6"/>
+<text class="accent mono" x="83.0" y="299" text-anchor="middle">return</text>
+<rect class="card-hi" x="126" y="278" width="66" height="32" rx="6"/>
+<text class="accent mono" x="159.0" y="299" text-anchor="middle">sorted</text>
+<rect class="card-hi" x="202" y="278" width="48" height="32" rx="6"/>
+<text class="accent mono" x="226.0" y="299" text-anchor="middle">(a</text>
+<text class="muted xs" x="50" y="332">Tiny cost compared to 40 layers</text>
+</g>
+<text class="accent" x="286" y="290" text-anchor="middle">→</text>
+<g class="m2">
+<rect class="card-hi" x="300" y="218" width="254" height="130" rx="8"/>
+<text class="accent sm" x="314" y="242">2. Verify in 1 main pass</text>
+<text class="muted xs" x="314" y="262">40-layer model checks all 3 at once:</text>
+<rect class="tile-on" x="314" y="278" width="78" height="32" rx="6"/>
+<text class="pill-txt xs" x="353.0" y="299" text-anchor="middle">return ✓</text>
+<rect class="tile-on" x="400" y="278" width="78" height="32" rx="6"/>
+<text class="pill-txt xs" x="439.0" y="299" text-anchor="middle">sorted ✓</text>
+<rect class="reject" x="486" y="278" width="54" height="32" rx="6"/>
+<text class="muted xs" x="513.0" y="299" text-anchor="middle">(a ✗</text>
+<text class="muted xs" x="314" y="332">2 matches kept; 3rd fixed to (a + b)</text>
+</g>
+<text class="accent" x="568" y="290" text-anchor="middle">→</text>
+<g class="m3">
+<rect class="card-hi" x="582" y="218" width="222" height="130" rx="8"/>
+<text class="accent sm" x="596" y="242">3. Emit together</text>
+<text class="muted xs" x="596" y="262">Output from 1 main pass:</text>
+<rect class="tile-on" x="592" y="278" width="202" height="34" rx="6"/>
+<text class="pill-txt xs" style="font-family:&quot;JetBrains Mono&quot;,Menlo,Consolas,monospace" x="693" y="300" text-anchor="middle">return sorted(a + b)</text>
+<text class="accent xs" x="596" y="332">Same output, often 2–3x faster on code</text>
+</g>
+</svg>

@@ -1,0 +1,13 @@
+direction: down
+
+**.style.font-size: 16
+(* -> *)[*].style.font-size: 15
+
+client: "OpenCode CLI\n(omlx provider)"
+server: "oMLX server\n127.0.0.1:8000"
+ram: "Unified memory (17.7 GB)\nBackbone + MTP + 80% experts"
+ssd: "NVMe SSD (652 GiB free)\nPLE table + 20% experts + KV cache"
+
+client -> server: "OpenAI API (/v1)"
+server -> ram: "GPU compute"
+server -> ssd: "on-demand reads"

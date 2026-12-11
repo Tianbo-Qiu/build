@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 340" width="840" height="340" role="img" aria-label="Two log-scale rulers showing where this local setup sits. On decode speed, 50 tokens per second sits well above human reading speed at 5 tokens per second and usable chat at 15 to 20, roughly half of full-RAM M5 Pro speed at 90 to 139 and below fast cloud APIs at 150 to 250 plus. On working context, 64K tokens holds 4 to 6 thousand lines of code, above 8K and 32K single-task windows and below 200K cloud coding agents and the 1M native model maximum.">
+<style>
+.ink{fill:#222} .muted{fill:#666} .accent{fill:#0645ad}
+.paper{fill:#fff} .panel{fill:#f6f6f6;stroke:#ccc;stroke-width:1.5}
+.card{fill:#fff;stroke:#ccc;stroke-width:1.2}
+.card-hi{fill:#fff;stroke:#0645ad;stroke-width:1.6}
+.bar{fill:#777} .bar-over{fill:#d8d8d8;stroke:#999;stroke-width:1.2}
+.bar-fit{fill:#0645ad} .grid{stroke:#e5e5e5;stroke-width:1}
+.axis{stroke:#999;stroke-width:1.5}
+.limit{stroke:#0645ad;stroke-width:2.5;stroke-dasharray:8 6}
+.pill-on{fill:#0645ad} .pill-txt{fill:#fff;font-weight:600}
+.divider{stroke:#e5e5e5;stroke-width:1}
+.wire{fill:none;stroke:#ccc;stroke-width:1.5}
+.wire-hi{fill:none;stroke:#0645ad;stroke-width:2.5}
+.tile{fill:#fff;stroke:#bbb;stroke-width:1.3}
+.tile-ssd{fill:#f0f0f0;stroke:#bbb;stroke-width:1.3;stroke-dasharray:4 3}
+.tile-on{fill:#0645ad;stroke:#0645ad;stroke-width:1.5}
+.zone-ram{fill:#fafafa;stroke:#ccc;stroke-width:1.3}
+.zone-ssd{fill:#f2f2f2;stroke:#aaa;stroke-width:1.3;stroke-dasharray:6 4}
+.reject{fill:#f6f6f6;stroke:#999;stroke-width:1.3;stroke-dasharray:4 3}
+text{font-family:"Libre Franklin",-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:18px}
+.sm{font-size:16px} .xs{font-size:14px} .title{font-size:20px;font-weight:600}
+.mono{font-family:"JetBrains Mono",Menlo,Consolas,monospace;font-size:15px}
+.mono-lg{font-family:"JetBrains Mono",Menlo,Consolas,monospace;font-size:17px}
+@media (prefers-color-scheme: dark){
+  .ink{fill:#ddd} .muted{fill:#aaa} .accent{fill:#8ab4f8}
+  .paper{fill:#111} .panel{fill:#1a1a1a;stroke:#444}
+  .card{fill:#161616;stroke:#444} .card-hi{fill:#161616;stroke:#8ab4f8}
+  .bar{fill:#888} .bar-over{fill:#2a2a2a;stroke:#666}
+  .bar-fit{fill:#8ab4f8} .grid{stroke:#333} .axis{stroke:#666}
+  .limit{stroke:#8ab4f8} .pill-on{fill:#8ab4f8} .pill-txt{fill:#111}
+  .divider{stroke:#333}
+  .wire{stroke:#444} .wire-hi{stroke:#8ab4f8}
+  .tile{fill:#161616;stroke:#555}
+  .tile-ssd{fill:#1f1f1f;stroke:#555}
+  .tile-on{fill:#8ab4f8;stroke:#8ab4f8}
+  .zone-ram{fill:#151515;stroke:#444}
+  .zone-ssd{fill:#1d1d1d;stroke:#555}
+  .reject{fill:#222;stroke:#666}
+}
+</style>
+<text class="ink title" x="48" y="56">Decode speed (tokens/sec, log scale)</text>
+<line class="axis" x1="48" x2="792" y1="98" y2="98"/>
+<circle class="card" cx="119.2" cy="98" r="6"/>
+<text class="ink xs" x="119.2" y="82" text-anchor="middle">5 tok/s</text>
+<text class="muted xs" x="119.2" y="128" text-anchor="middle">human reading speed</text>
+<circle class="card" cx="323.4" cy="98" r="6"/>
+<text class="ink xs" x="323.4" y="82" text-anchor="middle">15–20</text>
+<text class="muted xs" x="323.4" y="128" text-anchor="middle">usable chat</text>
+<line class="limit" x1="486.3" x2="486.3" y1="82" y2="114"/>
+<circle class="pill-on" cx="486.3" cy="98" r="8"/>
+<text class="accent sm" style="font-weight:600" x="486.3" y="78" text-anchor="middle">~50 tok/s (us)</text>
+<text class="accent xs" x="486.3" y="130" text-anchor="middle">offloaded + apps open</text>
+<circle class="card" cx="619.1" cy="98" r="6"/>
+<text class="ink xs" x="619.1" y="82" text-anchor="middle">90–139</text>
+<text class="muted xs" x="619.1" y="128" text-anchor="middle">M5 Pro full RAM</text>
+<circle class="card" cx="722.6" cy="98" r="6"/>
+<text class="ink xs" x="722.6" y="82" text-anchor="middle">150–250+</text>
+<text class="muted xs" x="722.6" y="128" text-anchor="middle">fast cloud</text>
+<text class="ink title" x="48" y="216">Working context window (tokens, log scale)</text>
+<line class="axis" x1="48" x2="792" y1="258" y2="258"/>
+<circle class="card" cx="131.3" cy="258" r="6"/>
+<text class="ink xs" x="131.3" y="242" text-anchor="middle">8K</text>
+<text class="muted xs" x="131.3" y="288" text-anchor="middle">1–2 files</text>
+<circle class="card" cx="263.3" cy="258" r="6"/>
+<text class="ink xs" x="263.3" y="242" text-anchor="middle">24–32K</text>
+<text class="muted xs" x="263.3" y="288" text-anchor="middle">focused task</text>
+<line class="limit" x1="381.2" x2="381.2" y1="242" y2="274"/>
+<circle class="pill-on" cx="381.2" cy="258" r="8"/>
+<text class="accent sm" style="font-weight:600" x="381.2" y="238" text-anchor="middle">64K (us)</text>
+<text class="accent xs" x="381.2" y="290" text-anchor="middle">4–6K lines of code</text>
+<circle class="card" cx="515.3" cy="258" r="6"/>
+<text class="ink xs" x="515.3" y="242" text-anchor="middle">200K</text>
+<text class="muted xs" x="515.3" y="288" text-anchor="middle">cloud agents</text>
+<circle class="card" cx="714.4" cy="258" r="6"/>
+<text class="ink xs" x="714.4" y="242" text-anchor="middle">1M</text>
+<text class="muted xs" x="714.4" y="288" text-anchor="middle">model max</text>
+</svg>
