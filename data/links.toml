@@ -68,3 +68,93 @@ name = 'CIDR 2026 papers'
 category = 'Conferences'
 desc = 'The proceedings of CIDR 2026, held January 18–21, 2026, in Santa Cruz, California, with every paper as a PDF.'
 url = 'https://vldb.org/cidrdb/2026/'
+
+[asplos]
+name = 'ASPLOS'
+category = 'Conferences'
+desc = 'An ACM conference, the International Conference on Architectural Support for Programming Languages and Operating Systems, on computer systems research that spans hardware and software, where computer architecture, programming languages, and operating systems meet.'
+url = 'https://www.asplos-conference.org'
+
+[fast]
+name = 'FAST'
+category = 'Conferences'
+desc = 'A USENIX conference on file and storage systems, from file system design, erasure coding, and deduplication to emerging storage technologies and deployment experience.'
+url = 'https://www.usenix.org/conferences/byname/146'
+
+[hotos]
+name = 'HotOS'
+category = 'Conferences'
+desc = "An ACM SIGOPS workshop of position papers, up to five pages, that propose new directions in systems research or report insight from real-world systems, early enough to gain from the community's feedback."
+url = 'https://sigops.org/s/conferences/hotos/'
+
+[mlsys]
+name = 'MLSys'
+category = 'Conferences'
+desc = 'A yearly conference on research where machine learning and systems meet: systems for machine learning, such as efficient training, inference, serving, and hardware, and machine learning for systems.'
+url = 'https://mlsys.org'
+
+[nsdi]
+name = 'NSDI'
+category = 'Conferences'
+desc = 'A USENIX symposium on the design, implementation, and practical evaluation of networked and distributed systems, such as cloud and multi-tenant systems, distributed storage, and networked systems for machine learning.'
+url = 'https://www.usenix.org/conferences/byname/178'
+
+[osdi]
+name = 'OSDI'
+category = 'Conferences'
+desc = 'A USENIX symposium on the design and implementation of systems software, from operating systems, storage, and distributed systems to cloud computing and systems for machine learning, favoring new research and measured experience.'
+url = 'https://www.usenix.org/conferences/byname/179'
+
+[sigcomm]
+name = 'SIGCOMM'
+category = 'Conferences'
+desc = "The yearly conference of ACM SIGCOMM, ACM's special interest group on data communication, on network architecture, design, implementation, operations, measurement, and analysis."
+url = 'https://www.sigcomm.org/events/sigcomm-conference'
+
+[sosp]
+name = 'SOSP'
+category = 'Conferences'
+desc = 'An ACM SIGOPS symposium on research in computer systems software, from operating systems and storage to distributed systems and cloud computing, held every two years from 1967 and every year since 2023.'
+url = 'https://sosp.org'
+
+[srecon]
+name = 'SREcon'
+category = 'Conferences'
+desc = 'A USENIX conference for engineers who work on site reliability, systems engineering, and complex distributed systems at scale, held as separate Americas and Europe, Middle East, and Africa editions.'
+url = 'https://www.usenix.org/srecon'
+
+[vldb]
+name = 'VLDB'
+category = 'Conferences'
+desc = 'A yearly database conference run by the VLDB Endowment, a nonprofit, whose papers are reviewed and published through PVLDB, a journal that takes submissions every month.'
+url = 'https://vldb.org/conference.html'
+
+[usenix]
+name = 'USENIX'
+category = 'Organizations'
+desc = 'A nonprofit association for the advanced computing systems community, active since 1975, that runs conferences such as OSDI, NSDI, and FAST, has made their papers free to read since 2008, and posts recorded talks after each event.'
+url = 'https://www.usenix.org'
+
+[sigops]
+name = 'ACM SIGOPS'
+category = 'Organizations'
+desc = "ACM's special interest group on operating systems, which supports systems conferences and workshops, such as SOSP and HotOS, and gives awards, including the Hall of Fame Award."
+url = 'https://www.sigops.org'
+
+[papers-we-love]
+name = 'Papers We Love'
+category = 'Catalogs'
+desc = 'A community that reads and discusses academic computer science papers, with a GitHub directory of papers sorted by topic and local chapters that hold meetups.'
+url = 'https://github.com/papers-we-love/papers-we-love'
+
+[sigops-hall-of-fame]
+name = 'SIGOPS Hall of Fame'
+category = 'Catalogs'
+desc = 'An ACM SIGOPS award for the most influential operating systems papers, each published at least ten years before it is chosen, with every winner listed by year.'
+url = 'https://www.sigops.org/awards/hof/'
+
+[mlsys-proceedings]
+name = 'MLSys Proceedings'
+category = 'Catalogs'
+desc = 'The proceedings of the MLSys conference, one volume per year since 2019, listing each paper with its abstract.'
+url = 'https://proceedings.mlsys.org'
