@@ -88,6 +88,13 @@ docs = 'https://docs.ollama.com'
 source = 'https://github.com/ollama/ollama'
 note = '/ai/llm/overview'
 
+[omlx]
+name = 'oMLX'
+category = 'AI'
+desc = "An inference server for running language models on Apple silicon Macs, built on Apple's MLX, with OpenAI- and Anthropic-compatible APIs, a cache of earlier context on the SSD, and a menu bar app."
+site = 'https://omlx.ai'
+source = 'https://github.com/jundot/omlx'
+
 [opencode]
 name = 'OpenCode'
 org = 'Anomaly'
@@ -132,3 +139,10 @@ category = 'Python'
 desc = 'A Python package and project manager, written in Rust, that installs packages and Python versions, keeps a lockfile and virtual environment per project, and runs scripts and tools.'
 docs = 'https://docs.astral.sh/uv/'
 source = 'https://github.com/astral-sh/uv'
+
+[vastai]
+name = 'Vast.ai'
+category = 'Cloud'
+desc = 'A marketplace for renting GPU computers from many providers, from individuals to data centers, run as containers or virtual machines and reached over SSH.'
+site = 'https://vast.ai'
+docs = 'https://docs.vast.ai'
