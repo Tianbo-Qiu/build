@@ -184,3 +184,38 @@ category = 'Catalogs'
 desc = 'The proceedings of the MLSys conference, one volume per year since 2019, listing each paper with its abstract.'
 url = 'https://proceedings.mlsys.org'
 focus = 'An archive of ML systems research since 2019'
+
+[llm-vibes]
+name = 'LLM Vibes'
+category = 'Model trackers'
+desc = 'A dashboard of community sentiment about Claude, ChatGPT, Gemini, and Grok that gives each model a 0–100 score every day from posts on Reddit, Hacker News, Bluesky, and X and from App Store reviews.'
+url = 'https://llmvibes.ai'
+focus = 'Open source · Reddit, Hacker News, Bluesky, X, App Store'
+
+[modelsentiment]
+name = 'ModelSentiment'
+category = 'Model trackers'
+desc = "A seven-day sentiment index for dozens of AI models, from posts and comments in AI subreddits, with each score's sample size and links to the threads behind it."
+url = 'https://modelsentiment.com'
+focus = 'Reddit only · Per model, with the threads behind each score'
+
+[claudometer]
+name = 'Claudometer'
+category = 'Model trackers'
+desc = 'A tracker of sentiment about Claude on Reddit.'
+url = 'https://claudometer.app'
+focus = 'Reddit · Claude only'
+
+[marginlab]
+name = 'Margin Lab'
+category = 'Model trackers'
+desc = 'An open-source runtime for evaluating command-line coding agents, with trackers that run benchmarks every day against Claude Code, Codex, and Antigravity and flag statistically significant drops in performance.'
+url = 'https://marginlab.ai'
+focus = 'Open source · Daily benchmarks of coding agents'
+
+[nerfwatch]
+name = 'NerfWatch'
+category = 'Model trackers'
+desc = 'A crowdsourced tracker of AI model quality that combines benchmark runs with community reports to show when a model gets worse.'
+url = 'https://www.nerf.watch'
+focus = 'Benchmarks plus community reports'
