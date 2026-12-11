@@ -4,6 +4,15 @@
 # company or foundation that runs the project, when there is one with a
 # different name, and org_url links to it. note links to a note on this site that uses the tool.
 
+[antigravity]
+name = 'Antigravity'
+org = 'Google'
+org_url = 'https://about.google'
+category = 'Coding agents'
+desc = 'An AI agent platform for coding and knowledge work, available as a desktop app, web app, standalone IDE, editor extensions, terminal CLI (agy), and Python SDK.'
+site = 'https://antigravity.google'
+docs = 'https://antigravity.google/docs/'
+
 [blender]
 name = 'Blender'
 org = 'Blender Foundation'
@@ -13,6 +22,15 @@ desc = 'A free and open-source 3D creation suite for modeling, animation, simula
 site = 'https://www.blender.org'
 docs = 'https://docs.blender.org/manual/en/latest/'
 source = 'https://projects.blender.org/blender/blender'
+
+[claudecode]
+name = 'Claude Code'
+org = 'Anthropic'
+org_url = 'https://www.anthropic.com'
+category = 'Coding agents'
+desc = 'A coding agent that reads a codebase, edits files, and runs commands from the terminal, IDE extensions, a desktop app, the web, or an SDK.'
+site = 'https://claude.com/product/claude-code'
+docs = 'https://code.claude.com/docs/en/overview'
 
 [d2]
 name = 'D2'
@@ -46,7 +64,7 @@ source = 'https://github.com/kubernetes-sigs/headlamp'
 
 [huggingface]
 name = 'Hugging Face'
-category = 'AI'
+category = 'Machine learning'
 desc = 'A platform that hosts machine-learning models, datasets, and demo apps, each in a Git repository, along with open-source libraries such as Transformers.'
 site = 'https://huggingface.co'
 docs = 'https://huggingface.co/docs/hub'
@@ -74,14 +92,14 @@ note = '/k8s/local-clusters'
 name = 'llama.cpp'
 org = 'Hugging Face'
 org_url = 'https://huggingface.co'
-category = 'AI'
+category = 'LLM inference'
 desc = 'A C/C++ engine for running language models locally, with quantized weights from 1.5 to 8 bits stored in the GGUF format.'
 source = 'https://github.com/ggml-org/llama.cpp'
 note = '/ai/llm/overview'
 
 [ollama]
 name = 'Ollama'
-category = 'AI'
+category = 'LLM inference'
 desc = 'A tool for running open-weight language models locally, with one command per model and an HTTP API for programs.'
 site = 'https://ollama.com'
 docs = 'https://docs.ollama.com'
@@ -90,7 +108,7 @@ note = '/ai/llm/overview'
 
 [omlx]
 name = 'oMLX'
-category = 'AI'
+category = 'LLM inference'
 desc = "An inference server for running language models on Apple silicon Macs, built on Apple's MLX, with OpenAI- and Anthropic-compatible APIs, a cache of earlier context on the SSD, and a menu bar app."
 site = 'https://omlx.ai'
 source = 'https://github.com/jundot/omlx'
@@ -99,7 +117,7 @@ source = 'https://github.com/jundot/omlx'
 name = 'OpenCode'
 org = 'Anomaly'
 org_url = 'https://anoma.ly'
-category = 'AI'
+category = 'Coding agents'
 desc = 'An open-source coding agent that runs in the terminal, as a desktop app, or from code through an SDK, and works with many model providers, including local models.'
 site = 'https://opencode.ai'
 docs = 'https://opencode.ai/docs/'
@@ -117,7 +135,7 @@ source = 'https://github.com/Pagefind/pagefind'
 name = 'PyTorch'
 org = 'PyTorch Foundation'
 org_url = 'https://pytorch.org/foundation/'
-category = 'AI'
+category = 'Machine learning'
 desc = 'A Python library for deep learning, with tensor computation on GPUs and neural networks trained through automatic differentiation.'
 site = 'https://pytorch.org'
 docs = 'https://docs.pytorch.org/docs/stable/'
