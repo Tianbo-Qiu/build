@@ -32,6 +32,13 @@ desc = 'A coding agent that reads a codebase, edits files, and runs commands fro
 site = 'https://claude.com/product/claude-code'
 docs = 'https://code.claude.com/docs/en/overview'
 
+[cloudflare]
+name = 'Cloudflare'
+category = 'Cloud'
+desc = 'A cloud network and developer platform for DNS, CDN caching, DDoS mitigation, web application firewalls, Zero Trust access, and serverless compute and storage such as Workers, Pages, and R2.'
+site = 'https://www.cloudflare.com'
+docs = 'https://developers.cloudflare.com'
+
 [d2]
 name = 'D2'
 org = 'Terrastruct'
