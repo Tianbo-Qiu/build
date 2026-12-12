@@ -3,7 +3,7 @@ title = 'QUIC'
 date = '2026-12-12T18:15:00Z'
 +++
 
-QUIC (RFC 9000) is an encrypted, multiplexed transport protocol built in user space on top of UDP, designed to replace {{< term tcp "TCP" >}} plus TLS 1.3 for {{< term http3 "HTTP/3" >}} and modern network applications. Rather than treating a connection as one ordered stream of bytes tied to an IP address and {{< term port >}}, QUIC carries independent streams inside authenticated UDP datagrams, folds the TLS 1.3 handshake into the first {{< term rtt "round trip" >}}, and identifies connections by an explicit {{< term connection-id "Connection ID" >}}.
+QUIC ([RFC 9000](https://www.rfc-editor.org/rfc/rfc9000)) is an encrypted, multiplexed transport protocol built in user space on top of UDP, designed to replace {{< term tcp "TCP" >}} plus TLS 1.3 for {{< term http3 "HTTP/3" >}} and modern network applications. Rather than treating a connection as one ordered stream of bytes tied to an IP address and {{< term port >}}, QUIC carries independent streams inside authenticated UDP datagrams, folds the TLS 1.3 handshake into the first {{< term rtt "round trip" >}}, and identifies connections by an explicit {{< term connection-id "Connection ID" >}}.
 
 The mental model: every QUIC packet is an encrypted UDP envelope carrying small typed instructions called frames—stream bytes, acknowledgments, handshake messages, and flow-control credits—whose packet number only moves forward and whose identity is a Connection ID rather than an IP address.
 
@@ -49,23 +49,23 @@ QUIC does not layer TLS records on top of a transport; instead, it carries TLS 1
 
 | Encryption level | Packet number space | Key source | Carries |
 | --- | --- | --- | --- |
-| Initial | Initial | Derived from client's Destination CID + RFC 9001 salt | `CRYPTO` (ClientHello, ServerHello), `ACK`, `PADDING` |
+| Initial | Initial | Derived from client's Destination CID + [RFC 9001](https://www.rfc-editor.org/rfc/rfc9001) salt | `CRYPTO` (ClientHello, ServerHello), `ACK`, `PADDING` |
 | 0-RTT (Early Data) | Application Data | Resumption secret from a prior connection | Replay-safe early `STREAM` data before handshake finishes |
 | Handshake | Handshake | TLS 1.3 handshake keys | `CRYPTO` (EncryptedExtensions, Certificate, Finished), `ACK` |
 | 1-RTT | Application Data | TLS 1.3 application traffic keys (rotatable via Key Phase bit) | `STREAM`, `ACK`, flow control, path validation, `DATAGRAM` |
 
 Initial keys are derived from a public salt and the client's Destination Connection ID, so they obfuscate setup packets against casual middlebox tampering rather than providing secrecy; true confidentiality starts with Handshake and 1-RTT packets. Because 0-RTT packets arrive before the server proves freshness, servers restrict 0-RTT to idempotent requests (such as safe HTTP GETs) to guard against {{< term replay-attack "replay attacks" >}}.
 
-To stop routers and firewalls from inspecting or ossifying packet metadata, RFC 9001 adds header protection on top of AEAD encryption. The sender takes a 16-byte ciphertext sample starting 4 bytes past the start of the Packet Number field, encrypts that sample with a header-protection key (AES-ECB or ChaCha20) to produce a 5-byte mask, and XORs the mask over the protected header flag bits and the 1–4 byte Packet Number. On the wire, an observer sees only the UDP header, the Destination Connection ID, and an optional latency spin bit (one bit that peers toggle each round trip so passive monitors can still estimate delay).
+To stop routers and firewalls from inspecting or ossifying packet metadata, [RFC 9001](https://www.rfc-editor.org/rfc/rfc9001) adds header protection on top of AEAD encryption. The sender takes a 16-byte ciphertext sample starting 4 bytes past the start of the Packet Number field, encrypts that sample with a header-protection key (AES-ECB or ChaCha20) to produce a 5-byte mask, and XORs the mask over the protected header flag bits and the 1–4 byte Packet Number. On the wire, an observer sees only the UDP header, the Destination Connection ID, and an optional latency spin bit (one bit that peers toggle each round trip so passive monitors can still estimate delay).
 
 ## Loss detection, congestion control, and migration
 
-Because packet numbers never repeat, QUIC's loss detection (RFC 9002) is simpler than TCP's. Within a packet number space, an unacknowledged packet is declared lost as soon as either of two conditions holds:
+Because packet numbers never repeat, QUIC's loss detection ([RFC 9002](https://www.rfc-editor.org/rfc/rfc9002)) is simpler than TCP's. Within a packet number space, an unacknowledged packet is declared lost as soon as either of two conditions holds:
 
 - Packet threshold: a packet at least `kPacketThreshold` (3) numbers higher has been acknowledged.
 - Time threshold: a later packet has been acknowledged and at least `kTimeThreshold` (`9/8` of the larger of smoothed RTT and latest RTT) has passed since the unacknowledged packet was sent.
 
-If an entire flight vanishes and no later packets are acknowledged, a Probe Timeout (PTO) sends one or two probe packets to elicit fresh acknowledgments. Congestion control lives in user space alongside loss detection: RFC 9002 specifies NewReno as a baseline, while production implementations commonly run CUBIC or BBR with packet pacing. Clients also pad Initial datagrams to at least 1,200 bytes to confirm a usable path {{< term mtu "MTU" >}} and bound server replies to a 3× anti-amplification cap (3,600 bytes) before validating the client's address.
+If an entire flight vanishes and no later packets are acknowledged, a Probe Timeout (PTO) sends one or two probe packets to elicit fresh acknowledgments. Congestion control lives in user space alongside loss detection: [RFC 9002](https://www.rfc-editor.org/rfc/rfc9002) specifies NewReno as a baseline, while production implementations commonly run CUBIC or BBR with packet pacing. Clients also pad Initial datagrams to at least 1,200 bytes to confirm a usable path {{< term mtu "MTU" >}} and bound server replies to a 3× anti-amplification cap (3,600 bytes) before validating the client's address.
 
 When a client's IP address or {{< term nat >}} mapping changes—for instance, a phone switching from Wi-Fi to cellular—the connection stays alive because server state is keyed by Connection ID rather than IP address and port. To prevent network observers from correlating the two IP addresses, the client switches to a fresh, pre-issued Connection ID supplied earlier in a `NEW_CONNECTION_ID` frame. Before sending full-rate traffic to the new address, the server holds the 3× amplification cap and transmits an 8-byte random `PATH_CHALLENGE`; once the client echoes that value in `PATH_RESPONSE`, the server lifts the cap, resets its congestion window and RTT estimate for the new link, and retires the old Connection ID.
 
@@ -73,9 +73,9 @@ When a client's IP address or {{< term nat >}} mapping changes—for instance, a
 
 ## HTTP/3 over QUIC
 
-HTTP/3 (RFC 9114) is the first major application built natively on QUIC, mapping HTTP semantics directly onto QUIC streams instead of adding a second framing mux layer as HTTP/2 did over TCP. Every HTTP request and response uses its own client-initiated bidirectional stream (`0, 4, 8…`), so a dropped packet pauses only that one request. Control frames (`SETTINGS`, `GOAWAY`) and {{< term qpack "QPACK" >}} header compression run on dedicated unidirectional streams.
+HTTP/3 ([RFC 9114](https://www.rfc-editor.org/rfc/rfc9114)) is the first major application built natively on QUIC, mapping HTTP semantics directly onto QUIC streams instead of adding a second framing mux layer as HTTP/2 did over TCP. Every HTTP request and response uses its own client-initiated bidirectional stream (`0, 4, 8…`), so a dropped packet pauses only that one request. Control frames (`SETTINGS`, `GOAWAY`) and {{< term qpack "QPACK" >}} header compression run on dedicated unidirectional streams.
 
-Replacing HTTP/2's HPACK with QPACK (RFC 9204) was necessary to preserve stream independence. HPACK required headers to be decoded in strict arrival order across all requests; QPACK allows header blocks to reference confirmed dynamic-table entries asynchronously, avoiding cross-stream stalls when packets arrive out of order. Clients discover HTTP/3 via an `Alt-Svc` response header or a DNS `HTTPS` record and race or fall back to TCP whenever a firewall blocks UDP port 443.
+Replacing HTTP/2's HPACK with QPACK ([RFC 9204](https://www.rfc-editor.org/rfc/rfc9204)) was necessary to preserve stream independence. HPACK required headers to be decoded in strict arrival order across all requests; QPACK allows header blocks to reference confirmed dynamic-table entries asynchronously, avoiding cross-stream stalls when packets arrive out of order. Clients discover HTTP/3 via an `Alt-Svc` response header or a DNS `HTTPS` record and race or fall back to TCP whenever a firewall blocks UDP port 443.
 
 ## In a program
 

@@ -99,7 +99,7 @@ A 4,000-byte UDP datagram, sent by the client over a 1,500-byte MTU, became thre
 
 TCP avoids fragmentation: every TCP packet in the lab had DF set, and TCP sizes segments to the path MTU instead, as [path MTU discovery]({{< ref "/networking/addressing" >}}) describes. UDP sockets on Linux set DF on packets that fit, and fragment the ones that don't.
 
-The identification matters only for fragments. The client's packets on one TCP connection counted up by one, from `0x0bd7` to `0x0bdc`, and the server's from `0x4551`. Linux sent the server's SYN-ACK with 0. A packet with DF set is never fragmented, so its identification is never used, and RFC 6864 lets it hold any value.
+The identification matters only for fragments. The client's packets on one TCP connection counted up by one, from `0x0bd7` to `0x0bdc`, and the server's from `0x4551`. Linux sent the server's SYN-ACK with 0. A packet with DF set is never fragmented, so its identification is never used, and [RFC 6864](https://www.rfc-editor.org/rfc/rfc6864) lets it hold any value.
 
 ## TTL and the checksum
 
@@ -134,7 +134,7 @@ Options follow the 20 fixed bytes and grow IHL. `ping -R` asks every router to r
 
 - The ping's header was 60 bytes, IHL 15, the maximum, with room for 9 addresses.
 - The reply listed `10.40.1.10`, `10.40.2.254`, `10.40.2.20`, `10.40.2.20`, `10.40.1.254`, and `10.40.1.10`: the hosts on the way there and back, each by one of its addresses.
-- Options are rarely used on the internet, and many networks filter packets that carry them (RFC 7126).
+- Options are rarely used on the internet, and many networks filter packets that carry them ([RFC 7126](https://www.rfc-editor.org/rfc/rfc7126)).
 
 ## The IPv6 header
 

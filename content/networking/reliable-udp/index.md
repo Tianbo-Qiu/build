@@ -4,7 +4,7 @@ linkTitle = 'Reliable UDP'
 date = '2026-12-12T17:48:00Z'
 +++
 
-Reliable transfer over UDP puts sequence numbers, acknowledgments, retransmission, flow control, and congestion control inside a user-space library on top of a UDP socket, instead of relying on the operating system's {{< term tcp >}} stack. Far from a niche workaround, it is now standard Internet plumbing: {{< term quic "QUIC" >}} (RFC 9000) and {{< term http3 "HTTP/3" >}} carry a large share of modern web traffic this way, alongside WebRTC DataChannels, multiplayer game transports, and low-latency video protocols.
+Reliable transfer over UDP puts sequence numbers, acknowledgments, retransmission, flow control, and congestion control inside a user-space library on top of a UDP socket, instead of relying on the operating system's {{< term tcp >}} stack. Far from a niche workaround, it is now standard Internet plumbing: {{< term quic "QUIC" >}} ([RFC 9000](https://www.rfc-editor.org/rfc/rfc9000)) and {{< term http3 "HTTP/3" >}} carry a large share of modern web traffic this way, alongside WebRTC DataChannels, multiplayer game transports, and low-latency video protocols.
 
 The mental model: UDP is the shipping container that every firewall and {{< term nat >}} lets through, and the library inside your program is the courier that tracks what arrived, resends what dropped, and decides which streams wait for each other.
 
@@ -41,16 +41,16 @@ QUIC also tags packets with a Connection ID rather than tying state to the clien
 
 UDP hands a program raw datagrams with no state, so any reliable protocol built on it must re-implement what TCP's kernel does—plus an anti-amplification guard because UDP has no initial handshake.
 
-| Building block | What it prevents | How QUIC (RFC 9000–9002) handles it |
+| Building block | What it prevents | How QUIC ([RFC 9000](https://www.rfc-editor.org/rfc/rfc9000)–[9002](https://www.rfc-editor.org/rfc/rfc9002)) handles it |
 | --- | --- | --- |
 | Packet numbering | Ambiguous RTT samples on retries | Monotonic numbers, never reused; resent data gets a new number |
 | ACKs and loss | Waiting on slow timeouts | Selective ACK ranges with packet-count and time loss triggers |
 | Flow control | Fast sender overflowing a reader | Receive windows per stream and per connection |
-| Congestion control | Collapsing shared links (RFC 8085) | CUBIC, NewReno, or BBR in user space with packet pacing |
+| Congestion control | Collapsing shared links ([RFC 8085](https://www.rfc-editor.org/rfc/rfc8085)) | CUBIC, NewReno, or BBR in user space with packet pacing |
 | Path MTU sizing | Fragmentation or blackholes | Initial datagrams padded to 1,200+ bytes; probes larger sizes |
 | Anti-amplification | UDP reflection DDoS attacks | Server sends at most 3× received bytes (3,600 B) until client IP is verified |
 
-That last rule is why "just add sequence numbers to UDP" breaks in production. Without TCP's three-way handshake proving the sender owns its source IP, an attacker can spoof a victim's address in a tiny packet; RFC 9000's 1,200-byte client Initial minimum and 3× cap (3,600 bytes before address validation) strictly bound reflection.
+That last rule is why "just add sequence numbers to UDP" breaks in production. Without TCP's three-way handshake proving the sender owns its source IP, an attacker can spoof a victim's address in a tiny packet; [RFC 9000](https://www.rfc-editor.org/rfc/rfc9000)'s 1,200-byte client Initial minimum and 3× cap (3,600 bytes before address validation) strictly bound reflection.
 
 ## Standard protocols on UDP
 
@@ -60,7 +60,7 @@ Unlike TCP's single all-or-nothing byte stream, protocols on UDP pick only the r
 
 | Protocol | Reliability model | Encryption | Typical use |
 | --- | --- | --- | --- |
-| QUIC / HTTP/3 | Per-stream reliable, optional datagrams (RFC 9221) | Mandatory TLS 1.3 | Web, APIs, mobile apps |
+| QUIC / HTTP/3 | Per-stream reliable, optional datagrams ([RFC 9221](https://www.rfc-editor.org/rfc/rfc9221)) | Mandatory TLS 1.3 | Web, APIs, mobile apps |
 | WebRTC DataChannels | Per-channel: reliable, partial retry, or unreliable | Mandatory {{< term dtls "DTLS" >}} | Browser peer-to-peer data |
 | ENet, KCP, GameNetworkingSockets | Reliable control plus unreliable state updates | Optional | Multiplayer games |
 | SRT | Bounded-latency retries; drops too-late frames | Optional AES | Live video over WANs |

@@ -53,7 +53,7 @@ UDP has no connection handshake, so an attacker can forge a victim's IP address 
 Standard UDP security protocols block spoofing and reflection in three ways:
 
 - Stateless cookies (DTLS `HelloRetryRequest`, QUIC `Retry`): the server computes a keyed tag over the client's IP address, {{< term port >}}, and handshake parameters using a rotating server secret, stores no per-client state, and returns a small cookie. A spoofer never sees the reply, while a real client echoes the cookie to prove address ownership.
-- Anti-amplification caps (QUIC, RFC 9000): clients pad their first Initial datagram to at least 1,200 bytes, and the server sends at most three times as many bytes as it has received (3,600 bytes) until the client proves its IP address.
+- Anti-amplification caps (QUIC, [RFC 9000](https://www.rfc-editor.org/rfc/rfc9000)): clients pad their first Initial datagram to at least 1,200 bytes, and the server sends at most three times as many bytes as it has received (3,600 bytes) until the client proves its IP address.
 - Silent drop and load-triggered cookies (WireGuard): packets that fail a fast static-key check are dropped with zero reply, hiding the service from port scans and preventing reflection altogether. Under heavy CPU load, WireGuard replies with an encrypted `Cookie Reply` so peers prove their IP before triggering expensive public-key operations.
 
 ## The four standard designs
@@ -62,12 +62,12 @@ Four protocols cover almost every real-world need for encrypted UDP, trading off
 
 | Protocol | What it protects | Handshake and identity | DoS defense | Typical use |
 | --- | --- | --- | --- | --- |
-| DTLS 1.3 (RFC 9147) | Individual UDP datagrams | TLS 1.3 over UDP; X.509 certs or pre-shared keys | Stateless `HelloRetryRequest` cookie | WebRTC data, CoAP, syslog |
-| QUIC (RFC 9001) | Multiplexed streams + optional datagrams | Embedded TLS 1.3; X.509 certs | 1,200 B Initial min, 3× cap, `Retry` | HTTP/3, web APIs, mobile apps |
+| DTLS 1.3 ([RFC 9147](https://www.rfc-editor.org/rfc/rfc9147)) | Individual UDP datagrams | TLS 1.3 over UDP; X.509 certs or pre-shared keys | Stateless `HelloRetryRequest` cookie | WebRTC data, CoAP, syslog |
+| QUIC ([RFC 9001](https://www.rfc-editor.org/rfc/rfc9001)) | Multiplexed streams + optional datagrams | Embedded TLS 1.3; X.509 certs | 1,200 B Initial min, 3× cap, `Retry` | HTTP/3, web APIs, mobile apps |
 | WireGuard (Noise) | Whole IP packets (VPN tunnel) | 1-RTT Noise handshake; static public keys | Silent drop + load-triggered cookie | VPNs, site-to-site meshes |
-| DTLS-SRTP (RFC 3711, 5764) | Real-time media frames (RTP) | DTLS handshake exports SRTP keys | DTLS cookie during key setup | WebRTC audio and video |
+| DTLS-SRTP ([RFC 3711](https://www.rfc-editor.org/rfc/rfc3711), [RFC 5764](https://www.rfc-editor.org/rfc/rfc5764)) | Real-time media frames (RTP) | DTLS handshake exports SRTP keys | DTLS cookie during key setup | WebRTC audio and video |
 
-Each design makes deliberate choices for its layer. DTLS 1.3 keeps application datagram boundaries intact without forcing retransmission of lost data, and optional {{< term connection-id "Connection IDs" >}} (RFC 9146) let sessions survive {{< term nat >}} rebinding much like QUIC. DTLS-SRTP separates setup from media: DTLS runs once to authenticate peers and derive keys, after which each audio or video frame uses SRTP's minimal framing—reusing RTP's 16-bit sequence number plus an implicit rollover counter—so a lost packet never stalls playback. WireGuard omits X.509 certificates and cipher negotiation altogether, fixing one cipher suite (ChaCha20-Poly1305 with Noise) and static public keys to finish its handshake in one {{< term rtt "round trip" >}} with minimal attack surface.
+Each design makes deliberate choices for its layer. DTLS 1.3 keeps application datagram boundaries intact without forcing retransmission of lost data, and optional {{< term connection-id "Connection IDs" >}} ([RFC 9146](https://www.rfc-editor.org/rfc/rfc9146)) let sessions survive {{< term nat >}} rebinding much like QUIC. DTLS-SRTP separates setup from media: DTLS runs once to authenticate peers and derive keys, after which each audio or video frame uses SRTP's minimal framing—reusing RTP's 16-bit sequence number plus an implicit rollover counter—so a lost packet never stalls playback. WireGuard omits X.509 certificates and cipher negotiation altogether, fixing one cipher suite (ChaCha20-Poly1305 with Noise) and static public keys to finish its handshake in one {{< term rtt "round trip" >}} with minimal attack surface.
 
 ## In a program
 

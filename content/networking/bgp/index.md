@@ -30,7 +30,7 @@ The lab is four FRR 10.4 routers in Docker containers, one per AS, linked in a s
 
 - r1's OPEN offered capabilities: IPv4 unicast routes, route refresh, 4-byte AS numbers, extended messages over 4,096 bytes, extra paths per prefix, its host name `r1`, and graceful restart.
 - The hold time is how long a peer waits for any message before it declares the session dead. Each side sends a KEEPALIVE every third of it, 60 s in FRR's default.
-- Before any route moved, FRR showed each session's routes as `(Policy)` and logged `Inbound updates discarded due to missing policy`. RFC 8212 says an eBGP session exchanges no routes until a policy is configured in each direction. FRR follows it by default, outside its datacenter defaults. A route map that permits everything was enough.
+- Before any route moved, FRR showed each session's routes as `(Policy)` and logged `Inbound updates discarded due to missing policy`. [RFC 8212](https://www.rfc-editor.org/rfc/rfc8212) says an eBGP session exchanges no routes until a policy is configured in each direction. FRR follows it by default, outside its datacenter defaults. A route map that permits everything was enough.
 
 ## Updates
 
@@ -77,7 +77,7 @@ r1 heard two routes to `203.0.113.0/24`:
 
 Policy is set per session, in each direction, with route maps that match routes and change their attributes. Networks connect as customers, which pay their providers for transit, or as peers, which exchange each other's customer traffic without charge, and policy follows the money: an AS announces everything to its customers, but only its own and its customers' routes to its providers and peers.
 
-- With permit-all policies, r1 passed r2's route to `203.0.113.0/24` on to r3, and r3 held the path `65001 65002 65004`. r1 offered to carry traffic between its two providers. RFC 7908 calls this a route leak.
+- With permit-all policies, r1 passed r2's route to `203.0.113.0/24` on to r3, and r3 held the path `65001 65002 65004`. r1 offered to carry traffic between its two providers. [RFC 7908](https://www.rfc-editor.org/rfc/rfc7908) calls this a route leak.
 - One outbound filter on r1 fixed it. An AS path access list with the regular expression `^$` matches only routes with an empty path, the ones r1 originated itself, and a route map applied it to both sessions. r3's alternative path then disappeared.
 
 {{< parts >}}

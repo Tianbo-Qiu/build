@@ -47,7 +47,7 @@ The lab is three Alpine containers on Linux 6.12: `client` at `10.60.1.10`, `rou
 
 ## TCP keepalive
 
-RFC 1122 makes keepalive optional and sets its rules: off by default, sent only on an idle connection, an interval that defaults to no less than two hours, and no failure from one lost probe.
+[RFC 1122](https://www.rfc-editor.org/rfc/rfc1122) makes keepalive optional and sets its rules: off by default, sent only on an idle connection, an interval that defaults to no less than two hours, and no failure from one lost probe.
 
 | Setting | Linux sysctl, default | Socket option |
 |---|---|---|

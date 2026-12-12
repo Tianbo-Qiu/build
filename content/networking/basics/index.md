@@ -59,7 +59,7 @@ The {{< term osi-model "OSI (Open Systems Interconnection) reference model" >}},
 | 2 | Data link | Frames between nodes on one link | Ethernet, Wi-Fi |
 | 1 | Physical | Bits as signals | copper, fiber, radio |
 
-The internet uses the TCP/IP model, described in RFC 1122, with four layers. Its application layer covers OSI's top three, because TCP/IP leaves representation and sessions to each application:
+The internet uses the TCP/IP model, described in [RFC 1122](https://www.rfc-editor.org/rfc/rfc1122), with four layers. Its application layer covers OSI's top three, because TCP/IP leaves representation and sessions to each application:
 
 | TCP/IP layer | OSI layers | Unit of data | Address |
 |---|---|---|---|

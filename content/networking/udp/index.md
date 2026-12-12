@@ -28,7 +28,7 @@ The lab is four Alpine containers on Linux 6.12. `client` is at `10.70.1.10` and
 | Header | 20 to 60 bytes | 8 bytes |
 | Broadcast and multicast | No; a connection has two ends | Yes |
 
-- A connection is the state both TCP ends keep for one pair of addresses and ports. A handshake creates it, and a FIN or RST ends it. RFC 9293 calls TCP connection-oriented. RFC 768 calls UDP transaction oriented, with no guarantee of delivery or against duplicates.
+- A connection is the state both TCP ends keep for one pair of addresses and ports. A handshake creates it, and a FIN or RST ends it. [RFC 9293](https://www.rfc-editor.org/rfc/rfc9293) calls TCP connection-oriented. [RFC 768](https://www.rfc-editor.org/rfc/rfc768) calls UDP transaction oriented, with no guarantee of delivery or against duplicates.
 - A session is a different thing at another layer: a TLS session, which can be resumed on a new connection, or a login that lasts across many connections. The {{< term osi-model >}}'s session layer sits above transport. TCP has connections, not sessions.
 
 ## The kernel and the program
@@ -44,7 +44,7 @@ The lab is four Alpine containers on Linux 6.12. `client` is at `10.70.1.10` and
 
 ## The header
 
-- Source port: the sender's port, where replies go. RFC 768 allows 0 when no reply is expected.
+- Source port: the sender's port, where replies go. [RFC 768](https://www.rfc-editor.org/rfc/rfc768) allows 0 when no reply is expected.
 - Destination port: the receiving socket's port. The receiving kernel delivers the datagram to the socket bound to it.
 - Length: the header and data in bytes, at least 8. The captured datagram carried 3 bytes, `one`, so its length was 11.
 - Checksum: a ones' complement sum over the header, the data, and a pseudo-header. The pseudo-header holds the source and destination addresses, the protocol number 17, and the UDP length. It isn't sent; it ties the datagram to its addresses, so a datagram that reaches the wrong host fails the check.
@@ -57,7 +57,7 @@ Hand-built datagrams, sent from a raw socket, tested the checksum rules:
 | IPv4, checksum 0x1234 instead of 0x2cd9 | Dropped; `InCsumErrors` and `InErrors` each rose by 1 |
 | IPv6, checksum 0 | Dropped; `Udp6InCsumErrors` rose by 1 |
 
-- In IPv4, a checksum of 0 means the sender computed none. IPv6 has no header checksum, so RFC 8200 makes the UDP checksum mandatory, apart from some tunnel protocols.
+- In IPv4, a checksum of 0 means the sender computed none. IPv6 has no header checksum, so [RFC 8200](https://www.rfc-editor.org/rfc/rfc8200) makes the UDP checksum mandatory, apart from some tunnel protocols.
 
 ## Datagrams keep their boundaries
 
@@ -114,7 +114,7 @@ The client's own outgoing queue can drop datagrams too. With its interface limit
 - Every `sendto()` returned 1,000, as if each datagram had been sent.
 - The queue dropped 9,892, and 108 reached the server. The client's `SndbufErrors` counter rose by 9,892.
 - With the `IP_RECVERR` socket option set, the same run reported the drops: 9,881 calls failed with `ENOBUFS`, and 113 succeeded. 6 calls failed with `ECONNREFUSED`, because nothing listened on the server's port and its port unreachable messages reached the socket.
-- Nothing slows a UDP sender down. A sender that sends faster than the path can carry loses the difference, and RFC 8085 asks protocols on UDP to add their own congestion control.
+- Nothing slows a UDP sender down. A sender that sends faster than the path can carry loses the difference, and [RFC 8085](https://www.rfc-editor.org/rfc/rfc8085) asks protocols on UDP to add their own congestion control.
 
 ## One kind of socket
 
