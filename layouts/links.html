@@ -2,30 +2,90 @@
   <article data-pagefind-body>
     <h1>{{ .Title }}</h1>
     {{ .Content }}
-    {{- $links := slice }}
-    {{- range $id, $l := site.Data.links }}
-      {{- $links = $links | append (dict "id" $id "key" (lower $l.name) "cat" $l.category "l" $l) }}
+
+    {{- $all := site.Data.links }}
+    {{- $items := slice }}
+    {{- range $id, $l := $all }}
+      {{- $rank := cond (eq $l.top true) "0" "1" }}
+      {{- $items = $items | append (dict "id" $id "sortKey" (printf "%s-%s" $rank (lower $l.name)) "section" $l.section "l" $l) }}
     {{- end }}
-    {{- range (sort (uniq (apply $links "index" "." "cat")) "value") }}
-      {{- $cat := . }}
-      <h2>{{ $cat }}</h2>
-      <dl class="tools">
-        {{- range sort (where $links "cat" $cat) "key" }}
-          <dt id="{{ .id }}"><span>
-            {{- $icon := printf "links/%s.png" .id }}
-            {{- if fileExists (printf "static/%s" $icon) }}<img class="tool-icon" src="{{ $icon | relURL }}" alt="" width="20" height="20">{{ end }}
-            {{- "" }}<a href="{{ .l.url }}">{{ .l.name }}</a></span></dt>
-          <dd>
-            {{ .l.desc }}
-            {{- $e := . }}
-            {{- $cups := 0 }}
-            {{- with $e.l.pick }}{{ $cups = cond (eq . true) 1 (int .) }}{{ end }}
-            {{- $label := cond (gt $cups 1) "Most relevant" "Highly relevant" }}
-            {{- with $e.l.focus }}<span class="link-focus">{{ . }}{{ if $cups }} <span role="img" aria-label="{{ $label }}" title="{{ $label }}">{{ strings.Repeat $cups "☕" }}</span>{{ end }}</span>{{ end }}
-            {{- with .l.note }}{{ with site.GetPage . }}<span class="tool-links">Used in <a href="{{ .RelPermalink }}">{{ .Title }}</a></span>{{ else }}{{ errorf "data/links.toml: no page %q" . }}{{ end }}{{ end }}
-          </dd>
-        {{- end }}
-      </dl>
+
+    {{- $sections := slice
+      (dict "id" "leaderboards" "title" "Leaderboards" "kindCol" false "descHead" "What it measures")
+      (dict "id" "trackers" "title" "Model trackers" "kindCol" true "kindHead" "Signal" "descHead" "What it tracks")
+      (dict "id" "blogs" "title" "Blogs" "kindCol" false "descHead" "Focus")
+      (dict "id" "papers" "title" "Papers" "kindCol" false "descHead" "What it is")
+      (dict "id" "orgs" "title" "Organizations & catalogs" "kindCol" true "kindHead" "Kind" "descHead" "What it is")
+    -}}
+
+    {{- $groups := slice
+      (dict "title" "Systems engineering" "ids" (slice "osdi" "sosp" "hotos"))
+      (dict "title" "Networking" "ids" (slice "nsdi" "sigcomm"))
+      (dict "title" "Data & storage" "ids" (slice "cidr" "fast" "vldb"))
+      (dict "title" "AI & infrastructure" "ids" (slice "mlsys" "asplos" "srecon"))
+    -}}
+
+    <p class="links-jump">
+      {{- range $sections }}
+      <a href="#{{ .id }}">{{ .title }}</a>
+      <span aria-hidden="true">·</span>
+      {{- end }}
+      <a href="#conferences">Conferences</a>
+    </p>
+
+    {{- range $sec := $sections }}
+    <h2 id="{{ $sec.id }}">{{ $sec.title }}</h2>
+    <div class="table-wrap">
+      <table class="links-table">
+        <thead>
+          <tr>
+            <th>Resource</th>
+            {{- if $sec.kindCol }}<th>{{ $sec.kindHead }}</th>{{ end }}
+            <th>{{ $sec.descHead }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{- range sort (where $items "section" $sec.id) "sortKey" }}
+          <tr id="{{ .id }}">
+            <td class="link-name">
+              {{- $icon := printf "links/%s.png" .id }}
+              {{- if fileExists (printf "static/%s" $icon) }}<img class="link-icon" src="{{ $icon | relURL }}" alt="" width="18" height="18">{{ end }}
+              <a href="{{ .l.url }}">{{ .l.name }}</a>
+            </td>
+            {{- if $sec.kindCol }}<td class="link-kind">{{ .l.kind }}</td>{{ end }}
+            <td>
+              {{ .l.desc }}
+              {{- with .l.note }}{{ with site.GetPage . }} <span class="link-note">Used in <a href="{{ .RelPermalink }}">{{ .Title }}</a>.</span>{{ else }}{{ errorf "data/links.toml: no page %q" . }}{{ end }}{{ end }}
+            </td>
+          </tr>
+          {{- end }}
+        </tbody>
+      </table>
+    </div>
     {{- end }}
+
+    <h2 id="conferences">Conferences</h2>
+    <div class="research-map" aria-label="Systems conferences by area">
+      {{- range $groups }}
+      <div class="research-card">
+        <div class="research-card-title">{{ .title }}</div>
+        <ul class="research-list">
+          {{- range .ids }}
+          {{- $id := . }}
+          {{- $l := index $all $id }}
+          <li id="{{ $id }}">
+            <div class="research-item-head">
+              {{- $icon := printf "links/%s.png" $id }}
+              {{- if fileExists (printf "static/%s" $icon) }}<img class="link-icon" src="{{ $icon | relURL }}" alt="" width="16" height="16">{{ end }}
+              <a href="{{ $l.url }}">{{ $l.name }}</a>
+              {{- if $l.extra_url }}<span class="research-extra"><a href="{{ $l.extra_url }}">{{ $l.extra_name }}</a></span>{{ end }}
+            </div>
+            <div class="research-item-desc">{{ $l.desc }}</div>
+          </li>
+          {{- end }}
+        </ul>
+      </div>
+      {{- end }}
+    </div>
   </article>
 {{ end }}

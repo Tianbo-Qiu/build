@@ -3,4 +3,4 @@ title = 'Links'
 layout = 'links'
 +++
 
-Organizations, catalogs, and other pages found useful while building, grouped by category.
+Systems research conferences, paper archives, AI benchmarks, and references worth keeping on hand.
