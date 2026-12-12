@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 390" width="840" height="390" role="img" aria-label="Animated two-step diagram of HTTP/3 discovery and fallback. Step 1: The browser discovers HTTP/3 either on the first visit through a DNS HTTPS record advertising alpn=h3,h2, or from an Alt-Svc header returned over HTTP/2. Step 2: The browser starts QUIC on UDP 443 with a brief head start over a backup TCP HTTP/2 connection; if UDP 443 is open QUIC wins in one round trip, and if a firewall blocks UDP 443 TCP completes seamlessly.">
+<style>
+.ink{fill:#222} .muted{fill:#666} .accent{fill:#0645ad}
+.paper{fill:#fff} .panel{fill:#f6f6f6;stroke:#ccc;stroke-width:1.4}
+.card{fill:#fff;stroke:#bbb;stroke-width:1.2}
+.card-hi{fill:#fff;stroke:#0645ad;stroke-width:1.7}
+.card-dash{fill:#fff;stroke:#0645ad;stroke-width:1.5;stroke-dasharray:5 4}
+.pill-on{fill:#0645ad;stroke:#0645ad;stroke-width:1.4}
+.pill-dim{fill:#555;stroke:#555;stroke-width:1.4}
+.pill-drop{fill:#fff;stroke:#0645ad;stroke-width:1.7;stroke-dasharray:5 4}
+.pill-rej{fill:#efefef;stroke:#999;stroke-width:1.3;stroke-dasharray:4 3}
+.pill-txt{fill:#fff;font-weight:600}
+.wire{fill:none;stroke:#888;stroke-width:1.6}
+.wire-hi{fill:none;stroke:#0645ad;stroke-width:2.3}
+.wire-dash{fill:none;stroke:#0645ad;stroke-width:2.0;stroke-dasharray:6 4}
+text{font-family:"Libre Franklin",-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:18px}
+.sm{font-size:15.5px} .xs{font-size:13.5px} .xxs{font-size:12px}
+.title{font-size:19.5px;font-weight:600}
+.mono{font-family:"JetBrains Mono",Menlo,Consolas,monospace;font-size:13px}
+@media (prefers-color-scheme: dark){
+  .ink{fill:#ddd} .muted{fill:#aaa} .accent{fill:#8ab4f8}
+  .paper{fill:#111} .panel{fill:#1a1a1a;stroke:#444}
+  .card{fill:#161616;stroke:#555} .card-hi{fill:#161616;stroke:#8ab4f8}
+  .card-dash{fill:#161616;stroke:#8ab4f8}
+  .pill-on{fill:#8ab4f8;stroke:#8ab4f8} .pill-dim{fill:#777;stroke:#777}
+  .pill-drop{fill:#161616;stroke:#8ab4f8}
+  .pill-rej{fill:#242424;stroke:#666}
+  .pill-txt{fill:#111}
+  .wire{stroke:#666} .wire-hi,.wire-dash{stroke:#8ab4f8}
+}
+
+    @keyframes df0 { 0%, 48% { opacity: 1 } 52%, 96% { opacity: 0 } 100% { opacity: 1 } }
+    @keyframes df1 { 0%, 48% { opacity: 0 } 52%, 96% { opacity: 1 } 100% { opacity: 0 } }
+    .d0 { animation: df0 8.0s infinite; }
+    .d1 { animation: df1 8.0s infinite; opacity: 0; }
+    @media (prefers-reduced-motion: reduce) {
+      .d0 { animation: none; opacity: 1; }
+      .d1 { animation: none; opacity: 0; }
+    }
+    </style>
+<text class="ink title" x="20" y="34">How browsers discover HTTP/3 and fall back to HTTP/2</text>
+<text class="muted xs" x="20" y="56">Clients learn HTTP/3 support from DNS HTTPS records or Alt-Svc headers, then race UDP 443 against TCP.</text>
+<rect class="panel" x="20" y="74" width="800" height="296" rx="8"/>
+<rect class="card-hi" x="36" y="138" width="144" height="132" rx="8"/>
+<text class="ink sm" style="font-weight:600" x="108" y="198" text-anchor="middle">Browser</text>
+<text class="muted xxs" x="108" y="220" text-anchor="middle">h3 + h2 client</text>
+<rect class="card-hi" x="660" y="138" width="144" height="132" rx="8"/>
+<text class="ink sm" style="font-weight:600" x="732" y="198" text-anchor="middle">Origin / CDN</text>
+<text class="muted xxs" x="732" y="220" text-anchor="middle">TCP 443 + UDP 443</text>
+<g class="d0">
+<text class="accent sm" style="font-weight:600" x="36" y="106">Step 1 of 2 · Discover HTTP/3 via DNS HTTPS record (RFC 9460) or Alt-Svc (RFC 7838)</text>
+<line class="wire-hi" x1="180" y1="168" x2="660" y2="168"/>
+<rect class="pill-on" x="246" y="150" width="348" height="36" rx="6"/>
+<text class="pill-txt mono" x="420" y="173" text-anchor="middle">Fast path: DNS HTTPS → alpn="h3,h2"</text>
+<line class="wire" x1="660" y1="236" x2="180" y2="236"/>
+<rect class="card" x="234" y="218" width="372" height="36" rx="6"/>
+<text class="ink mono" x="420" y="241" text-anchor="middle">Warm-up path: Alt-Svc: h3=":443"; ma=86400</text>
+<text class="muted xs" x="36" y="314">A DNS HTTPS record advertises h3 before the first packet leaves, letting the very first visit use HTTP/3.</text>
+<text class="muted xs" x="36" y="340">Otherwise, the first visit runs HTTP/2 over TCP and caches the server's Alt-Svc header for later.</text>
+</g>
+<g class="d1">
+<text class="accent sm" style="font-weight:600" x="36" y="106">Step 2 of 2 · Race QUIC (UDP 443) with a short head start; fall back to TCP if blocked</text>
+<line class="wire-hi" x1="180" y1="168" x2="660" y2="168"/>
+<rect class="pill-on" x="242" y="150" width="356" height="36" rx="6"/>
+<text class="pill-txt mono" x="420" y="173" text-anchor="middle">UDP 443 · QUIC Initial (1 RTT) → wins</text>
+<line class="wire-dash" x1="180" y1="236" x2="660" y2="236"/>
+<rect class="card" x="232" y="218" width="376" height="36" rx="6"/>
+<text class="ink mono" x="420" y="241" text-anchor="middle">TCP 443 · HTTP/2 backup (if UDP blocked)</text>
+<text class="muted xs" x="36" y="314">On normal networks QUIC connects in 1 RTT and cancels the delayed TCP attempt.</text>
+<text class="muted xs" x="36" y="340">If a firewall blocks UDP 443, TCP finishes seamlessly and the browser skips h3 on that network.</text>
+</g>
+</svg>

@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 410" width="840" height="410" role="img" aria-label="Diagram of five parallel QUIC streams inside one HTTP/3 connection. Bidirectional streams 0 and 4 each carry one HTTP request and response using HEADERS, DATA, and QUIC FIN. Unidirectional stream 2 (type 0x00) carries SETTINGS and GOAWAY; stream 6 (type 0x02) carries QPACK dynamic-table insertions; stream 10 (type 0x03) carries QPACK decoder acknowledgments.">
+<style>
+.ink{fill:#222} .muted{fill:#666} .accent{fill:#0645ad}
+.paper{fill:#fff} .panel{fill:#f6f6f6;stroke:#ccc;stroke-width:1.4}
+.card{fill:#fff;stroke:#bbb;stroke-width:1.2}
+.card-hi{fill:#fff;stroke:#0645ad;stroke-width:1.7}
+.card-dash{fill:#fff;stroke:#0645ad;stroke-width:1.5;stroke-dasharray:5 4}
+.pill-on{fill:#0645ad;stroke:#0645ad;stroke-width:1.4}
+.pill-dim{fill:#555;stroke:#555;stroke-width:1.4}
+.pill-drop{fill:#fff;stroke:#0645ad;stroke-width:1.7;stroke-dasharray:5 4}
+.pill-rej{fill:#efefef;stroke:#999;stroke-width:1.3;stroke-dasharray:4 3}
+.pill-txt{fill:#fff;font-weight:600}
+.wire{fill:none;stroke:#888;stroke-width:1.6}
+.wire-hi{fill:none;stroke:#0645ad;stroke-width:2.3}
+.wire-dash{fill:none;stroke:#0645ad;stroke-width:2.0;stroke-dasharray:6 4}
+text{font-family:"Libre Franklin",-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:18px}
+.sm{font-size:15.5px} .xs{font-size:13.5px} .xxs{font-size:12px}
+.title{font-size:19.5px;font-weight:600}
+.mono{font-family:"JetBrains Mono",Menlo,Consolas,monospace;font-size:13px}
+@media (prefers-color-scheme: dark){
+  .ink{fill:#ddd} .muted{fill:#aaa} .accent{fill:#8ab4f8}
+  .paper{fill:#111} .panel{fill:#1a1a1a;stroke:#444}
+  .card{fill:#161616;stroke:#555} .card-hi{fill:#161616;stroke:#8ab4f8}
+  .card-dash{fill:#161616;stroke:#8ab4f8}
+  .pill-on{fill:#8ab4f8;stroke:#8ab4f8} .pill-dim{fill:#777;stroke:#777}
+  .pill-drop{fill:#161616;stroke:#8ab4f8}
+  .pill-rej{fill:#242424;stroke:#666}
+  .pill-txt{fill:#111}
+  .wire{stroke:#666} .wire-hi,.wire-dash{stroke:#8ab4f8}
+}
+</style>
+<text class="ink title" x="20" y="34">How HTTP/3 maps requests and control traffic onto QUIC streams</text>
+<text class="muted xs" x="20" y="56">Each request uses its own bidirectional stream; unidirectional streams carry settings and QPACK.</text>
+<rect class="panel" x="20" y="74" width="800" height="316" rx="8"/>
+<rect class="card-hi" x="36" y="94" width="164" height="44" rx="6"/>
+<text class="accent mono" style="font-weight:600" x="118" y="113" text-anchor="middle">Bidi #0</text>
+<text class="muted xxs" x="118" y="130" text-anchor="middle">Request 1</text>
+<line class="wire-hi" x1="200" y1="116" x2="800" y2="116"/>
+<rect class="pill-on" x="218" y="99" width="224" height="34" rx="5"/>
+<text class="pill-txt xxs" style="font-weight:600" x="330.0" y="120" text-anchor="middle">HEADERS (GET /index.html)</text>
+<rect class="card-hi" x="456" y="99" width="232" height="34" rx="5"/>
+<text class="accent xxs" style="font-weight:600" x="572.0" y="120" text-anchor="middle">DATA (200 OK + HTML)</text>
+<rect class="card-hi" x="702" y="99" width="98" height="34" rx="5"/>
+<text class="accent xxs" style="font-weight:600" x="751.0" y="120" text-anchor="middle">QUIC FIN</text>
+<rect class="card-hi" x="36" y="150" width="164" height="44" rx="6"/>
+<text class="accent mono" style="font-weight:600" x="118" y="169" text-anchor="middle">Bidi #4</text>
+<text class="muted xxs" x="118" y="186" text-anchor="middle">Request 2</text>
+<line class="wire-hi" x1="200" y1="172" x2="800" y2="172"/>
+<rect class="pill-on" x="218" y="155" width="224" height="34" rx="5"/>
+<text class="pill-txt xxs" style="font-weight:600" x="330.0" y="176" text-anchor="middle">HEADERS (GET /app.js)</text>
+<rect class="card-hi" x="456" y="155" width="232" height="34" rx="5"/>
+<text class="accent xxs" style="font-weight:600" x="572.0" y="176" text-anchor="middle">DATA (200 OK + JS)</text>
+<rect class="card-hi" x="702" y="155" width="98" height="34" rx="5"/>
+<text class="accent xxs" style="font-weight:600" x="751.0" y="176" text-anchor="middle">QUIC FIN</text>
+<rect class="card" x="36" y="206" width="164" height="44" rx="6"/>
+<text class="ink mono" style="font-weight:600" x="118" y="225" text-anchor="middle">Uni #2</text>
+<text class="muted xxs" x="118" y="242" text-anchor="middle">Control (0x00)</text>
+<line class="wire" x1="200" y1="228" x2="800" y2="228"/>
+<rect class="card" x="218" y="211" width="126" height="34" rx="5"/>
+<text class="ink xxs" style="font-weight:600" x="281.0" y="232" text-anchor="middle">type = 0x00</text>
+<rect class="card" x="358" y="211" width="176" height="34" rx="5"/>
+<text class="ink xxs" style="font-weight:600" x="446.0" y="232" text-anchor="middle">SETTINGS (once)</text>
+<rect class="card" x="548" y="211" width="252" height="34" rx="5"/>
+<text class="muted xxs" style="font-weight:600" x="674.0" y="232" text-anchor="middle">GOAWAY (graceful shutdown)</text>
+<rect class="card" x="36" y="262" width="164" height="44" rx="6"/>
+<text class="ink mono" style="font-weight:600" x="118" y="281" text-anchor="middle">Uni #6</text>
+<text class="muted xxs" x="118" y="298" text-anchor="middle">QPACK Enc (0x02)</text>
+<line class="wire" x1="200" y1="284" x2="800" y2="284"/>
+<rect class="card" x="218" y="267" width="126" height="34" rx="5"/>
+<text class="ink xxs" style="font-weight:600" x="281.0" y="288" text-anchor="middle">type = 0x02</text>
+<rect class="card" x="358" y="267" width="212" height="34" rx="5"/>
+<text class="ink xxs" style="font-weight:600" x="464.0" y="288" text-anchor="middle">Insert dynamic header #0</text>
+<rect class="card" x="584" y="267" width="216" height="34" rx="5"/>
+<text class="ink xxs" style="font-weight:600" x="692.0" y="288" text-anchor="middle">Insert dynamic header #1</text>
+<rect class="card" x="36" y="318" width="164" height="44" rx="6"/>
+<text class="ink mono" style="font-weight:600" x="118" y="337" text-anchor="middle">Uni #10</text>
+<text class="muted xxs" x="118" y="354" text-anchor="middle">QPACK Dec (0x03)</text>
+<line class="wire" x1="200" y1="340" x2="800" y2="340"/>
+<rect class="card" x="218" y="323" width="126" height="34" rx="5"/>
+<text class="ink xxs" style="font-weight:600" x="281.0" y="344" text-anchor="middle">type = 0x03</text>
+<rect class="card" x="358" y="323" width="212" height="34" rx="5"/>
+<text class="ink xxs" style="font-weight:600" x="464.0" y="344" text-anchor="middle">Insert Count Increment</text>
+<rect class="card" x="584" y="323" width="216" height="34" rx="5"/>
+<text class="ink xxs" style="font-weight:600" x="692.0" y="344" text-anchor="middle">Section Ack (stream #0)</text>
+<text class="muted xs" x="36" y="378">QUIC handles stream IDs, flow control, and FIN/RESET, so HTTP/3 drops HTTP-level multiplexing.</text>
+</svg>

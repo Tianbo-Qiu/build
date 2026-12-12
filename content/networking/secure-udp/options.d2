@@ -1,0 +1,17 @@
+direction: down
+
+**.style.font-size: 16
+(* -> *)[*].style.font-size: 15
+
+udp: "UDP socket (ports + checksum)\nNo encryption, no ordering, spoofable source IP"
+
+choices: "Standard ways to secure UDP" {
+  grid-rows: 2
+  grid-columns: 2
+  dtls: "DTLS 1.3 (RFC 9147)\nEncrypted datagrams\nWebRTC data, CoAP"
+  quic: "QUIC (RFC 9001)\nTLS 1.3 + streams + header enc\nHTTP/3, APIs"
+  wg: "WireGuard (Noise)\nEncrypted IP tunnel + silent drop\nVPNs, node meshes"
+  srtp: "DTLS-SRTP (RFC 3711)\nDTLS keys + tiny media frames\nWebRTC audio and video"
+}
+
+udp -> choices: "choose security layer"

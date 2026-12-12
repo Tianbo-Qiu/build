@@ -1,0 +1,25 @@
+direction: down
+
+**.style.font-size: 16
+(* -> *)[*].style.font-size: 15
+
+h3: "HTTP/3 (RFC 9114)" {
+  grid-rows: 1
+  req: "Requests / Responses\nbidi streams 0, 4, 8…"
+  ctrl: "Control + SETTINGS\nuni streams 2, 3"
+  qpack: "QPACK headers\nuni streams 6, 7"
+}
+
+quic: "QUIC (RFC 9000–9002, user space)" {
+  grid-rows: 2
+  grid-columns: 2
+  streams: "Independent streams\nper-stream + conn flow control"
+  crypto: "Embedded TLS 1.3\nCRYPTO frames + header enc"
+  loss: "Monotonic packet #\nRFC 9002 loss + congestion"
+  mig: "Connection IDs\nPATH_CHALLENGE migration"
+}
+
+udp: "UDP datagram (ports + checksum) over IP"
+
+h3 -> quic: "maps messages onto QUIC streams"
+quic -> udp: "packs encrypted frames into UDP payloads"

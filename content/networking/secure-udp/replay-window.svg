@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 360" width="840" height="360" role="img" aria-label="Animated diagram of an anti-replay sliding bitmap window. First, reordered packet 45 arrives with its bit at 0 and is accepted. Second, a replayed copy of packet 45 sees bit 1 and is dropped silently. Third, new packet 50 authenticates and slides the window right to 43 through 50, rejecting older packets.">
+<style>
+.ink{fill:#222} .muted{fill:#666} .accent{fill:#0645ad}
+.paper{fill:#fff} .panel{fill:#f6f6f6;stroke:#ccc;stroke-width:1.4}
+.card{fill:#fff;stroke:#bbb;stroke-width:1.2}
+.card-hi{fill:#fff;stroke:#0645ad;stroke-width:1.7}
+.pill-on{fill:#0645ad;stroke:#0645ad;stroke-width:1.4}
+.pill-dim{fill:#555;stroke:#555;stroke-width:1.4}
+.pill-drop{fill:#fff;stroke:#0645ad;stroke-width:1.7;stroke-dasharray:5 4}
+.pill-rej{fill:#f0f0f0;stroke:#999;stroke-width:1.3;stroke-dasharray:4 3}
+.pill-txt{fill:#fff;font-weight:600}
+.cell-0{fill:#fff;stroke:#bbb;stroke-width:1.2}
+.cell-1{fill:#e6e6e6;stroke:#999;stroke-width:1.2}
+.cell-hi{fill:#0645ad;stroke:#0645ad;stroke-width:1.4}
+.cell-old{fill:#f4f4f4;stroke:#ccc;stroke-width:1;stroke-dasharray:3 3}
+.wire{fill:none;stroke:#888;stroke-width:1.6}
+.wire-hi{fill:none;stroke:#0645ad;stroke-width:2.3}
+.wire-dash{fill:none;stroke:#0645ad;stroke-width:2.1;stroke-dasharray:6 4}
+text{font-family:"Libre Franklin",-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:18px}
+.sm{font-size:15.5px} .xs{font-size:13.5px} .title{font-size:19.5px;font-weight:600}
+.mono{font-family:"JetBrains Mono",Menlo,Consolas,monospace;font-size:13.5px}
+@media (prefers-color-scheme: dark){
+  .ink{fill:#ddd} .muted{fill:#aaa} .accent{fill:#8ab4f8}
+  .paper{fill:#111} .panel{fill:#1a1a1a;stroke:#444}
+  .card{fill:#161616;stroke:#555} .card-hi{fill:#161616;stroke:#8ab4f8}
+  .pill-on{fill:#8ab4f8;stroke:#8ab4f8} .pill-dim{fill:#777;stroke:#777}
+  .pill-drop{fill:#161616;stroke:#8ab4f8}
+  .pill-rej{fill:#242424;stroke:#666}
+  .pill-txt{fill:#111}
+  .cell-0{fill:#161616;stroke:#555} .cell-1{fill:#2c2c2c;stroke:#666}
+  .cell-hi{fill:#8ab4f8;stroke:#8ab4f8} .cell-old{fill:#1a1a1a;stroke:#444}
+  .wire{stroke:#666} .wire-hi,.wire-dash{stroke:#8ab4f8}
+}
+
+    @keyframes rw0 { 0%, 30% { opacity: 1 } 34%, 96% { opacity: 0 } 100% { opacity: 1 } }
+    @keyframes rw1 { 0%, 30% { opacity: 0 } 34%, 63% { opacity: 1 } 67%, 100% { opacity: 0 } }
+    @keyframes rw2 { 0%, 63% { opacity: 0 } 67%, 96% { opacity: 1 } 100% { opacity: 0 } }
+    .r0 { animation: rw0 8.4s infinite; }
+    .r1 { animation: rw1 8.4s infinite; opacity: 0; }
+    .r2 { animation: rw2 8.4s infinite; opacity: 0; }
+    @media (prefers-reduced-motion: reduce) {
+      .r0 { animation: none; opacity: 1; }
+      .r1, .r2 { animation: none; opacity: 0; }
+    }
+    </style>
+<text class="ink title" x="20" y="34">Anti-replay sliding window: allow reordering, block duplicates</text>
+<text class="muted xs" x="20" y="56">A compact bitmap tracks recently authenticated packet numbers (1 = already seen, 0 = not yet seen).</text>
+<rect class="panel" x="20" y="74" width="800" height="266" rx="8"/>
+<g class="r0">
+<rect class="pill-on" x="36" y="92" width="186" height="36" rx="6"/>
+<text class="pill-txt mono" x="129" y="115" text-anchor="middle">Arrives: seq #45</text>
+<text class="accent sm" style="font-weight:600" x="242" y="115">Reordered packet → inside window, bit was 0 → ACCEPT (set bit to 1)</text>
+<rect class="cell-old" x="36" y="176" width="58" height="58" rx="5"/>
+<text class="muted xs" x="65" y="198" text-anchor="middle">#39</text>
+<text class="muted xs" x="65" y="220" text-anchor="middle">old</text>
+<rect class="cell-old" x="100" y="176" width="58" height="58" rx="5"/>
+<text class="muted xs" x="129" y="198" text-anchor="middle">#40</text>
+<text class="muted xs" x="129" y="220" text-anchor="middle">old</text>
+<rect class="card-hi" x="156" y="164" width="522" height="82" rx="8" fill-opacity="0"/>
+<text class="accent xs" x="164" y="156">Active window (#41..#48)</text>
+<rect class="cell-1" x="164" y="176" width="58" height="58" rx="5"/>
+<text class="ink xs" x="193" y="198" text-anchor="middle">#41</text>
+<text class="ink mono" style="font-weight:600" x="193" y="222" text-anchor="middle">1</text>
+<rect class="cell-1" x="228" y="176" width="58" height="58" rx="5"/>
+<text class="ink xs" x="257" y="198" text-anchor="middle">#42</text>
+<text class="ink mono" style="font-weight:600" x="257" y="222" text-anchor="middle">1</text>
+<rect class="cell-1" x="292" y="176" width="58" height="58" rx="5"/>
+<text class="ink xs" x="321" y="198" text-anchor="middle">#43</text>
+<text class="ink mono" style="font-weight:600" x="321" y="222" text-anchor="middle">1</text>
+<rect class="cell-0" x="356" y="176" width="58" height="58" rx="5"/>
+<text class="muted xs" x="385" y="198" text-anchor="middle">#44</text>
+<text class="muted mono" style="font-weight:600" x="385" y="222" text-anchor="middle">0</text>
+<rect class="cell-hi" x="420" y="176" width="58" height="58" rx="5"/>
+<text class="pill-txt xs" x="449" y="198" text-anchor="middle">#45</text>
+<text class="pill-txt mono" style="font-weight:600" x="449" y="222" text-anchor="middle">1</text>
+<rect class="cell-1" x="484" y="176" width="58" height="58" rx="5"/>
+<text class="ink xs" x="513" y="198" text-anchor="middle">#46</text>
+<text class="ink mono" style="font-weight:600" x="513" y="222" text-anchor="middle">1</text>
+<rect class="cell-0" x="548" y="176" width="58" height="58" rx="5"/>
+<text class="muted xs" x="577" y="198" text-anchor="middle">#47</text>
+<text class="muted mono" style="font-weight:600" x="577" y="222" text-anchor="middle">0</text>
+<rect class="cell-1" x="612" y="176" width="58" height="58" rx="5"/>
+<text class="ink xs" x="641" y="198" text-anchor="middle">#48</text>
+<text class="ink mono" style="font-weight:600" x="641" y="222" text-anchor="middle">1</text>
+<text class="muted xs" x="36" y="286">Packet #45 arrived after #48 due to normal UDP reordering. AEAD tag is valid and bit #45 was 0, so it is delivered.</text>
+<text class="muted xs" x="36" y="310">Step 1 of 3 · Valid reordered datagrams pass without blocking.</text>
+</g>
+<g class="r1">
+<rect class="pill-rej" x="36" y="92" width="186" height="36" rx="6"/>
+<text class="ink mono" x="129" y="115" text-anchor="middle">Arrives: seq #45</text>
+<text class="accent sm" style="font-weight:600" x="242" y="115">Replayed copy → bit #45 is already 1 → DROP SILENTLY</text>
+<rect class="cell-old" x="36" y="176" width="58" height="58" rx="5"/>
+<text class="muted xs" x="65" y="198" text-anchor="middle">#39</text>
+<text class="muted xs" x="65" y="220" text-anchor="middle">old</text>
+<rect class="cell-old" x="100" y="176" width="58" height="58" rx="5"/>
+<text class="muted xs" x="129" y="198" text-anchor="middle">#40</text>
+<text class="muted xs" x="129" y="220" text-anchor="middle">old</text>
+<rect class="card-hi" x="156" y="164" width="522" height="82" rx="8" fill-opacity="0"/>
+<text class="accent xs" x="164" y="156">Active window (#41..#48)</text>
+<rect class="cell-1" x="164" y="176" width="58" height="58" rx="5"/>
+<text class="ink xs" x="193" y="198" text-anchor="middle">#41</text>
+<text class="ink mono" style="font-weight:600" x="193" y="222" text-anchor="middle">1</text>
+<rect class="cell-1" x="228" y="176" width="58" height="58" rx="5"/>
+<text class="ink xs" x="257" y="198" text-anchor="middle">#42</text>
+<text class="ink mono" style="font-weight:600" x="257" y="222" text-anchor="middle">1</text>
+<rect class="cell-1" x="292" y="176" width="58" height="58" rx="5"/>
+<text class="ink xs" x="321" y="198" text-anchor="middle">#43</text>
+<text class="ink mono" style="font-weight:600" x="321" y="222" text-anchor="middle">1</text>
+<rect class="cell-0" x="356" y="176" width="58" height="58" rx="5"/>
+<text class="muted xs" x="385" y="198" text-anchor="middle">#44</text>
+<text class="muted mono" style="font-weight:600" x="385" y="222" text-anchor="middle">0</text>
+<rect class="cell-hi" x="420" y="176" width="58" height="58" rx="5"/>
+<text class="pill-txt xs" x="449" y="198" text-anchor="middle">#45</text>
+<text class="pill-txt mono" style="font-weight:600" x="449" y="222" text-anchor="middle">1</text>
+<rect class="cell-1" x="484" y="176" width="58" height="58" rx="5"/>
+<text class="ink xs" x="513" y="198" text-anchor="middle">#46</text>
+<text class="ink mono" style="font-weight:600" x="513" y="222" text-anchor="middle">1</text>
+<rect class="cell-0" x="548" y="176" width="58" height="58" rx="5"/>
+<text class="muted xs" x="577" y="198" text-anchor="middle">#47</text>
+<text class="muted mono" style="font-weight:600" x="577" y="222" text-anchor="middle">0</text>
+<rect class="cell-1" x="612" y="176" width="58" height="58" rx="5"/>
+<text class="ink xs" x="641" y="198" text-anchor="middle">#48</text>
+<text class="ink mono" style="font-weight:600" x="641" y="222" text-anchor="middle">1</text>
+<text class="muted xs" x="36" y="286">An on-path attacker replays a captured #45 datagram. The bitmap already marks #45 seen, so it is discarded immediately.</text>
+<text class="muted xs" x="36" y="310">Step 2 of 3 · Duplicate and replayed packets are rejected in O(1) time.</text>
+</g>
+<g class="r2">
+<rect class="pill-on" x="36" y="92" width="186" height="36" rx="6"/>
+<text class="pill-txt mono" x="129" y="115" text-anchor="middle">Arrives: seq #50</text>
+<text class="accent sm" style="font-weight:600" x="242" y="115">New highest seq #50 → ACCEPT and slide window right (#43..#50)</text>
+<rect class="cell-old" x="36" y="176" width="58" height="58" rx="5"/>
+<text class="muted xs" x="65" y="198" text-anchor="middle">#41</text>
+<text class="muted xs" x="65" y="220" text-anchor="middle">old</text>
+<rect class="cell-old" x="100" y="176" width="58" height="58" rx="5"/>
+<text class="muted xs" x="129" y="198" text-anchor="middle">#42</text>
+<text class="muted xs" x="129" y="220" text-anchor="middle">old</text>
+<rect class="card-hi" x="156" y="164" width="522" height="82" rx="8" fill-opacity="0"/>
+<text class="accent xs" x="164" y="156">Active window (#43..#50)</text>
+<rect class="cell-1" x="164" y="176" width="58" height="58" rx="5"/>
+<text class="ink xs" x="193" y="198" text-anchor="middle">#43</text>
+<text class="ink mono" style="font-weight:600" x="193" y="222" text-anchor="middle">1</text>
+<rect class="cell-0" x="228" y="176" width="58" height="58" rx="5"/>
+<text class="muted xs" x="257" y="198" text-anchor="middle">#44</text>
+<text class="muted mono" style="font-weight:600" x="257" y="222" text-anchor="middle">0</text>
+<rect class="cell-1" x="292" y="176" width="58" height="58" rx="5"/>
+<text class="ink xs" x="321" y="198" text-anchor="middle">#45</text>
+<text class="ink mono" style="font-weight:600" x="321" y="222" text-anchor="middle">1</text>
+<rect class="cell-1" x="356" y="176" width="58" height="58" rx="5"/>
+<text class="ink xs" x="385" y="198" text-anchor="middle">#46</text>
+<text class="ink mono" style="font-weight:600" x="385" y="222" text-anchor="middle">1</text>
+<rect class="cell-0" x="420" y="176" width="58" height="58" rx="5"/>
+<text class="muted xs" x="449" y="198" text-anchor="middle">#47</text>
+<text class="muted mono" style="font-weight:600" x="449" y="222" text-anchor="middle">0</text>
+<rect class="cell-1" x="484" y="176" width="58" height="58" rx="5"/>
+<text class="ink xs" x="513" y="198" text-anchor="middle">#48</text>
+<text class="ink mono" style="font-weight:600" x="513" y="222" text-anchor="middle">1</text>
+<rect class="cell-0" x="548" y="176" width="58" height="58" rx="5"/>
+<text class="muted xs" x="577" y="198" text-anchor="middle">#49</text>
+<text class="muted mono" style="font-weight:600" x="577" y="222" text-anchor="middle">0</text>
+<rect class="cell-hi" x="612" y="176" width="58" height="58" rx="5"/>
+<text class="pill-txt xs" x="641" y="198" text-anchor="middle">#50</text>
+<text class="pill-txt mono" style="font-weight:600" x="641" y="222" text-anchor="middle">1</text>
+<text class="muted xs" x="36" y="286">Once #50 authenticates, the window shifts right. Any packet older than #43 is automatically rejected as too old.</text>
+<text class="muted xs" x="36" y="310">Step 3 of 3 · Fixed memory (typically 64 to 2,048 bits) tracks an entire connection.</text>
+</g>
+</svg>

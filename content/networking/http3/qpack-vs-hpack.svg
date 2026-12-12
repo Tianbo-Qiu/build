@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 425" width="840" height="425" role="img" aria-label="Two-part diagram comparing HPACK versus QPACK header compression on QUIC. Top: HPACK updates its dynamic table inline, so losing Stream 4 stalls Stream 8 when Stream 8 references index 62. Bottom, animated: QPACK sends dynamic updates on unidirectional stream 0x02 and lets Stream 8 decode immediately from the 99-entry static table; once stream 0x03 confirms the insert, Stream 12 compresses safely using the confirmed entry.">
+<style>
+.ink{fill:#222} .muted{fill:#666} .accent{fill:#0645ad}
+.paper{fill:#fff} .panel{fill:#f6f6f6;stroke:#ccc;stroke-width:1.4}
+.card{fill:#fff;stroke:#bbb;stroke-width:1.2}
+.card-hi{fill:#fff;stroke:#0645ad;stroke-width:1.7}
+.card-dash{fill:#fff;stroke:#0645ad;stroke-width:1.5;stroke-dasharray:5 4}
+.pill-on{fill:#0645ad;stroke:#0645ad;stroke-width:1.4}
+.pill-dim{fill:#555;stroke:#555;stroke-width:1.4}
+.pill-drop{fill:#fff;stroke:#0645ad;stroke-width:1.7;stroke-dasharray:5 4}
+.pill-rej{fill:#efefef;stroke:#999;stroke-width:1.3;stroke-dasharray:4 3}
+.pill-txt{fill:#fff;font-weight:600}
+.wire{fill:none;stroke:#888;stroke-width:1.6}
+.wire-hi{fill:none;stroke:#0645ad;stroke-width:2.3}
+.wire-dash{fill:none;stroke:#0645ad;stroke-width:2.0;stroke-dasharray:6 4}
+text{font-family:"Libre Franklin",-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:18px}
+.sm{font-size:15.5px} .xs{font-size:13.5px} .xxs{font-size:12px}
+.title{font-size:19.5px;font-weight:600}
+.mono{font-family:"JetBrains Mono",Menlo,Consolas,monospace;font-size:13px}
+@media (prefers-color-scheme: dark){
+  .ink{fill:#ddd} .muted{fill:#aaa} .accent{fill:#8ab4f8}
+  .paper{fill:#111} .panel{fill:#1a1a1a;stroke:#444}
+  .card{fill:#161616;stroke:#555} .card-hi{fill:#161616;stroke:#8ab4f8}
+  .card-dash{fill:#161616;stroke:#8ab4f8}
+  .pill-on{fill:#8ab4f8;stroke:#8ab4f8} .pill-dim{fill:#777;stroke:#777}
+  .pill-drop{fill:#161616;stroke:#8ab4f8}
+  .pill-rej{fill:#242424;stroke:#666}
+  .pill-txt{fill:#111}
+  .wire{stroke:#666} .wire-hi,.wire-dash{stroke:#8ab4f8}
+}
+
+    @keyframes qp0 { 0%, 48% { opacity: 1 } 52%, 96% { opacity: 0 } 100% { opacity: 1 } }
+    @keyframes qp1 { 0%, 48% { opacity: 0 } 52%, 96% { opacity: 1 } 100% { opacity: 0 } }
+    .q0 { animation: qp0 8.0s infinite; }
+    .q1 { animation: qp1 8.0s infinite; opacity: 0; }
+    @media (prefers-reduced-motion: reduce) {
+      .q0 { animation: none; opacity: 1; }
+      .q1 { animation: none; opacity: 0; }
+    }
+    </style>
+<text class="ink title" x="20" y="34">Why QPACK replaced HPACK on out-of-order QUIC streams</text>
+<text class="muted xs" x="20" y="56">HPACK couples header decoding across streams; QPACK separates dynamic table updates and waits for confirmation.</text>
+<rect class="panel" x="20" y="74" width="800" height="140" rx="8"/>
+<text class="ink sm" style="font-weight:600" x="36" y="100">If HTTP/3 used HPACK: inline table updates reintroduce cross-stream blocking</text>
+<rect class="pill-drop" x="36" y="116" width="214" height="44" rx="6"/>
+<text class="accent mono" x="143" y="135" text-anchor="middle">Stream #4 (LOST)</text>
+<text class="muted xxs" x="143" y="152" text-anchor="middle">inserts dynamic index #62</text>
+<rect class="pill-rej" x="272" y="116" width="228" height="44" rx="6"/>
+<text class="ink mono" x="386" y="135" text-anchor="middle">Stream #8 (arrives)</text>
+<text class="muted xxs" x="386" y="152" text-anchor="middle">references index #62</text>
+<line class="wire" x1="500" y1="138" x2="538" y2="138"/>
+<rect class="card" x="538" y="114" width="266" height="48" rx="6"/>
+<text class="ink xs" style="font-weight:600" x="671" y="134" text-anchor="middle">Decoder STALLED</text>
+<text class="muted xxs" x="671" y="152" text-anchor="middle">Index #62 missing until #4 retries</text>
+<text class="muted xs" x="36" y="196">TCP hid this because #4 always arrived before #8; on unordered QUIC streams, inline updates stall siblings.</text>
+<rect class="panel" x="20" y="230" width="800" height="176" rx="8"/>
+<g class="q0">
+<text class="accent sm" style="font-weight:600" x="36" y="256">QPACK · Step 1 of 2: Stream #8 decodes immediately without waiting for #4</text>
+<rect class="card" x="36" y="274" width="246" height="44" rx="6"/>
+<text class="ink mono" x="159" y="293" text-anchor="middle">Uni 0x02 (Encoder)</text>
+<text class="muted xxs" x="159" y="310" text-anchor="middle">sends Insert "x-tenant: acme"</text>
+<rect class="pill-on" x="304" y="274" width="246" height="44" rx="6"/>
+<text class="pill-txt mono" x="427" y="293" text-anchor="middle">Stream #8 (arrives)</text>
+<text class="pill-txt xxs" x="427" y="310" text-anchor="middle">uses static table + literal</text>
+<line class="wire-hi" x1="550" y1="296" x2="584" y2="296"/>
+<rect class="card-hi" x="584" y="272" width="220" height="48" rx="6"/>
+<text class="accent xs" style="font-weight:600" x="694" y="292" text-anchor="middle">DECODES NOW ✓</text>
+<text class="muted xxs" x="694" y="310" text-anchor="middle">zero dependency on #4</text>
+<text class="muted xs" x="36" y="356">Until the new entry is confirmed, Stream #8 avoids referencing it and uses the 99-entry static table.</text>
+<text class="muted xs" x="36" y="382">Even if Stream #4 drops in flight, Stream #8 finishes decoding and serves its response right away.</text>
+</g>
+<g class="q1">
+<text class="accent sm" style="font-weight:600" x="36" y="256">QPACK · Step 2 of 2: Decoder confirms insert → later streams compress safely</text>
+<rect class="card-hi" x="36" y="274" width="246" height="44" rx="6"/>
+<text class="accent mono" x="159" y="293" text-anchor="middle">Uni 0x03 (Decoder)</text>
+<text class="muted xxs" x="159" y="310" text-anchor="middle">← Insert Count Inc (confirmed!)</text>
+<rect class="pill-on" x="304" y="274" width="246" height="44" rx="6"/>
+<text class="pill-txt mono" x="427" y="293" text-anchor="middle">Stream #12 (later)</text>
+<text class="pill-txt xxs" x="427" y="310" text-anchor="middle">references confirmed entry #0</text>
+<line class="wire-hi" x1="550" y1="296" x2="584" y2="296"/>
+<rect class="card-hi" x="584" y="272" width="220" height="48" rx="6"/>
+<text class="accent xs" style="font-weight:600" x="694" y="292" text-anchor="middle">COMPRESSED + SAFE ✓</text>
+<text class="muted xxs" x="694" y="310" text-anchor="middle">entry guaranteed present</text>
+<text class="muted xs" x="36" y="356">Once confirmed on stream 0x03, later requests reference entry #0 with zero risk of blocking.</text>
+<text class="muted xs" x="36" y="382">Peers may also allow a bounded number of speculative references via SETTINGS_QPACK_BLOCKED_STREAMS.</text>
+</g>
+</svg>

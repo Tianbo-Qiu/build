@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 390" width="840" height="390" role="img" aria-label="Animated three-step diagram showing how QUIC separates monotonic packet numbers from stream offsets. Step 1: Packet 4 carrying Stream 4 offset 1000 drops while packets 5, 6, and 7 arrive. Step 2: Three later acknowledgments trigger loss detection and the sender retransmits Stream 4 offset 1000 inside a brand-new Packet 9. Step 3: The receiver acknowledges Packet 9, giving an unambiguous RTT measurement and completing Stream 4 in order.">
+<style>
+.ink{fill:#222} .muted{fill:#666} .accent{fill:#0645ad}
+.paper{fill:#fff} .panel{fill:#f6f6f6;stroke:#ccc;stroke-width:1.4}
+.card{fill:#fff;stroke:#bbb;stroke-width:1.2}
+.card-hi{fill:#fff;stroke:#0645ad;stroke-width:1.7}
+.card-dash{fill:#fff;stroke:#0645ad;stroke-width:1.5;stroke-dasharray:5 4}
+.pill-on{fill:#0645ad;stroke:#0645ad;stroke-width:1.4}
+.pill-dim{fill:#555;stroke:#555;stroke-width:1.4}
+.pill-drop{fill:#fff;stroke:#0645ad;stroke-width:1.7;stroke-dasharray:5 4}
+.pill-txt{fill:#fff;font-weight:600}
+.wire{fill:none;stroke:#888;stroke-width:1.6}
+.wire-hi{fill:none;stroke:#0645ad;stroke-width:2.3}
+.wire-dash{fill:none;stroke:#0645ad;stroke-width:2.0;stroke-dasharray:6 4}
+text{font-family:"Libre Franklin",-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:18px}
+.sm{font-size:15.5px} .xs{font-size:13.5px} .xxs{font-size:12px}
+.title{font-size:19.5px;font-weight:600}
+.mono{font-family:"JetBrains Mono",Menlo,Consolas,monospace;font-size:13px}
+@media (prefers-color-scheme: dark){
+  .ink{fill:#ddd} .muted{fill:#aaa} .accent{fill:#8ab4f8}
+  .paper{fill:#111} .panel{fill:#1a1a1a;stroke:#444}
+  .card{fill:#161616;stroke:#555} .card-hi{fill:#161616;stroke:#8ab4f8}
+  .card-dash{fill:#161616;stroke:#8ab4f8}
+  .pill-on{fill:#8ab4f8;stroke:#8ab4f8} .pill-dim{fill:#777;stroke:#777}
+  .pill-drop{fill:#161616;stroke:#8ab4f8}
+  .pill-txt{fill:#111}
+  .wire{stroke:#666} .wire-hi,.wire-dash{stroke:#8ab4f8}
+}
+
+    @keyframes pn0 { 0%, 30% { opacity: 1 } 34%, 96% { opacity: 0 } 100% { opacity: 1 } }
+    @keyframes pn1 { 0%, 30% { opacity: 0 } 34%, 63% { opacity: 1 } 67%, 100% { opacity: 0 } }
+    @keyframes pn2 { 0%, 63% { opacity: 0 } 67%, 96% { opacity: 1 } 100% { opacity: 0 } }
+    .p0 { animation: pn0 9.0s infinite; }
+    .p1 { animation: pn1 9.0s infinite; opacity: 0; }
+    .p2 { animation: pn2 9.0s infinite; opacity: 0; }
+    @media (prefers-reduced-motion: reduce) {
+      .p0 { animation: none; opacity: 1; }
+      .p1, .p2 { animation: none; opacity: 0; }
+    }
+    </style>
+<text class="ink title" x="20" y="34">Packet number vs. stream offset: zero retransmission ambiguity</text>
+<text class="muted xs" x="20" y="56">QUIC never reuses a packet number. Retransmitted bytes keep their stream offset inside a brand-new packet number.</text>
+<rect class="panel" x="20" y="74" width="800" height="296" rx="8"/>
+<rect class="card" x="36" y="138" width="124" height="148" rx="8"/>
+<text class="ink sm" style="font-weight:600" x="98" y="206" text-anchor="middle">Sender</text>
+<text class="muted xxs" x="98" y="228" text-anchor="middle">monotonic PN</text>
+<rect class="card" x="680" y="138" width="124" height="148" rx="8"/>
+<text class="ink sm" style="font-weight:600" x="742" y="206" text-anchor="middle">Receiver</text>
+<text class="muted xxs" x="742" y="228" text-anchor="middle">Stream 4 buffer</text>
+<g class="p0">
+<text class="accent sm" style="font-weight:600" x="36" y="106">Step 1 of 3 · Pkt #4 drops; later packets #5, #6, #7 arrive and are ACKed</text>
+<rect class="pill-drop" x="190" y="140" width="224" height="36" rx="6"/>
+<text class="accent mono" x="302" y="163" text-anchor="middle">Pkt #4 · off 1000 (LOST)</text>
+<line class="wire-dash" x1="160" y1="158" x2="190" y2="158"/>
+<line class="wire" x1="160" y1="204" x2="680" y2="204"/>
+<rect class="pill-dim" x="260" y="188" width="224" height="32" rx="6"/>
+<text class="pill-txt mono" x="372" y="209" text-anchor="middle">Pkt #5 · off 2000</text>
+<line class="wire" x1="160" y1="248" x2="680" y2="248"/>
+<rect class="pill-dim" x="260" y="232" width="224" height="32" rx="6"/>
+<text class="pill-txt mono" x="372" y="253" text-anchor="middle">Pkt #6 · off 3000</text>
+<text class="muted xs" x="498" y="274">+ Pkt #7 · off 4000 →</text>
+<text class="muted xs" x="36" y="324">Receiver sees offsets 2000–4999 on Stream 4 and ACKs Pkt #5, #6, #7. Gap of 3 packets triggers RFC 9002 loss.</text>
+<text class="muted xs" x="36" y="348">Unlike TCP, the sender does not resend "Pkt #4" — packet number #4 is retired forever.</text>
+</g>
+<g class="p1">
+<text class="accent sm" style="font-weight:600" x="36" y="106">Step 2 of 3 · Sender declares #4 lost (kPacketThreshold = 3) and sends Pkt #9</text>
+<line class="wire" x1="680" y1="166" x2="160" y2="166"/>
+<rect class="card" x="292" y="148" width="256" height="34" rx="6"/>
+<text class="ink mono" x="420" y="170" text-anchor="middle">← ACK [5..7] (largest=7)</text>
+<line class="wire-hi" x1="160" y1="234" x2="680" y2="234"/>
+<rect class="pill-on" x="242" y="214" width="356" height="40" rx="6"/>
+<text class="pill-txt mono" x="420" y="239" text-anchor="middle">Pkt #9 (new PN!) · Stream 4 off 1000 →</text>
+<text class="muted xs" x="36" y="324">Same payload bytes (Stream 4, offset 1000..1999), wrapped in a fresh packet number #9.</text>
+<text class="muted xs" x="36" y="348">Packet numbers track transmission order on the wire; stream offsets track byte order in the app.</text>
+</g>
+<g class="p2">
+<text class="accent sm" style="font-weight:600" x="36" y="106">Step 3 of 3 · Receiver ACKs Pkt #9 → exact RTT sample, Stream 4 delivered</text>
+<line class="wire-hi" x1="680" y1="184" x2="160" y2="184"/>
+<rect class="pill-on" x="266" y="164" width="308" height="40" rx="6"/>
+<text class="pill-txt mono" x="420" y="189" text-anchor="middle">← ACK #9 (delay = 2 ms)</text>
+<rect class="card-hi" x="220" y="226" width="400" height="52" rx="6"/>
+<text class="accent xs" style="font-weight:600" x="420" y="248" text-anchor="middle">RTT = now − send_time(#9) − ack_delay</text>
+<text class="muted xxs" x="420" y="267" text-anchor="middle">Unambiguous: ACK #9 could only refer to the retry, never #4.</text>
+<text class="muted xs" x="36" y="324">Receiver fills Stream 4 offset 1000..1999 and hands bytes 1000–4999 in order to the application.</text>
+<text class="muted xs" x="36" y="348">Even if #4 showed up late, ACKing #4 vs #9 would still tell the sender exactly which copy arrived.</text>
+</g>
+</svg>

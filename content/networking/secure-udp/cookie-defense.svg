@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 415" width="840" height="415" role="img" aria-label="Two-part diagram showing UDP IP spoofing amplification and stateless cookie defense. Top: a naive UDP server answers a forged 100-byte Hello with a 4,000-byte certificate chain to the victim IP. Bottom, animated: the server sends a tiny stateless cookie with zero allocated state, and only sends certificates or allocates state after the real client echoes that cookie back.">
+<style>
+.ink{fill:#222} .muted{fill:#666} .accent{fill:#0645ad}
+.paper{fill:#fff} .panel{fill:#f6f6f6;stroke:#ccc;stroke-width:1.4}
+.card{fill:#fff;stroke:#bbb;stroke-width:1.2}
+.card-hi{fill:#fff;stroke:#0645ad;stroke-width:1.7}
+.pill-on{fill:#0645ad;stroke:#0645ad;stroke-width:1.4}
+.pill-dim{fill:#555;stroke:#555;stroke-width:1.4}
+.pill-drop{fill:#fff;stroke:#0645ad;stroke-width:1.7;stroke-dasharray:5 4}
+.pill-rej{fill:#f0f0f0;stroke:#999;stroke-width:1.3;stroke-dasharray:4 3}
+.pill-txt{fill:#fff;font-weight:600}
+.cell-0{fill:#fff;stroke:#bbb;stroke-width:1.2}
+.cell-1{fill:#e6e6e6;stroke:#999;stroke-width:1.2}
+.cell-hi{fill:#0645ad;stroke:#0645ad;stroke-width:1.4}
+.cell-old{fill:#f4f4f4;stroke:#ccc;stroke-width:1;stroke-dasharray:3 3}
+.wire{fill:none;stroke:#888;stroke-width:1.6}
+.wire-hi{fill:none;stroke:#0645ad;stroke-width:2.3}
+.wire-dash{fill:none;stroke:#0645ad;stroke-width:2.1;stroke-dasharray:6 4}
+text{font-family:"Libre Franklin",-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:18px}
+.sm{font-size:15.5px} .xs{font-size:13.5px} .title{font-size:19.5px;font-weight:600}
+.mono{font-family:"JetBrains Mono",Menlo,Consolas,monospace;font-size:13.5px}
+@media (prefers-color-scheme: dark){
+  .ink{fill:#ddd} .muted{fill:#aaa} .accent{fill:#8ab4f8}
+  .paper{fill:#111} .panel{fill:#1a1a1a;stroke:#444}
+  .card{fill:#161616;stroke:#555} .card-hi{fill:#161616;stroke:#8ab4f8}
+  .pill-on{fill:#8ab4f8;stroke:#8ab4f8} .pill-dim{fill:#777;stroke:#777}
+  .pill-drop{fill:#161616;stroke:#8ab4f8}
+  .pill-rej{fill:#242424;stroke:#666}
+  .pill-txt{fill:#111}
+  .cell-0{fill:#161616;stroke:#555} .cell-1{fill:#2c2c2c;stroke:#666}
+  .cell-hi{fill:#8ab4f8;stroke:#8ab4f8} .cell-old{fill:#1a1a1a;stroke:#444}
+  .wire{stroke:#666} .wire-hi,.wire-dash{stroke:#8ab4f8}
+}
+
+    @keyframes ck0 { 0%, 48% { opacity: 1 } 52%, 96% { opacity: 0 } 100% { opacity: 1 } }
+    @keyframes ck1 { 0%, 48% { opacity: 0 } 52%, 96% { opacity: 1 } 100% { opacity: 0 } }
+    .c0 { animation: ck0 7.0s infinite; }
+    .c1 { animation: ck1 7.0s infinite; opacity: 0; }
+    @media (prefers-reduced-motion: reduce) {
+      .c0 { animation: none; opacity: 1; }
+      .c1 { animation: none; opacity: 0; }
+    }
+    </style>
+<text class="ink title" x="20" y="34">Stopping UDP spoofing and amplification with stateless cookies</text>
+<text class="muted xs" x="20" y="56">Without TCP's SYN-ACK, a UDP server must verify the client controls its source IP before sending certificates or allocating state.</text>
+<rect class="panel" x="20" y="74" width="800" height="126" rx="8"/>
+<text class="ink sm" style="font-weight:600" x="36" y="100">Naive UDP handshake — vulnerable to 40× reflection</text>
+<rect class="card" x="36" y="114" width="164" height="46" rx="6"/>
+<text class="ink xs" style="font-weight:600" x="118" y="134" text-anchor="middle">Attacker (spoofed)</text>
+<text class="muted mono" x="118" y="151" text-anchor="middle">src: victim IP</text>
+<line class="wire" x1="200" y1="137" x2="340" y2="137"/>
+<text class="muted xs" x="270" y="129" text-anchor="middle">100 B Hello</text>
+<rect class="card" x="340" y="114" width="150" height="46" rx="6"/>
+<text class="ink xs" style="font-weight:600" x="415" y="134" text-anchor="middle">UDP Server</text>
+<text class="muted xs" x="415" y="151" text-anchor="middle">sends full cert chain</text>
+<line class="wire-hi" x1="490" y1="137" x2="646" y2="137"/>
+<text class="accent xs" style="font-weight:600" x="568" y="129" text-anchor="middle">4,000 B flood!</text>
+<rect class="card-hi" x="646" y="114" width="158" height="46" rx="6"/>
+<text class="accent xs" style="font-weight:600" x="725" y="134" text-anchor="middle">Victim IP</text>
+<text class="muted xs" x="725" y="151" text-anchor="middle">never asked for it</text>
+<text class="muted xs" x="36" y="186">A small forged UDP packet triggers a large certificate reply aimed at the forged source IP.</text>
+<rect class="panel" x="20" y="216" width="800" height="180" rx="8"/>
+<text class="accent sm" style="font-weight:600" x="36" y="242">DTLS HelloRetryRequest / QUIC Retry / WireGuard Cookie Reply</text>
+<rect class="card-hi" x="36" y="264" width="170" height="72" rx="8"/>
+<text class="ink sm" x="121" y="294" text-anchor="middle">Client</text>
+<text class="muted mono" x="121" y="316" text-anchor="middle">198.51.100.4</text>
+<rect class="card-hi" x="614" y="264" width="190" height="72" rx="8"/>
+<text class="ink sm" x="709" y="294" text-anchor="middle">Server</text>
+<text class="muted xs" x="709" y="316" text-anchor="middle">zero state until verified</text>
+<g class="c0">
+<line class="wire" x1="206" y1="284" x2="614" y2="284"/>
+<text class="ink xs" x="410" y="276" text-anchor="middle">1. ClientHello (no cookie yet) →</text>
+<line class="wire-dash" x1="614" y1="316" x2="206" y2="316"/>
+<rect class="pill-on" x="312" y="302" width="196" height="28" rx="5"/>
+<text class="pill-txt xs" x="410" y="321" text-anchor="middle">← tiny stateless Cookie</text>
+<text class="accent xs" x="36" y="374">Step 1: Server computes a keyed MAC cookie over the client IP, stores nothing, and replies small. A spoofer never receives it.</text>
+</g>
+<g class="c1">
+<line class="wire-hi" x1="206" y1="284" x2="614" y2="284"/>
+<rect class="pill-on" x="294" y="268" width="232" height="28" rx="5"/>
+<text class="pill-txt xs" x="410" y="287" text-anchor="middle">2. ClientHello + Cookie →</text>
+<line class="wire-hi" x1="614" y1="318" x2="206" y2="318"/>
+<text class="accent xs" x="410" y="336" text-anchor="middle">← ServerHello + Certificate (IP now proven)</text>
+<text class="accent xs" x="36" y="374">Step 2: Echoing the valid cookie proves the client owns 198.51.100.4. Now the server allocates state and completes TLS.</text>
+</g>
+</svg>

@@ -1,0 +1,17 @@
+direction: right
+
+**.style.font-size: 16
+(* -> *)[*].style.font-size: 14
+
+client: "FTP Client\n(holds login + CWD)"
+
+ctrl: "Control connection (TCP :21)\nStays open all session\nUSER · PASS · TYPE I · PASV · RETR · 226"
+
+data: "Data connection (ephemeral TCP)\nOpened + closed per transfer\nLIST output · file bytes"
+
+server: "FTP Server\n(TCP :21 + data port)"
+
+client <-> ctrl: "commands"
+ctrl <-> server: "replies"
+client <-> data: "data stream"
+data <-> server

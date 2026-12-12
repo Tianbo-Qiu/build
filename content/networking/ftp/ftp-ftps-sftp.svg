@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 355" width="840" height="355" role="img" aria-label="Three-row wire comparison of Plain FTP, FTPS, and SFTP. Plain FTP uses cleartext TCP port 21 plus a cleartext data port. FTPS wraps both port 21 (AUTH TLS) and the data port (PROT P) in TLS, which blinds router NAT helpers and requires an explicit passive port range. SFTP runs commands and file bytes inside a single encrypted SSH connection on TCP port 22.">
+<style>
+.ink{fill:#222} .muted{fill:#666} .accent{fill:#0645ad}
+.paper{fill:#fff} .panel{fill:#f6f6f6;stroke:#ccc;stroke-width:1.4}
+.card{fill:#fff;stroke:#bbb;stroke-width:1.2}
+.card-hi{fill:#fff;stroke:#0645ad;stroke-width:1.7}
+.card-dash{fill:#fff;stroke:#0645ad;stroke-width:1.5;stroke-dasharray:5 4}
+.pill-on{fill:#0645ad;stroke:#0645ad;stroke-width:1.4}
+.pill-dim{fill:#555;stroke:#555;stroke-width:1.4}
+.pill-drop{fill:#fff;stroke:#0645ad;stroke-width:1.7;stroke-dasharray:5 4}
+.pill-rej{fill:#efefef;stroke:#999;stroke-width:1.3;stroke-dasharray:4 3}
+.pill-txt{fill:#fff;font-weight:600}
+.wire{fill:none;stroke:#888;stroke-width:1.6}
+.wire-hi{fill:none;stroke:#0645ad;stroke-width:2.3}
+.wire-dash{fill:none;stroke:#0645ad;stroke-width:2.0;stroke-dasharray:6 4}
+text{font-family:"Libre Franklin",-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:18px}
+.sm{font-size:15.5px} .xs{font-size:13.5px} .xxs{font-size:12px}
+.title{font-size:19.5px;font-weight:600}
+.mono{font-family:"JetBrains Mono",Menlo,Consolas,monospace;font-size:13px}
+@media (prefers-color-scheme: dark){
+  .ink{fill:#ddd} .muted{fill:#aaa} .accent{fill:#8ab4f8}
+  .paper{fill:#111} .panel{fill:#1a1a1a;stroke:#444}
+  .card{fill:#161616;stroke:#555} .card-hi{fill:#161616;stroke:#8ab4f8}
+  .card-dash{fill:#161616;stroke:#8ab4f8}
+  .pill-on{fill:#8ab4f8;stroke:#8ab4f8} .pill-dim{fill:#777;stroke:#777}
+  .pill-drop{fill:#161616;stroke:#8ab4f8}
+  .pill-rej{fill:#242424;stroke:#666}
+  .pill-txt{fill:#111}
+  .wire{stroke:#666} .wire-hi,.wire-dash{stroke:#8ab4f8}
+}
+</style>
+<text class="ink title" x="20" y="34">FTP vs. FTPS vs. SFTP on the wire</text>
+<text class="muted xs" x="20" y="56">FTPS encrypts FTP's two connections with TLS; SFTP is a separate protocol inside one SSH tunnel.</text>
+<rect class="panel" x="20" y="74" width="800" height="262" rx="8"/>
+<rect class="card" x="36" y="94" width="150" height="58" rx="6"/>
+<text class="ink sm" style="font-weight:600" x="111" y="120" text-anchor="middle">Plain FTP</text>
+<text class="muted xxs" x="111" y="139" text-anchor="middle">RFC 959</text>
+<rect class="card" x="204" y="103" width="206" height="40" rx="6"/>
+<text class="ink xxs" style="font-weight:600" x="307.0" y="127" text-anchor="middle">TCP :21 (cleartext ctrl)</text>
+<rect class="card" x="422" y="103" width="198" height="40" rx="6"/>
+<text class="ink xxs" style="font-weight:600" x="521.0" y="127" text-anchor="middle">TCP :data (cleartext)</text>
+<text class="muted xxs" x="636" y="119">Passwords exposed</text>
+<text class="muted xxs" x="636" y="137">NAT ALG can sniff</text>
+<rect class="card" x="36" y="172" width="150" height="58" rx="6"/>
+<text class="ink sm" style="font-weight:600" x="111" y="198" text-anchor="middle">FTPS</text>
+<text class="muted xxs" x="111" y="217" text-anchor="middle">RFC 4217</text>
+<rect class="card-hi" x="204" y="181" width="206" height="40" rx="6"/>
+<text class="accent xxs" style="font-weight:600" x="307.0" y="205" text-anchor="middle">TCP :21 (AUTH TLS)</text>
+<rect class="card-hi" x="422" y="181" width="198" height="40" rx="6"/>
+<text class="accent xxs" style="font-weight:600" x="521.0" y="205" text-anchor="middle">TCP :data (TLS PROT P)</text>
+<text class="muted xxs" x="636" y="197">TLS blinds NAT ALG</text>
+<text class="muted xxs" x="636" y="215">open passive range</text>
+<rect class="card-hi" x="36" y="250" width="150" height="58" rx="6"/>
+<text class="accent sm" style="font-weight:600" x="111" y="276" text-anchor="middle">SFTP</text>
+<text class="muted xxs" x="111" y="295" text-anchor="middle">SSH subsystem</text>
+<rect class="pill-on" x="204" y="259" width="416" height="40" rx="6"/>
+<text class="pill-txt xxs" style="font-weight:600" x="412.0" y="283" text-anchor="middle">Single TCP :22 (SSH tunnel: commands + files)</text>
+<text class="muted xxs" x="636" y="275">One port only</text>
+<text class="muted xxs" x="636" y="293">zero NAT friction</text>
+</svg>

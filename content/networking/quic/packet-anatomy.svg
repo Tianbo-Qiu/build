@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 395" width="840" height="395" role="img" aria-label="Anatomy of a QUIC 1-RTT Short Header packet. Routers see only the UDP header, unmasked flags, and Destination Connection ID. The Packet Number and key phase are XOR-masked using header protection derived from a 16-byte ciphertext sample. Inside the AEAD-encrypted payload, typed frames such as two STREAM frames, an ACK frame, and a MAX_DATA frame are packed together before a 16-byte authentication tag.">
+<style>
+.ink{fill:#222} .muted{fill:#666} .accent{fill:#0645ad}
+.paper{fill:#fff} .panel{fill:#f6f6f6;stroke:#ccc;stroke-width:1.4}
+.card{fill:#fff;stroke:#bbb;stroke-width:1.2}
+.card-hi{fill:#fff;stroke:#0645ad;stroke-width:1.7}
+.card-dash{fill:#fff;stroke:#0645ad;stroke-width:1.5;stroke-dasharray:5 4}
+.pill-on{fill:#0645ad;stroke:#0645ad;stroke-width:1.4}
+.pill-dim{fill:#555;stroke:#555;stroke-width:1.4}
+.pill-drop{fill:#fff;stroke:#0645ad;stroke-width:1.7;stroke-dasharray:5 4}
+.pill-txt{fill:#fff;font-weight:600}
+.wire{fill:none;stroke:#888;stroke-width:1.6}
+.wire-hi{fill:none;stroke:#0645ad;stroke-width:2.3}
+.wire-dash{fill:none;stroke:#0645ad;stroke-width:2.0;stroke-dasharray:6 4}
+text{font-family:"Libre Franklin",-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:18px}
+.sm{font-size:15.5px} .xs{font-size:13.5px} .xxs{font-size:12px}
+.title{font-size:19.5px;font-weight:600}
+.mono{font-family:"JetBrains Mono",Menlo,Consolas,monospace;font-size:13px}
+@media (prefers-color-scheme: dark){
+  .ink{fill:#ddd} .muted{fill:#aaa} .accent{fill:#8ab4f8}
+  .paper{fill:#111} .panel{fill:#1a1a1a;stroke:#444}
+  .card{fill:#161616;stroke:#555} .card-hi{fill:#161616;stroke:#8ab4f8}
+  .card-dash{fill:#161616;stroke:#8ab4f8}
+  .pill-on{fill:#8ab4f8;stroke:#8ab4f8} .pill-dim{fill:#777;stroke:#777}
+  .pill-drop{fill:#161616;stroke:#8ab4f8}
+  .pill-txt{fill:#111}
+  .wire{stroke:#666} .wire-hi,.wire-dash{stroke:#8ab4f8}
+}
+</style>
+<text class="ink title" x="20" y="34">Inside one QUIC 1-RTT packet (Short Header)</text>
+<text class="muted xs" x="20" y="56">Routers see only UDP ports, top flag bits, and Destination CID; everything else is masked or encrypted.</text>
+<rect class="panel" x="20" y="76" width="800" height="296" rx="8"/>
+<text class="muted xs" style="font-weight:600" x="152" y="102" text-anchor="middle">Visible to routers</text>
+<line class="wire" x1="36" y1="109" x2="268" y2="109"/>
+<text class="accent xs" style="font-weight:600" x="342" y="102" text-anchor="middle">Header-protected</text>
+<line class="wire-dash" x1="278" y1="109" x2="406" y2="109"/>
+<text class="accent xs" style="font-weight:600" x="610" y="102" text-anchor="middle">AEAD encrypted + authenticated</text>
+<line class="wire-hi" x1="416" y1="109" x2="804" y2="109"/>
+<rect class="card" x="36" y="120" width="98" height="64" rx="6"/>
+<text class="ink xs" style="font-weight:600" x="85.0" y="146" text-anchor="middle">UDP hdr</text>
+<text class="muted xxs" x="85.0" y="168" text-anchor="middle">ports + len</text>
+<rect class="card" x="140" y="120" width="128" height="64" rx="6"/>
+<text class="ink xs" style="font-weight:600" x="204.0" y="146" text-anchor="middle">Flags + Dest CID</text>
+<text class="muted xxs" x="204.0" y="168" text-anchor="middle">spin bit · 0–20 B</text>
+<rect class="card-dash" x="278" y="120" width="128" height="64" rx="6"/>
+<text class="accent xs" style="font-weight:600" x="342.0" y="146" text-anchor="middle">Packet # (1–4 B)</text>
+<text class="muted xxs" x="342.0" y="168" text-anchor="middle">key phase · masked</text>
+<rect class="pill-on" x="416" y="120" width="272" height="64" rx="6"/>
+<text class="pill-txt xs" style="font-weight:600" x="552.0" y="146" text-anchor="middle">Encrypted payload (frames)</text>
+<text class="pill-txt xxs" x="552.0" y="168" text-anchor="middle">STREAM · ACK · MAX_DATA</text>
+<rect class="card-hi" x="694" y="120" width="110" height="64" rx="6"/>
+<text class="accent xs" style="font-weight:600" x="749.0" y="146" text-anchor="middle">AEAD tag</text>
+<text class="muted xxs" x="749.0" y="168" text-anchor="middle">16-byte MAC</text>
+<line class="wire-hi" x1="422" y1="184" x2="72" y2="226"/>
+<line class="wire-hi" x1="682" y1="184" x2="778" y2="226"/>
+<rect class="card-hi" x="36" y="226" width="768" height="128" rx="8"/>
+<text class="accent sm" style="font-weight:600" x="52" y="252">Decrypted payload: typed frames packed into one datagram</text>
+<rect class="card" x="52" y="266" width="206" height="52" rx="5"/>
+<text class="accent mono" style="font-weight:600" x="155.0" y="287" text-anchor="middle">STREAM</text>
+<text class="muted xxs" x="155.0" y="307" text-anchor="middle">id=4 · off=1000 · len=900</text>
+<rect class="card" x="268" y="266" width="180" height="52" rx="5"/>
+<text class="accent mono" style="font-weight:600" x="358.0" y="287" text-anchor="middle">STREAM</text>
+<text class="muted xxs" x="358.0" y="307" text-anchor="middle">id=8 · off=0 · FIN</text>
+<rect class="card" x="458" y="266" width="174" height="52" rx="5"/>
+<text class="accent mono" style="font-weight:600" x="545.0" y="287" text-anchor="middle">ACK</text>
+<text class="muted xxs" x="545.0" y="307" text-anchor="middle">largest=42 · delay=4ms</text>
+<rect class="card" x="642" y="266" width="146" height="52" rx="5"/>
+<text class="accent mono" style="font-weight:600" x="715.0" y="287" text-anchor="middle">MAX_DATA</text>
+<text class="muted xxs" x="715.0" y="307" text-anchor="middle">limit=1,048,576</text>
+<text class="muted xs" x="52" y="341">A 16-byte ciphertext sample derives a 5-byte mask (RFC 9001) that hides Packet # on the wire.</text>
+</svg>

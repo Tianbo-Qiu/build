@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 385" width="840" height="385" role="img" aria-label="Animated two-step diagram of QUIC connection migration and path validation. Step 1: A phone switches from Wi-Fi to cellular, rotates to a pre-issued Connection ID 0x9c12 to prevent tracking, and sends 1-RTT traffic; the server matches the session and sends an 8-byte PATH_CHALLENGE while holding a 3x amplification cap. Step 2: The phone echoes PATH_RESPONSE, proving address ownership so the server lifts the cap, resets congestion state for the new link, and continues open streams without reconnecting.">
+<style>
+.ink{fill:#222} .muted{fill:#666} .accent{fill:#0645ad}
+.paper{fill:#fff} .panel{fill:#f6f6f6;stroke:#ccc;stroke-width:1.4}
+.card{fill:#fff;stroke:#bbb;stroke-width:1.2}
+.card-hi{fill:#fff;stroke:#0645ad;stroke-width:1.7}
+.card-dash{fill:#fff;stroke:#0645ad;stroke-width:1.5;stroke-dasharray:5 4}
+.pill-on{fill:#0645ad;stroke:#0645ad;stroke-width:1.4}
+.pill-dim{fill:#555;stroke:#555;stroke-width:1.4}
+.pill-drop{fill:#fff;stroke:#0645ad;stroke-width:1.7;stroke-dasharray:5 4}
+.pill-txt{fill:#fff;font-weight:600}
+.wire{fill:none;stroke:#888;stroke-width:1.6}
+.wire-hi{fill:none;stroke:#0645ad;stroke-width:2.3}
+.wire-dash{fill:none;stroke:#0645ad;stroke-width:2.0;stroke-dasharray:6 4}
+text{font-family:"Libre Franklin",-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:18px}
+.sm{font-size:15.5px} .xs{font-size:13.5px} .xxs{font-size:12px}
+.title{font-size:19.5px;font-weight:600}
+.mono{font-family:"JetBrains Mono",Menlo,Consolas,monospace;font-size:13px}
+@media (prefers-color-scheme: dark){
+  .ink{fill:#ddd} .muted{fill:#aaa} .accent{fill:#8ab4f8}
+  .paper{fill:#111} .panel{fill:#1a1a1a;stroke:#444}
+  .card{fill:#161616;stroke:#555} .card-hi{fill:#161616;stroke:#8ab4f8}
+  .card-dash{fill:#161616;stroke:#8ab4f8}
+  .pill-on{fill:#8ab4f8;stroke:#8ab4f8} .pill-dim{fill:#777;stroke:#777}
+  .pill-drop{fill:#161616;stroke:#8ab4f8}
+  .pill-txt{fill:#111}
+  .wire{stroke:#666} .wire-hi,.wire-dash{stroke:#8ab4f8}
+}
+
+    @keyframes pv0 { 0%, 48% { opacity: 1 } 52%, 96% { opacity: 0 } 100% { opacity: 1 } }
+    @keyframes pv1 { 0%, 48% { opacity: 0 } 52%, 96% { opacity: 1 } 100% { opacity: 0 } }
+    .v0 { animation: pv0 8.0s infinite; }
+    .v1 { animation: pv1 8.0s infinite; opacity: 0; }
+    @media (prefers-reduced-motion: reduce) {
+      .v0 { animation: none; opacity: 1; }
+      .v1 { animation: none; opacity: 0; }
+    }
+    </style>
+<text class="ink title" x="20" y="34">Connection migration and path validation (RFC 9000)</text>
+<text class="muted xs" x="20" y="56">Switching networks rotates to a fresh Connection ID and proves IP ownership before sending at full rate.</text>
+<rect class="panel" x="20" y="74" width="800" height="292" rx="8"/>
+<rect class="card-hi" x="614" y="138" width="190" height="120" rx="8"/>
+<text class="ink sm" style="font-weight:600" x="709" y="182" text-anchor="middle">QUIC Server</text>
+<text class="muted mono" x="709" y="206" text-anchor="middle">CIDs: 0x7a3f, 0x9c12</text>
+<text class="muted xxs" x="709" y="232" text-anchor="middle">maps both to 1 session</text>
+<g class="v0">
+<text class="accent sm" style="font-weight:600" x="36" y="106">Step 1 of 2 · Phone leaves Wi-Fi, rotates CID to 0x9c12, and server challenges new IP</text>
+<rect class="card" x="36" y="138" width="196" height="50" rx="6"/>
+<text class="muted xs" x="134" y="160" text-anchor="middle">Old Wi-Fi · CID 0x7a3f</text>
+<text class="muted mono" x="134" y="178" text-anchor="middle">192.168.1.5:51000</text>
+<rect class="card-hi" x="36" y="206" width="196" height="54" rx="6"/>
+<text class="accent xs" style="font-weight:600" x="134" y="228" text-anchor="middle">New Cellular · CID 0x9c12</text>
+<text class="ink mono" x="134" y="248" text-anchor="middle">100.64.2.9:62000</text>
+<line class="wire-hi" x1="232" y1="220" x2="614" y2="178"/>
+<rect class="pill-on" x="280" y="182" width="286" height="28" rx="5"/>
+<text class="pill-txt mono" x="423" y="201" text-anchor="middle">1-RTT (DCID 0x9c12) + data →</text>
+<line class="wire-dash" x1="614" y1="234" x2="232" y2="246"/>
+<rect class="card-hi" x="274" y="224" width="298" height="30" rx="5"/>
+<text class="accent mono" x="423" y="244" text-anchor="middle">← PATH_CHALLENGE (8 B random)</text>
+<text class="muted xs" x="36" y="308">Client switches to a pre-issued CID (NEW_CONNECTION_ID) so observers cannot link the two IPs.</text>
+<text class="muted xs" x="36" y="334">Until validated, the server enforces a 3× anti-amplification cap on the new address and probes path reachability.</text>
+</g>
+<g class="v1">
+<text class="accent sm" style="font-weight:600" x="36" y="106">Step 2 of 2 · Client echoes PATH_RESPONSE → new path validated, stream resumes</text>
+<rect class="card-hi" x="36" y="158" width="196" height="78" rx="8"/>
+<text class="accent xs" style="font-weight:600" x="134" y="188" text-anchor="middle">Cellular (validated)</text>
+<text class="ink mono" x="134" y="210" text-anchor="middle">100.64.2.9:62000</text>
+<text class="muted xxs" x="134" y="226" text-anchor="middle">CID 0x9c12</text>
+<line class="wire-hi" x1="232" y1="180" x2="614" y2="180"/>
+<rect class="pill-on" x="272" y="164" width="302" height="32" rx="5"/>
+<text class="pill-txt mono" x="423" y="185" text-anchor="middle">PATH_RESPONSE (same 8 B) →</text>
+<line class="wire-hi" x1="614" y1="224" x2="232" y2="224"/>
+<rect class="card-hi" x="266" y="208" width="314" height="32" rx="5"/>
+<text class="accent xs" style="font-weight:600" x="423" y="229" text-anchor="middle">← 3× cap lifted · full streams continue</text>
+<text class="muted xs" x="36" y="308">Echoing the 8-byte token proves the client controls 100.64.2.9:62000. TLS keys and open streams stay intact.</text>
+<text class="muted xs" x="36" y="334">The server resets its congestion window and RTT estimate for the new cellular link, and retires old CID 0x7a3f.</text>
+</g>
+</svg>

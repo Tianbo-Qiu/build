@@ -4,7 +4,7 @@ linkTitle = 'Reliable UDP'
 date = '2026-12-12T17:48:00Z'
 +++
 
-Reliable transfer over UDP puts sequence numbers, acknowledgments, retransmission, flow control, and congestion control inside a user-space library on top of a UDP socket, instead of relying on the operating system's {{< term tcp >}} stack. Far from a niche workaround, it is now standard Internet plumbing: {{< term quic "QUIC" >}} (RFC 9000) and HTTP/3 carry a large share of modern web traffic this way, alongside WebRTC DataChannels, multiplayer game transports, and low-latency video protocols.
+Reliable transfer over UDP puts sequence numbers, acknowledgments, retransmission, flow control, and congestion control inside a user-space library on top of a UDP socket, instead of relying on the operating system's {{< term tcp >}} stack. Far from a niche workaround, it is now standard Internet plumbing: {{< term quic "QUIC" >}} (RFC 9000) and {{< term http3 "HTTP/3" >}} carry a large share of modern web traffic this way, alongside WebRTC DataChannels, multiplayer game transports, and low-latency video protocols.
 
 The mental model: UDP is the shipping container that every firewall and {{< term nat >}} lets through, and the library inside your program is the courier that tracks what arrived, resends what dropped, and decides which streams wait for each other.
 
@@ -12,7 +12,7 @@ The key ideas:
 
 - UDP crosses middleboxes that drop new IP protocols and lets transport logic ship with the application instead of waiting years for kernel updates.
 - Independent user-space streams remove cross-stream {{< term head-of-line-blocking "head-of-line blocking" >}}: one lost packet pauses only its own stream.
-- Folding TLS 1.3 into the first flight cuts cold setup from two round trips to one, and keying state to a Connection ID instead of IP and {{< term port >}} lets connections survive a Wi-Fi-to-cellular switch.
+- Folding TLS 1.3 into the first flight cuts cold setup from two round trips to one, and keying state to a {{< term connection-id "Connection ID" >}} instead of IP and {{< term port >}} lets connections survive a Wi-Fi-to-cellular switch.
 - Reliability on UDP is tunable, from simple request timeouts to full encrypted multiplexing, but the library inherits congestion control, path {{< term mtu >}} sizing, and DDoS anti-amplification rules.
 
 ![Side-by-side layer comparison. On the left, TCP plus TLS for HTTP/2 places ordering, ACKs, retries, and congestion control inside the OS kernel under user-space TLS and HTTP/2. On the right, QUIC for HTTP/3 keeps only UDP ports, checksum, and IP in the kernel, moving streams, ACKs, retries, congestion control, and TLS 1.3 into user space.](layers.svg)
@@ -61,7 +61,7 @@ Unlike TCP's single all-or-nothing byte stream, protocols on UDP pick only the r
 | Protocol | Reliability model | Encryption | Typical use |
 | --- | --- | --- | --- |
 | QUIC / HTTP/3 | Per-stream reliable, optional datagrams (RFC 9221) | Mandatory TLS 1.3 | Web, APIs, mobile apps |
-| WebRTC DataChannels | Per-channel: reliable, partial retry, or unreliable | Mandatory DTLS | Browser peer-to-peer data |
+| WebRTC DataChannels | Per-channel: reliable, partial retry, or unreliable | Mandatory {{< term dtls "DTLS" >}} | Browser peer-to-peer data |
 | ENet, KCP, GameNetworkingSockets | Reliable control plus unreliable state updates | Optional | Multiplayer games |
 | SRT | Bounded-latency retries; drops too-late frames | Optional AES | Live video over WANs |
 | DNS, TFTP, CoAP | Timeout and retry per message | Separate (TLS or DTLS) | Short lookups, IoT |
