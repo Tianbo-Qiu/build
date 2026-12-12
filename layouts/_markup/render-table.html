@@ -1,0 +1,44 @@
+{{- /* Wraps Markdown tables in a scrollable container so each table can
+     use real display: table and span the column cleanly on desktop while
+     scrolling sideways on phones. Adds .num on right-aligned cells. */ -}}
+<div class="table-wrap">
+  <table
+    {{- range $k, $v := .Attributes }}
+      {{- if $v }}
+        {{- printf " %s=%q" $k $v | safeHTMLAttr }}
+      {{- end }}
+    {{- end }}>
+    <thead>
+      {{- range .THead }}
+        <tr>
+          {{- range . }}
+            <th
+              {{- with .Alignment }}
+                {{- if eq . "right" }} class="num"
+                {{- else if eq . "center" }} class="center"
+                {{- end }}
+              {{- end }}>
+              {{- .Text -}}
+            </th>
+          {{- end }}
+        </tr>
+      {{- end }}
+    </thead>
+    <tbody>
+      {{- range .TBody }}
+        <tr>
+          {{- range . }}
+            <td
+              {{- with .Alignment }}
+                {{- if eq . "right" }} class="num"
+                {{- else if eq . "center" }} class="center"
+                {{- end }}
+              {{- end }}>
+              {{- .Text -}}
+            </td>
+          {{- end }}
+        </tr>
+      {{- end }}
+    </tbody>
+  </table>
+</div>
