@@ -1,15 +1,15 @@
-direction: down
+grid-columns: 1
+vertical-gap: 54
 
 pod: "pod web" {
-  direction: right
-  app: "app container: nginx\nwrites access.log"
-  side: "sidecar: log-shipper\nreads access.log"
+  grid-rows: 1
+  grid-columns: 3
+  horizontal-gap: 60
+  app: "app: nginx\nwrites access.log"
   vol: "shared volume\n/var/log/nginx" {shape: cylinder}
+  side: "sidecar: log-shipper\nreads access.log"
   app -> vol: "write"
   vol -> side: "read"
 }
 store: "log storage\noutside the pod"
 pod.side -> store: "ship"
-
-**.style.font-size: 16
-(** -> **)[*].style.font-size: 16

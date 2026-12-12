@@ -1,17 +1,18 @@
-direction: down
+grid-rows: 2
+grid-columns: 3
+horizontal-gap: 78
+vertical-gap: 48
 
 train: "Training set\n2,868 digits\n30 writers"
 val: "Validation set\n955 digits\nsame 30 writers"
 test: "Test set\n1,797 digits\n13 other writers"
 
-loop: "50 epochs; in each,\nfor every batch of 32:\nforward, loss,\nbackward, step"
+loop: "50 epochs, batch 32:\nforward, loss,\nbackward, step"
+keep: "Keep weights if\nvalidation accuracy\nis best"
+measure: "Test once with\nthe kept weights"
 
 train -> loop
-keep: "Keep the weights\nif validation\naccuracy is best"
-loop -> keep: "after each epoch"
+loop -> keep: "each epoch"
 val -> keep
-measure: "Test once with\nthe kept weights"
 keep -> measure: "at the end"
 test -> measure
-
-(* -> *)[*].style.font-size: 22
