@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 440" width="840" height="440" role="img" aria-label="Two-part diagram showing QUIC setup speed and connection migration. Top: TCP plus TLS 1.3 takes 2 round trips before application data starts, whereas QUIC combines transport and TLS 1.3 into 1 round trip or 0 round trips on resume. Bottom, animated: when a phone moves from Wi-Fi 192.168.1.5:51000 to cellular 100.64.2.9:62000, the server still matches the session by Connection ID 0x7a3f instead of dropping the connection.">
+<style>
+.ink{fill:#222} .muted{fill:#666} .accent{fill:#0645ad}
+.paper{fill:#fff} .panel{fill:#f6f6f6;stroke:#ccc;stroke-width:1.4}
+.card{fill:#fff;stroke:#bbb;stroke-width:1.2}
+.card-hi{fill:#fff;stroke:#0645ad;stroke-width:1.7}
+.pkt-a{fill:#0645ad;stroke:#0645ad;stroke-width:1.4}
+.pkt-b{fill:#555;stroke:#555;stroke-width:1.4}
+.pkt-drop{fill:#fff;stroke:#0645ad;stroke-width:1.8;stroke-dasharray:5 4}
+.pkt-stall{fill:#e8e8e8;stroke:#999;stroke-width:1.3;stroke-dasharray:4 3}
+.pill-txt{fill:#fff;font-weight:600}
+.axis{stroke:#999;stroke-width:1.6}
+.wire{fill:none;stroke:#999;stroke-width:1.6}
+.wire-hi{fill:none;stroke:#0645ad;stroke-width:2.4}
+.wire-dash{fill:none;stroke:#0645ad;stroke-width:2.2;stroke-dasharray:6 4}
+.divider{stroke:#e0e0e0;stroke-width:1}
+.dot{fill:#fff;stroke:#666;stroke-width:2}
+.dot-hi{fill:#0645ad;stroke:#0645ad;stroke-width:2}
+text{font-family:"Libre Franklin",-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:18px}
+.sm{font-size:15.5px} .xs{font-size:13.5px} .title{font-size:19.5px;font-weight:600}
+.mono{font-family:"JetBrains Mono",Menlo,Consolas,monospace;font-size:14px}
+@media (prefers-color-scheme: dark){
+  .ink{fill:#ddd} .muted{fill:#aaa} .accent{fill:#8ab4f8}
+  .paper{fill:#111} .panel{fill:#1a1a1a;stroke:#444}
+  .card{fill:#161616;stroke:#555} .card-hi{fill:#161616;stroke:#8ab4f8}
+  .pkt-a{fill:#8ab4f8;stroke:#8ab4f8} .pkt-b{fill:#777;stroke:#777}
+  .pkt-drop{fill:#161616;stroke:#8ab4f8}
+  .pkt-stall{fill:#262626;stroke:#666}
+  .pill-txt{fill:#111} .axis{stroke:#666}
+  .wire{stroke:#666} .wire-hi,.wire-dash{stroke:#8ab4f8}
+  .divider{stroke:#333}
+  .dot{fill:#161616;stroke:#aaa} .dot-hi{fill:#8ab4f8;stroke:#8ab4f8}
+}
+
+    @keyframes net0 { 0%, 46% { opacity: 1 } 50%, 96% { opacity: 0 } 100% { opacity: 1 } }
+    @keyframes net1 { 0%, 46% { opacity: 0 } 50%, 96% { opacity: 1 } 100% { opacity: 0 } }
+    .n0 { animation: net0 7.0s infinite; }
+    .n1 { animation: net1 7.0s infinite; opacity: 0; }
+    @media (prefers-reduced-motion: reduce) {
+      .n0 { animation: none; opacity: 1; }
+      .n1 { animation: none; opacity: 0; }
+    }
+    </style>
+<text class="ink title" x="20" y="34">Setup round trips and surviving a network switch</text>
+<rect class="panel" x="20" y="52" width="800" height="162" rx="8"/>
+<text class="ink sm" style="font-weight:600" x="36" y="78">1. Cold handshake before the first application request</text>
+<text class="muted xs" x="36" y="114">TCP + TLS 1.3</text>
+<rect class="card" x="164" y="94" width="184" height="30" rx="5"/><text class="ink xs" x="256" y="114" text-anchor="middle">RTT 1: TCP SYN / SYN-ACK</text>
+<rect class="card" x="358" y="94" width="210" height="30" rx="5"/><text class="ink xs" x="463" y="114" text-anchor="middle">RTT 2: TLS 1.3 ClientHello</text>
+<rect class="pkt-b" x="578" y="94" width="150" height="30" rx="5"/><text class="pill-txt xs" x="653" y="114" text-anchor="middle">App data starts</text>
+<text class="muted xs" x="742" y="114">2 RTTs</text>
+<text class="accent xs" style="font-weight:600" x="36" y="156">QUIC (cold)</text>
+<rect class="card-hi" x="164" y="136" width="210" height="30" rx="5"/><text class="accent xs" x="269" y="156" text-anchor="middle">RTT 1: Transport + TLS 1.3</text>
+<rect class="pkt-a" x="384" y="136" width="150" height="30" rx="5"/><text class="pill-txt xs" x="459" y="156" text-anchor="middle">App data starts</text>
+<text class="accent xs" x="548" y="156">1 RTT (0 RTT when resumed)</text>
+<text class="muted xs" x="36" y="198">QUIC folds TLS 1.3 inside its first flight, saving one full round trip on every new connection.</text>
+<rect class="panel" x="20" y="232" width="800" height="188" rx="8"/>
+<text class="ink sm" style="font-weight:600" x="36" y="258">2. Connection migration when a phone switches Wi-Fi → cellular</text>
+<rect class="card-hi" x="606" y="280" width="194" height="92" rx="8"/>
+<text class="ink sm" x="703" y="306" text-anchor="middle">Server (UDP :443)</text>
+<text class="muted xs" x="703" y="328" text-anchor="middle">Matches connection by:</text>
+<rect class="pkt-a" x="642" y="338" width="122" height="24" rx="4"/>
+<text class="pill-txt mono" x="703" y="355" text-anchor="middle">CID 0x7a3f</text>
+<g class="n0">
+<rect class="card-hi" x="36" y="280" width="210" height="92" rx="8"/>
+<text class="accent sm" x="141" y="306" text-anchor="middle">Client on Wi-Fi</text>
+<text class="ink mono" x="141" y="330" text-anchor="middle">192.168.1.5:51000</text>
+<text class="muted xs" x="141" y="354" text-anchor="middle">Connection active</text>
+<line class="wire-hi" x1="246" y1="326" x2="606" y2="326"/>
+<rect class="card-hi" x="330" y="306" width="194" height="40" rx="6"/>
+<text class="accent mono" x="427" y="324" text-anchor="middle">CID 0x7a3f · seq 41</text>
+<text class="muted xs" x="427" y="340" text-anchor="middle">src 192.168.1.5:51000</text>
+<text class="muted xs" x="36" y="402">Normal transfer on Wi-Fi: packets carry Connection ID 0x7a3f.</text>
+</g>
+<g class="n1">
+<rect class="card-hi" x="36" y="280" width="210" height="92" rx="8"/>
+<text class="accent sm" x="141" y="306" text-anchor="middle">Client on Cellular</text>
+<text class="accent mono" x="141" y="330" text-anchor="middle">100.64.2.9:62000</text>
+<text class="muted xs" x="141" y="354" text-anchor="middle">New IP and port</text>
+<line class="wire-dash" x1="246" y1="326" x2="606" y2="326"/>
+<rect class="card-hi" x="330" y="306" width="194" height="40" rx="6"/>
+<text class="accent mono" x="427" y="324" text-anchor="middle">CID 0x7a3f · seq 42</text>
+<text class="accent xs" x="427" y="340" text-anchor="middle">src 100.64.2.9:62000</text>
+<text class="accent xs" x="36" y="402">TCP would break when the IP changes; QUIC keeps the same connection via CID 0x7a3f.</text>
+</g>
+</svg>

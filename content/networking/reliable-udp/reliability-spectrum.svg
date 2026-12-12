@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 290" width="840" height="290" role="img" aria-label="Horizontal spectrum of reliability built on UDP, from None (raw UDP and RTP dropping late packets), to Simple retry (DNS, TFTP, CoAP), to Tunable or partial reliability (WebRTC DataChannels, ENet, KCP, SRT), to Full transport (QUIC and HTTP/3 with per-stream ordering, TLS 1.3, and congestion control).">
+<style>
+.ink{fill:#222} .muted{fill:#666} .accent{fill:#0645ad}
+.paper{fill:#fff} .panel{fill:#f6f6f6;stroke:#ccc;stroke-width:1.4}
+.card{fill:#fff;stroke:#bbb;stroke-width:1.2}
+.card-hi{fill:#fff;stroke:#0645ad;stroke-width:1.7}
+.pkt-a{fill:#0645ad;stroke:#0645ad;stroke-width:1.4}
+.pkt-b{fill:#555;stroke:#555;stroke-width:1.4}
+.pkt-drop{fill:#fff;stroke:#0645ad;stroke-width:1.8;stroke-dasharray:5 4}
+.pkt-stall{fill:#e8e8e8;stroke:#999;stroke-width:1.3;stroke-dasharray:4 3}
+.pill-txt{fill:#fff;font-weight:600}
+.axis{stroke:#999;stroke-width:1.6}
+.wire{fill:none;stroke:#999;stroke-width:1.6}
+.wire-hi{fill:none;stroke:#0645ad;stroke-width:2.4}
+.wire-dash{fill:none;stroke:#0645ad;stroke-width:2.2;stroke-dasharray:6 4}
+.divider{stroke:#e0e0e0;stroke-width:1}
+.dot{fill:#fff;stroke:#666;stroke-width:2}
+.dot-hi{fill:#0645ad;stroke:#0645ad;stroke-width:2}
+text{font-family:"Libre Franklin",-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:18px}
+.sm{font-size:15.5px} .xs{font-size:13.5px} .title{font-size:19.5px;font-weight:600}
+.mono{font-family:"JetBrains Mono",Menlo,Consolas,monospace;font-size:14px}
+@media (prefers-color-scheme: dark){
+  .ink{fill:#ddd} .muted{fill:#aaa} .accent{fill:#8ab4f8}
+  .paper{fill:#111} .panel{fill:#1a1a1a;stroke:#444}
+  .card{fill:#161616;stroke:#555} .card-hi{fill:#161616;stroke:#8ab4f8}
+  .pkt-a{fill:#8ab4f8;stroke:#8ab4f8} .pkt-b{fill:#777;stroke:#777}
+  .pkt-drop{fill:#161616;stroke:#8ab4f8}
+  .pkt-stall{fill:#262626;stroke:#666}
+  .pill-txt{fill:#111} .axis{stroke:#666}
+  .wire{stroke:#666} .wire-hi,.wire-dash{stroke:#8ab4f8}
+  .divider{stroke:#333}
+  .dot{fill:#161616;stroke:#aaa} .dot-hi{fill:#8ab4f8;stroke:#8ab4f8}
+}
+</style>
+<text class="ink title" x="20" y="34">The reliability spectrum on UDP</text>
+<text class="muted xs" x="20" y="56">Programs pick only the guarantees they need, instead of taking TCP's all-or-nothing byte stream.</text>
+<line class="axis" x1="88" x2="738" y1="148" y2="148"/>
+<circle class="dot" cx="88.0" cy="148" r="7"/>
+<text class="ink sm" style="font-weight:600" x="88.0" y="106" text-anchor="middle">None</text>
+<text class="muted xs" x="88.0" y="128" text-anchor="middle">Raw UDP, RTP</text>
+<text class="muted xs" x="88.0" y="180" text-anchor="middle">Drop late packets;</text>
+<text class="muted xs" x="88.0" y="198" text-anchor="middle">never stall playback</text>
+<circle class="dot" cx="296.0" cy="148" r="7"/>
+<text class="ink sm" style="font-weight:600" x="296.0" y="106" text-anchor="middle">Simple retry</text>
+<text class="muted xs" x="296.0" y="128" text-anchor="middle">DNS, TFTP, CoAP</text>
+<text class="muted xs" x="296.0" y="180" text-anchor="middle">Timeout + resend</text>
+<text class="muted xs" x="296.0" y="198" text-anchor="middle">tiny request/reply</text>
+<circle class="dot" cx="517.0" cy="148" r="7"/>
+<text class="ink sm" style="font-weight:600" x="517.0" y="106" text-anchor="middle">Tunable / partial</text>
+<text class="muted xs" x="517.0" y="128" text-anchor="middle">WebRTC, ENet, KCP, SRT</text>
+<text class="muted xs" x="517.0" y="180" text-anchor="middle">Mix reliable control</text>
+<text class="muted xs" x="517.0" y="198" text-anchor="middle">and low-latency frames</text>
+<circle class="dot-hi" cx="738.0" cy="148" r="9"/>
+<text class="accent sm" style="font-weight:600" x="738.0" y="106" text-anchor="middle">Full transport</text>
+<text class="accent xs" x="738.0" y="128" text-anchor="middle">QUIC / HTTP/3</text>
+<text class="accent xs" x="738.0" y="180" text-anchor="middle">Per-stream order,</text>
+<text class="accent xs" x="738.0" y="198" text-anchor="middle">TLS 1.3, congestion</text>
+<text class="muted xs" x="20" y="268">Less state, lower tail latency  ←  →  More guarantees, heavier library</text>
+</svg>

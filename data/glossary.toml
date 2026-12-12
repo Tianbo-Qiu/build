@@ -407,3 +407,13 @@ def = 'Time to first token: how long a language model takes from receiving a pro
 [speculative-decoding]
 name = 'speculative decoding'
 def = 'Generating tokens faster by letting a small drafter guess several upcoming tokens at once and having the main model verify them together in one pass. Accepted guesses save full forward passes without changing the output distribution.'
+
+[quic]
+name = 'QUIC'
+note = '/networking/reliable-udp'
+def = 'A general-purpose transport protocol (RFC 9000) built in user space on top of UDP, combining independent reliable streams, congestion control, connection migration, and mandatory TLS 1.3 encryption.'
+
+[head-of-line-blocking]
+name = 'head-of-line blocking'
+note = '/networking/reliable-udp'
+def = 'A delay in which one lost or slow packet holds up later packets that have already arrived, even when they belong to unrelated streams.'
