@@ -118,6 +118,13 @@ url = 'https://landscape.cncf.io'
 desc = 'Interactive map of cloud-native projects and products grouped by category.'
 kind = 'Catalog'
 
+[modelscope]
+name = 'ModelScope'
+section = 'orgs'
+url = 'https://www.modelscope.cn'
+desc = 'Open-source AI model hub run by Alibaba, hosting machine-learning models, datasets, and interactive demos.'
+kind = 'Model hub'
+
 [owasp]
 name = 'OWASP'
 section = 'orgs'
