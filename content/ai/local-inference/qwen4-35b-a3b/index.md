@@ -13,7 +13,7 @@ The short version:
 - This 4-bit model asks for 34.44 GB because it carries a ~12.5 GB N-gram lookup table on top of its 35B weights.
 - Offloading that table plus 20% of the {{< term mixture-of-experts "mixture-of-experts" >}} layers to SSD cuts memory to 17.70 GB while keeping {{< term speculative-decoding "speculative decoding" >}} active.
 - Offloading roughly halves decode speed compared with running wholly in RAM on the same chip, trading peak speed for keeping everyday apps open.
-- At 43–51 tok/s, it works well for private local chat and code explanation, while multi-turn coding agents still fare better on frontier cloud models.
+- In real OpenCode runs, it handled codebase tracing, a Go race fix, and a multi-file Python feature with self-corrected tests cleanly, trading slower turnaround (~1–4 min per task) for privacy and zero API cost.
 
 ![Architecture of the local setup. OpenCode CLI connects to the oMLX server on 127.0.0.1:8000 over the OpenAI-compatible /v1 API. oMLX splits work across the MacBook Pro: 17.7 GB stays in unified memory for GPU compute (backbone, MTP head, and 80 percent of experts), while the PLE table, 20 percent cold experts, and prefix KV cache are read on demand from the NVMe SSD with 652 GiB free.](stack.svg)
 
@@ -155,20 +155,44 @@ A rough rule of thumb is one token per three-quarters of an English word:
 - Decode speed: human reading speed is roughly 4–5 tok/s (~200–250 words per minute), and 15–20 tok/s already feels usable for plain chat. At ~50 tok/s (~37 words per second), a 150-word answer finishes in about 4 seconds—snappy for conversation, though still slower than full-RAM local runs (90–139 tok/s) or fast cloud endpoints (150–250+ tok/s) when a model writes long reasoning traces or large files.
 - Context size: 8K tokens holds 1–2 source files, and 32K covers a focused bug fix. Our 64K cap holds roughly 150 pages of prose or 4,000–6,000 lines of code, which is generous for chat and small edits; inside a coding agent like OpenCode, the system prompt and tool schemas claim roughly 10K–15K of that budget before the first turn, whereas cloud agents routinely work in 200K+ windows.
 
+## Hands-on with OpenCode
+
+Speed benchmarks only show whether a model fits the hardware. To test actual usefulness, four concrete tasks were run against `Qwen4-35B-A3B-oQ4e-mtp` through oMLX and OpenCode 2.5.1 on the same busy desktop:
+
+| Task | Wall time | Outcome | What stood out |
+| --- | ---: | --- | --- |
+| Technical Q&A in OpenCode (TLS 1.3 on UDP) | 16.4 s | Accurate (under 100 words) | 49.0 tok/s decode inside OpenCode's 15.4K prompt; direct oMLX chat hit 53.7–65.0 tok/s |
+| Codebase trace on this repo (OpenCode TUI) | 76 s (34.7 s warm CLI) | Exact file & line citations | 64.6 tok/s decode at 30.4K context (46% of 64K cap); inspected 6 files cleanly |
+| Go token-bucket race + refill bug (OpenCode TUI) | 107 s | `go test -race -count=5` passed | 61.2 tok/s decode; caught mutex, negative refill, and lazy `last` init |
+| Python `TTLCache` LRU + stats + tests (`opencode run`) | ~240 s | 13/13 `unittest` passed | First pass missed `dict` order on `get()`; own test caught it and model self-fixed |
+
+Three short screen recordings captured live from OpenCode inside `tmux` show how the local setup feels across those workflows (long spinner waits compressed; top-right clock shows real wall time):
+
+### Direct technical Q&A
+
+{{< video src="qa-demo.mp4" poster="qa-demo.jpg" caption="Interactive OpenCode session against oMLX (16.4 s, 49.0 tok/s, 15.4K context used) answering why plain TLS 1.3 stalls on raw UDP." >}}
+
+### Codebase trace in OpenCode
+
+{{< video src="trace-demo.mp4" poster="trace-demo.jpg" caption="Read-only OpenCode session tracing how this site wraps and styles Markdown tables and fenced code blocks (1m 16s, 64.6 tok/s, 30.4K context used). Every cited file path and line range matches the repository." >}}
+
+### Small coding-agent bug fix
+
+{{< video src="agent-demo.mp4" poster="agent-demo.jpg" caption="OpenCode fixing all three bugs in a Go token-bucket rate limiter (1m 47s, 61.2 tok/s, 15.9K context used): adding sync.Mutex, guarding forward-only refill, and initializing last lazily, verified with go vet and go test -race -count=5." >}}
+
 ## Is it actually useful?
 
-As a daily local chat model, this setup holds up well. As a replacement for a cloud coding agent, it does not.
+It is noticeably more capable than a simple local chat model. On focused engineering tasks—exploring an unfamiliar repo, fixing a concurrency bug, or building a small feature with unit tests—it drove OpenCode's {{< term tool-use "tool use" >}} loop reliably, cited exact file paths and line numbers without fabricating them, and used failing test output to diagnose and patch its own Python `dict` ordering mistake.
 
 Where it holds up well:
 
-- Daily local chat, private Q&A, and reading or explaining code. Around 50 tok/s is faster than reading speed, model load takes ~2.4 s, and nothing leaves the laptop.
-- Small, self-contained edits and scripts that stay well inside 64K tokens and benefit from warm prefix caching.
+- Daily local chat, private Q&A, and codebase tracing. Model load takes ~2.4 s, decode runs at 43–65 tok/s, warm-prefix repo traces finish in ~35 s, and nothing leaves the laptop.
+- Scoped coding-agent tasks inside a few files, especially when backed by a fast test suite (`go test -race`, `unittest`) that gives the model concrete feedback.
 
-Where frontier cloud models still win clearly:
+Where frontier cloud models still keep a clear edge:
 
-- Long coding-agent loops. In OpenCode, {{< term tool-use "tool use" >}} reliability, clean multi-file patches, and staying on track past 10 turns are still noticeably weaker than Claude or Gemini.
-- Large cold prompts under SSD offload. At 890 tok/s prefill, 32,000 fresh tokens take ~35 seconds before the first token arrives.
-
-Speed numbers only show whether a model fits the hardware. Judging usefulness takes a small set of recurring tasks from real repositories—a bug trace, a refactor, a tool-call loop—scored side by side against a cloud model.
+- Turnaround time under thinking overhead and SSD offload. Because the model defaults to long reasoning traces (580–1,470 hidden tokens for a short reply) and 890 tok/s cold prefill, a 1-file fix takes about a minute and a 2-file feature with tests takes roughly four minutes—fine for offline or background work, slower than interactive cloud sessions.
+- Edge-case consistency outside test assertions. Across three runs on the Go rate limiter, `go test -race` passed every time, yet two runs left `l.last = now` rewinding on past timestamps while one run initialized `last` lazily and guarded it cleanly; reviewing diffs still matters.
+- Sprawling multi-directory refactors that outgrow a 64K local context budget or trigger heavy cold prefills.
 
 References: [oMLX](https://github.com/jundot/omlx), [Qwen4-35B-A3B-oQ4e-mtp on Hugging Face](https://huggingface.co/mlx-community/Qwen4-35B-A3B-oQ4e-mtp), [oMLX M5 Pro 48 GB performance benchmarks](https://omlx.ai/benchmarks/performance?device=%5B%22M5%22%2C+%22Pro%22%5D&model_exact=Qwen4-35B-A3B-oQ4e-mtp&context=4096&memory_max=48), [Apple MLX](https://github.com/ml-explore/mlx), [OpenCode documentation](https://opencode.ai/docs/).

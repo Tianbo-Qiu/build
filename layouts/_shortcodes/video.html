@@ -1,0 +1,17 @@
+{{- $src := .Get "src" -}}
+{{- $poster := .Get "poster" -}}
+{{- $caption := .Get "caption" -}}
+{{- $v := .Page.Resources.Get $src -}}
+{{- if not $v }}{{ errorf "%s: video %q not found" .Position $src }}{{ end -}}
+{{- $p := "" -}}
+{{- with $poster }}
+  {{- $pr := $.Page.Resources.Get . -}}
+  {{- if not $pr }}{{ errorf "%s: poster %q not found" $.Position . }}{{ end -}}
+  {{- $p = $pr.RelPermalink -}}
+{{- end -}}
+<figure class="video-fig">
+  <video controls playsinline muted preload="metadata"{{ with $p }} poster="{{ . }}"{{ end }}>
+    <source src="{{ $v.RelPermalink }}" type="video/mp4">
+  </video>
+  {{- with $caption }}<figcaption>{{ . }}</figcaption>{{ end }}
+</figure>
