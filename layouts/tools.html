@@ -14,7 +14,7 @@
           <dt id="{{ .id }}"><span>
             {{- $icon := printf "tools/%s.png" .id }}
             {{- if fileExists (printf "static/%s" $icon) }}<img class="tool-icon" src="{{ $icon | relURL }}" alt="" width="20" height="20">{{ end }}
-            {{- .t.name }}</span>
+            {{- .t.name }}{{ with .t.sup }}<sup class="tool-sup">{{ . }}</sup>{{ end }}</span>
             {{- $t := .t }}{{ with $t.org }}<span class="tool-org">{{ with $t.org_url }}<a href="{{ . }}">{{ $t.org }}</a>{{ else }}{{ $t.org }}{{ end }}</span>{{ end }}</dt>
           <dd>
             {{ .t.desc }}

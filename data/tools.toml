@@ -106,8 +106,9 @@ note = '/ai/llm/overview'
 
 [neovim]
 name = 'Neovim'
+sup = 'btw'
 category = 'Editors'
-desc = 'A Vim-based text editor, extensible in Lua and Vimscript, with built-in LSP and Tree-sitter support. I use Neovim, btw.'
+desc = 'A Vim-based text editor, extensible in Lua and Vimscript, with built-in LSP and Tree-sitter support.'
 site = 'https://neovim.io'
 docs = 'https://neovim.io/doc/'
 source = 'https://github.com/neovim/neovim'
