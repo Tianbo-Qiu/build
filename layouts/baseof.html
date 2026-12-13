@@ -213,11 +213,13 @@
     .day img[src$=".jpg"] { display: block; max-width: min(100%, 16rem); }
     .day img.landscape { max-width: min(100%, 24rem); }
     .robot { position: relative; width: min(100%, 30rem); aspect-ratio: 1; margin: 0 0 1.5rem; touch-action: pan-y; }
-    .robot img, .robot canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
-    .robot canvas { opacity: 0; transition: opacity .8s ease; }
-    .robot3d--ready canvas { opacity: 1; }
-    .robot3d--ready img { opacity: 0; transition: opacity .8s ease .2s; }
-    @media (prefers-reduced-motion: reduce) { .robot canvas, .robot img { transition: none; } }
+    .robot canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+    .robot:not(.robot3d--ready) canvas { visibility: hidden; }
+    .robot:not(.robot3d--ready) { background: center / contain no-repeat url('{{ "robot/still.webp" | relURL }}'); }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .robot:not(.robot3d--ready) { background-image: url('{{ "robot/still-dark.webp" | relURL }}'); }
+    }
+    :root[data-theme="dark"] .robot:not(.robot3d--ready) { background-image: url('{{ "robot/still-dark.webp" | relURL }}'); }
     .cyberbear { display: flex; flex-direction: column; margin: 1.5rem 0 2rem; }
     .cyberbear figcaption { order: 1; }
     .cyberbear-controls { order: 2; }

@@ -1,6 +1,9 @@
 {{- /* Home page robot: a Blender model drawn with three.js; its head follows the pointer. Assets live in static/robot/. */ -}}
-<figure class="robot" data-robot3d data-model="{{ "robot/robot.glb" | relURL }}" data-draco="{{ "robot/draco/" | relURL }}" role="img" aria-label="A robot with an old CRT monitor for a head, wearing a grey technical jacket, turns to look at your pointer.">
-  <img src="{{ "robot/still.webp" | relURL }}" alt="" width="1000" height="1000">
+<figure class="robot" data-robot3d
+        data-studio="{{ "cyberbear/studio.hdr" | relURL }}"
+        data-model="{{ "robot/robot.glb" | relURL }}"
+        data-draco="{{ "robot/draco/" | relURL }}"
+        role="img" aria-label="N-704 wears a white field jacket with blue shoulders and yellow trim. Its CRT monitor head displays the triangular site mark.">
   <canvas></canvas>
 </figure>
 <script type="importmap">
