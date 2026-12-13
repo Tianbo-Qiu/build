@@ -104,6 +104,14 @@ desc = 'A C/C++ engine for running language models locally, with quantized weigh
 source = 'https://github.com/ggml-org/llama.cpp'
 note = '/ai/llm/overview'
 
+[neovim]
+name = 'Neovim'
+category = 'Editors'
+desc = 'A Vim-based text editor, extensible in Lua and Vimscript, with built-in LSP and Tree-sitter support. I use Neovim, btw.'
+site = 'https://neovim.io'
+docs = 'https://neovim.io/doc/'
+source = 'https://github.com/neovim/neovim'
+
 [ollama]
 name = 'Ollama'
 category = 'LLM inference'
