@@ -26,7 +26,7 @@
     @font-face { font-family: "JetBrains Mono"; font-style: italic; font-weight: 400 800; font-display: swap; src: url("{{ "fonts/jetbrains-mono-italic.woff2" | relURL }}") format("woff2"); }
     :root {
       color-scheme: light dark;
-      --fg: #1f2328; --muted: #5c6470; --bg: #fff; --link: #0956b3; --line: #e5e7eb;
+      --fg: #1f2328; --muted: #5c6470; --bg: #fff; --link: #0956b3; --line: #e5e7eb; --warn: #c99700;
       --code-bg: #f8f9fb; --code-head: #f1f3f6; --code-border: #e1e5eb; --code-hover: rgba(15, 23, 42, .035); --code-shadow: 0 1px 2px rgba(15, 23, 42, .045); --code-gutter: #9aa3b2; --code-ok: #15803d;
       --inline-code-bg: rgba(15, 23, 42, .055); --inline-code-fg: #161b22;
       --tip-shadow: 0 8px 24px rgba(15, 23, 42, .12);
@@ -38,7 +38,7 @@
     /* Dark follows the system unless the reader picked a theme (data-theme on html). */
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme="light"]) {
-        --fg: #d6dae2; --muted: #8b94a3; --bg: #111318; --link: #8ab4f8; --line: #272c35;
+        --fg: #d6dae2; --muted: #8b94a3; --bg: #111318; --link: #8ab4f8; --line: #272c35; --warn: #e5b93c;
         --code-bg: #161921; --code-head: #1c202a; --code-border: #2a303c; --code-hover: rgba(255, 255, 255, .04); --code-shadow: 0 1px 2px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .035); --code-gutter: #555e6e; --code-ok: #4ade80;
         --inline-code-bg: rgba(255, 255, 255, .075); --inline-code-fg: #e8edf5;
         --tip-shadow: 0 10px 28px rgba(0, 0, 0, .5);
@@ -50,7 +50,7 @@
     :root[data-theme="dark"] :is(.label) { background: var(--day-dark, var(--mark)); }
     :root[data-theme="dark"] {
       color-scheme: dark;
-      --fg: #d6dae2; --muted: #8b94a3; --bg: #111318; --link: #8ab4f8; --line: #272c35;
+      --fg: #d6dae2; --muted: #8b94a3; --bg: #111318; --link: #8ab4f8; --line: #272c35; --warn: #e5b93c;
       --code-bg: #161921; --code-head: #1c202a; --code-border: #2a303c; --code-hover: rgba(255, 255, 255, .04); --code-shadow: 0 1px 2px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .035); --code-gutter: #555e6e; --code-ok: #4ade80;
       --inline-code-bg: rgba(255, 255, 255, .075); --inline-code-fg: #e8edf5;
       --tip-shadow: 0 10px 28px rgba(0, 0, 0, .5);
@@ -72,6 +72,10 @@
     article li::marker { color: var(--muted); }
     article li > ul, article li > ol { margin: .45em 0 0; }
     article blockquote { margin: 0 0 1.25em; padding: .15rem 0 .15rem 1.1rem; border-left: 2.5px solid var(--code-border); color: var(--muted); }
+    .callout { margin: 1.4em 0; padding: .1rem 0 .1rem 1.05rem; border-left: 3px solid var(--link); }
+    .callout-warning, .callout-caution { border-left-color: var(--warn); }
+    .callout-title { margin: 0 0 .35em; font: 600 .95rem/1.4 var(--sans); color: var(--fg); }
+    .callout > :last-child { margin-bottom: 0; }
     article hr { margin: 2em 0; border: 0; border-top: 1px solid var(--line); }
     h1, h2, h3 { font-family: var(--sans); font-weight: 600; color: var(--fg); text-wrap: balance; }
     h2 { margin: 2.35em 0 .7em; font-size: 1.38rem; line-height: 1.25; letter-spacing: -.018em; }
