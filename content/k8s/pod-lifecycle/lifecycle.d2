@@ -1,0 +1,28 @@
+init: "1. Initialization (phase: Pending)" {
+  grid-rows: 1
+  grid-gap: 36
+  sched: "Bind pod to node &\nset up network"
+  pull: "Pull images &\nrun init containers"
+  sidecar: "Start native sidecars\n(if declared)"
+  sched -> pull -> sidecar
+}
+
+run: "2. Run (phase: Running)" {
+  grid-rows: 1
+  grid-gap: 36
+  start: "Start app containers\n+ postStart hook"
+  probe: "Run startup probe, then\nliveness & readiness"
+  restart: "On exit or liveness fail:\nrestart in place (backoff)"
+  start -> probe -> restart
+}
+
+stop: "3. Termination (deleted or finished)" {
+  grid-rows: 1
+  grid-gap: 36
+  pre: "Remove from Services &\nrun preStop hook"
+  term: "Send SIGTERM to PID 1\n(grace period)"
+  done: "SIGKILL if still up;\nremoved (or Succeeded/Failed)"
+  pre -> term -> done
+}
+
+init -> run -> stop

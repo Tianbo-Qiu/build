@@ -1,0 +1,28 @@
+grid-columns: 1
+grid-gap: 24
+
+init: "initContainer — finishes strictly before app starts" {
+  grid-rows: 1
+  grid-gap: 32
+  a: "1. initContainer runs\nto completion"
+  b: "2. app entrypoint\nstarts"
+  a -> b
+}
+
+post: "postStart — runs alongside entrypoint (no order guarantee)" {
+  grid-rows: 1
+  grid-gap: 32
+  a: "1. entrypoint & postStart\nstart together"
+  b: "2. container stays\nContainerCreating"
+  c: "3. postStart finishes ->\nRunning (or kill on fail)"
+  a -> b -> c
+}
+
+pre: "preStop — blocks SIGTERM during shutdown" {
+  grid-rows: 1
+  grid-gap: 32
+  a: "1. termination starts\n(delete / evict / probe fail)"
+  b: "2. preStop runs\nsynchronously"
+  c: "3. preStop finishes ->\nsend SIGTERM"
+  a -> b -> c
+}

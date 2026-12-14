@@ -50,7 +50,7 @@ sh -c 'sleep 3600' | The new command, which keeps the container running to inspe
 The copy ran on the same image and started cleanly. A copy differs from the original in a few ways:
 
 - It has none of the original's {{< term label "labels" >}}, so a {{< term service >}} or {{< term replicaset >}} that selects the original doesn't pick it up. `--keep-labels` keeps them.
-- Its liveness, readiness, and startup probes are removed, so a failing probe doesn't kill it. `--keep-liveness` and the matching flags keep them.
+- Its {{< term liveness-probe "liveness" >}}, {{< term readiness-probe "readiness" >}}, and {{< term startup-probe "startup" >}} probes are removed, so a failing probe doesn't kill it. `--keep-liveness` and the matching flags keep them.
 - Its containers share one process namespace, unless `--share-processes=false`.
 - `--set-image=crash=busybox:1.37` swaps a container's image, and `*=` swaps all of them.
 - `--same-node` places the copy on the original's node.

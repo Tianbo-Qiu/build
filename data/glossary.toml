@@ -130,6 +130,31 @@ name = 'readiness probe'
 note = '/k8s/service'
 def = 'A check the kubelet runs on a container, such as an HTTP request, to decide whether its pod is ready to receive traffic from Services.'
 
+[liveness-probe]
+name = 'liveness probe'
+note = '/k8s/pod-lifecycle'
+def = 'A periodic check the kubelet runs on a container to detect deadlocks or hangs. Failing it causes the kubelet to kill and restart the container.'
+
+[startup-probe]
+name = 'startup probe'
+note = '/k8s/pod-lifecycle'
+def = 'A probe that checks whether a slow-starting container has finished booting, holding off liveness and readiness probes until it succeeds once.'
+
+[lifecycle-hook]
+name = 'lifecycle hook'
+note = '/k8s/pod-lifecycle'
+def = 'An action (exec, httpGet, or sleep) that Kubernetes runs when a container starts (postStart) or right before it is sent SIGTERM to stop (preStop).'
+
+[crashloopbackoff]
+name = 'CrashLoopBackOff'
+note = '/k8s/pod-lifecycle'
+def = 'A waiting state shown when a container crashes repeatedly and the kubelet waits an exponentially increasing delay, up to 5 minutes, before restarting it again.'
+
+[restart-policy]
+name = 'restart policy'
+note = '/k8s/pod-lifecycle'
+def = 'The pod-level setting (Always, OnFailure, or Never) that tells the kubelet whether to restart containers in the pod after they exit.'
+
 [llm]
 name = 'large language model (LLM)'
 note = '/ai/llm/overview'

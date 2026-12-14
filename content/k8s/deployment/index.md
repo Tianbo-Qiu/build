@@ -13,7 +13,7 @@ The containers in a pod share a {{< term network-namespace "network namespace" >
 
 ![A node runs two pods. The pod web-…-x8r2k has the IP address 10.244.1.5 and holds two containers: a file puller container writes to a shared volume, and the nginx container reads from it. The pod api-…-k2m4p has its own IP address, 10.244.1.6, and holds one api container.](pod.svg)
 
-A pod stays on its node for its whole life. If a container exits, the kubelet restarts it inside the same pod, because a pod's restart policy is Always by default. That's as far as a pod can repair itself. If the pod is deleted or its node fails, the pod is gone, and Kubernetes never moves a pod to another node. A replacement has to be a new pod, with a new name and a new IP address, and something outside the pod has to create it.
+A pod stays on its node for its whole life. If a container exits, the kubelet restarts it inside the same pod, because a pod's {{< term restart-policy "restart policy" >}} is Always by default. That's as far as a pod can repair itself. If the pod is deleted or its node fails, the pod is gone, and Kubernetes never moves a pod to another node. A replacement has to be a new pod, with a new name and a new IP address, and something outside the pod has to create it.
 
 ## Pod to ReplicaSet
 

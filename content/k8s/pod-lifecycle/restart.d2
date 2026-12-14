@@ -1,0 +1,19 @@
+exit: "1. Container exits, or\nstartup / liveness probe fails"
+policy: "2. Check pod restartPolicy\nAlways · OnFailure · Never"
+done: "No restart\npod -> Succeeded or Failed"
+backoff: "3. CrashLoopBackOff\n10s -> 20s -> 40s -> ... -> 5 min cap\n(resets after 10 min running)"
+start: "4. Start new container instance\nrestartCount + 1 (old logs in --previous)"
+
+shell: "Same pod shell (unchanged across restarts)" {
+  grid-rows: 1
+  grid-gap: 28
+  kept: "Survives restart\nnode · pod IP · network · volumes"
+  fresh: "Reset on restart\nprocess & PID · container filesystem"
+}
+
+exit -> policy
+policy -> done: "Never, or exit 0\nwith OnFailure"
+policy -> start: "first crash"
+policy -> backoff: "repeated crash"
+backoff -> start: "timer expires"
+start -> shell

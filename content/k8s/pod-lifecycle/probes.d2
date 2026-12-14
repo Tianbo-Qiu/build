@@ -1,0 +1,19 @@
+start: "1. Container starts"
+startup: "2. startupProbe\n(optional; skipped if unset)"
+kill_boot: "Kill & restart\ncontainer"
+active: "3. Startup passes\n(liveness & readiness begin)"
+
+readiness: "4a. readinessProbe\nCan it serve traffic?"
+liveness: "4b. livenessProbe\nIs the process healthy?"
+
+kill_live: "Kill & restart container\n(per restartPolicy)"
+unready: "Ready = False\nmark unready in EndpointSlices\n(container keeps running)"
+
+start -> startup
+startup -> kill_boot: "fails N times"
+startup -> active: "1 success"
+active -> liveness
+active -> readiness
+liveness -> kill_live: "fails N times"
+readiness -> unready: "fails N times"
+unready -> readiness: "re-added on\nsuccess" {style.stroke-dash: 4}

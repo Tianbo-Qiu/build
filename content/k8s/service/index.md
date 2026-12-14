@@ -188,7 +188,7 @@ A pod is in a Service's set only while it's ready, and the pod's {{< term readin
 
 ![The readiness probe of pod …-x8r2k fails, so the kubelet marks the pod not Ready. The EndpointSlice controller marks 10.244.1.5 not ready in the EndpointSlice. kube-proxy on every node watches the EndpointSlice and sends new connections only to ready pods.](change.svg)
 
-- A failed readiness probe only takes the pod out of the set. A failed liveness probe restarts the container; a failed readiness probe doesn't.
+- A failed readiness probe only takes the pod out of the set. A failed {{< term liveness-probe >}} restarts the container; a failed readiness probe doesn't.
 - The probe runs every `periodSeconds` (10 by default) and must answer within `timeoutSeconds` (1 by default). The pod becomes not ready after `failureThreshold` failures in a row (3) and ready again after `successThreshold` successes (1).
 - A pod with no readiness probe counts as ready as soon as its containers start, so it can get connections before the application inside listens.
 - A deleted pod is marked terminating right away and gets no new connections, whatever its probe says. Connections already open to it aren't moved.

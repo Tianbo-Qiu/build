@@ -1,0 +1,29 @@
+shape: sequence_diagram
+**.style.font-size: 30
+(** -> **)[*].style.font-size: 26
+
+user: "kubectl"
+api: "API server"
+net: "EndpointSlice &\nkube-proxy"
+kubelet: "kubelet"
+app: "container"
+
+user -> api: "1. DELETE pod"
+api -> api: "2. set deletionTimestamp\n(Terminating)"
+
+traffic: "3a. Traffic path (runs in parallel)" {
+  api -> net: "watch: terminating" {style.stroke-dash: 4}
+  net -> net: "remove endpoint &\nupdate proxy rules"
+}
+
+shutdown: "3b. Container path (shares grace period, default 30 s)" {
+  api -> kubelet: "watch: terminating" {style.stroke-dash: 4}
+  kubelet -> app: "run preStop (e.g. sleep 10 s)"
+  app -> kubelet: "preStop finishes"
+  kubelet -> app: "send SIGTERM (PID 1)"
+  app -> app: "drain &\nexit"
+  kubelet -> app: "grace expired: SIGKILL" {style.stroke-dash: 4}
+  kubelet -> api: "container terminated"
+}
+
+api -> api: "4. delete pod from etcd"

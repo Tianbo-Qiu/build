@@ -1,0 +1,15 @@
+grid-rows: 4
+grid-columns: 2
+grid-gap: 16
+
+p: "status:\n  phase: Running"
+pd: "1. phase\ncoarse stage of the pod" {shape: text}
+
+c: "  conditions:\n  - PodScheduled: True\n  - Ready: False"
+cd: "2. conditions\nfive True/False milestones" {shape: text}
+
+s: "  containerStatuses:\n  - state: waiting (CrashLoopBackOff)\n    lastState: terminated (exitCode 1)\n    restartCount: 4"
+sd: "3. containerStatuses\ncurrent & previous run per container" {shape: text}
+
+k: "kubectl get pods STATUS\n  CrashLoopBackOff"
+kd: "synthesized from waiting/terminated\nreason or deletionTimestamp, not phase" {shape: text}
