@@ -134,7 +134,7 @@
     .codeblock-copy.is-copied .ic-copy { display: none; }
     .codeblock-copy.is-copied .ic-check { display: block; }
     .codeblock-copy--float { position: absolute; top: .5rem; right: .5rem; z-index: 1; padding: 0 .38rem; background: var(--code-head); border-color: var(--code-border); opacity: 0; transition: opacity .15s ease, color .15s ease; }
-    .codeblock:hover .codeblock-copy--float, .codeblock-copy--float:focus-visible, .codeblock-copy--float.is-copied { opacity: 1; }
+    .codeblock:hover .codeblock-copy--float, .codeblock-copy--float:focus-visible, .codeblock-copy--float.is-shown { opacity: 1; }
     .codeblock .highlight { margin: 0; }
     .codeblock pre { margin: 0; border: 0; border-radius: 0; box-shadow: none; }
     .codeblock .chroma .line { display: flex; min-height: 1.65em; padding: 0 1.15rem; }
@@ -159,7 +159,7 @@
     .parts pre > code { display: block; }
     .parts.js .parts-cmd pre > code { padding-right: 3rem; }
     .parts-copy { position: absolute; top: .78rem; right: .55rem; padding: 0 .4rem; background: var(--code-head); border-color: var(--code-border); opacity: 0; transition: opacity .15s ease, color .15s ease, background .15s ease, border-color .15s ease; }
-    .parts-cmd:hover .parts-copy, .parts-copy:focus-visible, .parts-copy.is-copied { opacity: 1; }
+    .parts-cmd:hover .parts-copy, .parts-copy:focus-visible, .parts-copy.is-shown { opacity: 1; }
     @media (hover: none) { .parts-copy { opacity: 1; } }
     .parts .part { border-radius: 2px; white-space: nowrap; }
     .parts .part.on { background: var(--mark); }
@@ -340,7 +340,7 @@
       if (!navigator.clipboard) return;
       btn.hidden = false;
       var label = btn.querySelector(".codeblock-copy-label");
-      var timer;
+      var timer, resetTimer;
       btn.addEventListener("click", function () {
         var box = btn.closest(".codeblock, .parts-cmd");
         var code = box && box.querySelector("code");
@@ -357,12 +357,17 @@
           text = code.textContent;
         }
         navigator.clipboard.writeText(text).then(function () {
-          btn.classList.add("is-copied");
-          if (label) label.textContent = "Copied";
           clearTimeout(timer);
+          clearTimeout(resetTimer);
+          btn.classList.add("is-copied", "is-shown");
+          if (label) label.textContent = "Copied";
           timer = setTimeout(function () {
-            btn.classList.remove("is-copied");
-            if (label) label.textContent = "Copy";
+            btn.classList.remove("is-shown");
+            var delay = !label && !box.matches(":hover") ? 180 : 0;
+            resetTimer = setTimeout(function () {
+              btn.classList.remove("is-copied");
+              if (label) label.textContent = "Copy";
+            }, delay);
           }, 1800);
         });
       });
