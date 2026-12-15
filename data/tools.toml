@@ -113,6 +113,7 @@ desc = "A CLI and GUI tool for launching local Ubuntu virtual machines on macOS,
 site = 'https://canonical.com/multipass'
 docs = 'https://documentation.ubuntu.com/multipass'
 source = 'https://github.com/canonical/multipass'
+note = '/linux/multipass'
 
 [neovim]
 name = 'Neovim'

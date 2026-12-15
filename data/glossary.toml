@@ -487,3 +487,13 @@ def = 'FTP over TLS (RFC 4217): standard dual-connection FTP encrypted with TLS,
 name = 'SFTP'
 note = '/networking/ftp'
 def = 'SSH File Transfer Protocol: a binary file-transfer subsystem running inside a single encrypted SSH connection on TCP port 22. Despite its name, it is unrelated to FTP.'
+
+[hypervisor]
+name = 'hypervisor'
+note = '/linux/multipass'
+def = 'Software or firmware that creates and runs virtual machines, sharing one physical host across guest operating systems that each run their own kernel.'
+
+[cloud-init]
+name = 'cloud-init'
+note = '/linux/multipass'
+def = 'The standard initialization tool baked into cloud Linux images that configures users, SSH keys, networking, and packages automatically on first boot.'

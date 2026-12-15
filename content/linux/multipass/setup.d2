@@ -1,0 +1,17 @@
+mac: "On macOS" {
+  grid-rows: 1
+  grid-gap: 32
+  s1: "1. Install Multipass\nbrew install --cask multipass"
+  s2: "2. Launch Ubuntu VM\n4 CPUs · 8 GB RAM · 50 GB disk"
+  s1 -> s2
+}
+
+vm: "Inside Ubuntu (linux-lab)" {
+  grid-rows: 1
+  grid-gap: 32
+  s3: "3. Install toolchain\ngcc · gdb · strace · manpages"
+  s4: "4. Compile & trace\ngcc + strace ./hello"
+  s3 -> s4
+}
+
+mac -> vm: "multipass shell linux-lab"

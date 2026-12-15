@@ -1,0 +1,17 @@
+direction: right
+
+mac: "macOS host" {
+  grid-columns: 1
+  grid-gap: 12
+  ed: "Terminal or\nVS Code UI"
+  cfg: "~/.ssh/config\nHost linux-lab"
+}
+
+vm: "Ubuntu VM (linux-lab · 192.168.64.x)" {
+  grid-columns: 1
+  grid-gap: 12
+  sshd: "sshd + VS Code Server\n(authorized_keys)"
+  work: "Native Linux filesystem\n~/projects · gcc · gdb · strace"
+}
+
+mac -> vm: "SSH (port 22)"

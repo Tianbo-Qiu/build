@@ -1,0 +1,39 @@
+grid-rows: 2
+grid-columns: 2
+grid-gap: 24
+
+docker: "Docker — isolated processes" {
+  grid-columns: 1
+  grid-gap: 10
+  user: "App containers (minimal image)"
+  kern: "1 shared Linux kernel (hidden VM)"
+  host: "macOS (XNU)"
+  user -> kern -> host
+}
+
+orb: "OrbStack — shared-kernel distros" {
+  grid-columns: 1
+  grid-gap: 10
+  user: "Full Linux distros + containers"
+  kern: "1 shared Linux kernel (lightweight VM)"
+  host: "macOS (XNU)"
+  user -> kern -> host
+}
+
+mp: "Multipass — independent Ubuntu VMs" {
+  grid-columns: 1
+  grid-gap: 10
+  user: "Ubuntu userspace (systemd, cloud-init)"
+  kern: "Own Linux kernel (1 VM per instance)"
+  host: "macOS (XNU)"
+  user -> kern -> host
+}
+
+utm: "UTM — custom virtual hardware" {
+  grid-columns: 1
+  grid-gap: 10
+  user: "Any OS or custom ISO"
+  kern: "Own kernel, bootloader & devices"
+  host: "macOS (XNU)"
+  user -> kern -> host
+}
