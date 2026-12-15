@@ -68,6 +68,12 @@ kind = 'Sentiment'
 
 # --- Blogs ---
 
+[andrej-karpathy]
+name = 'Andrej Karpathy'
+section = 'blogs'
+url = 'https://karpathy.ai'
+desc = 'Deep learning and LLM tutorials (Zero to Hero), essays, and open-source projects.'
+
 [sebastian-raschka]
 name = 'Sebastian Raschka'
 section = 'blogs'
