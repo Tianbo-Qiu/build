@@ -104,6 +104,16 @@ desc = 'A C/C++ engine for running language models locally, with quantized weigh
 source = 'https://github.com/ggml-org/llama.cpp'
 note = '/ai/llm/overview'
 
+[multipass]
+name = 'Multipass'
+org = 'Canonical'
+org_url = 'https://canonical.com'
+category = 'Virtualization'
+desc = "A CLI and GUI tool for launching local Ubuntu virtual machines on macOS, Linux, and Windows using each platform's native hypervisor and cloud-init."
+site = 'https://canonical.com/multipass'
+docs = 'https://documentation.ubuntu.com/multipass'
+source = 'https://github.com/canonical/multipass'
+
 [neovim]
 name = 'Neovim'
 sup = 'btw'
