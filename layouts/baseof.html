@@ -154,15 +154,20 @@
     .copied { margin-left: .35em; color: var(--muted); font: .85rem var(--sans); }
     .wide { display: block; overflow-x: auto; }
     .parts { margin: 0 0 1.4em; }
-    .parts pre { margin-bottom: .4rem; white-space: pre-wrap; }
+    .parts-cmd { position: relative; margin-bottom: .4rem; }
+    .parts-cmd pre { margin-bottom: 0; white-space: pre-wrap; }
     .parts pre > code { display: block; }
+    .parts.js .parts-cmd pre > code { padding-right: 3rem; }
+    .parts-copy { position: absolute; top: .78rem; right: .55rem; padding: 0 .4rem; background: var(--code-head); border-color: var(--code-border); opacity: 0; transition: opacity .15s ease, color .15s ease, background .15s ease, border-color .15s ease; }
+    .parts-cmd:hover .parts-copy, .parts-copy:focus-visible, .parts-copy.is-copied { opacity: 1; }
+    @media (hover: none) { .parts-copy { opacity: 1; } }
     .parts .part { border-radius: 2px; white-space: nowrap; }
     .parts .part.on { background: var(--mark); }
     .parts .implied { color: var(--muted); }
     .parts.js .implied { display: none; }
     .parts.js.full .implied, .parts.js .implied:has(.on) { display: inline; }
-    .parts button { min-height: 24px; margin-bottom: .4rem; padding: .1rem .6rem; border: 1px solid var(--line); background: var(--bg); color: var(--fg); font: .8rem var(--sans); cursor: pointer; }
-    .parts button[aria-pressed="true"] { background: var(--code-bg); }
+    .parts > button { min-height: 24px; margin-bottom: .4rem; padding: .1rem .6rem; border: 1px solid var(--line); background: var(--bg); color: var(--fg); font: .8rem var(--sans); cursor: pointer; }
+    .parts > button[aria-pressed="true"] { background: var(--code-bg); }
     .parts ul { margin: 0; padding: 0; list-style: none; font: .9rem/1.6 var(--sans); }
     .parts li { margin-bottom: 0; padding: .2rem .6rem; border-left: 2px solid var(--line); }
     .parts li.on { border-left-color: var(--fg); background: var(--code-bg); }
@@ -325,21 +330,33 @@
           button.setAttribute("aria-pressed", String(full));
           button.textContent = full ? "Hide defaults" : "Show defaults";
         });
-        fig.querySelector("pre").after(button);
+        fig.querySelector(".parts-cmd").after(button);
       }
       fig.classList.add("js");
     });
 
-    // Code blocks: quiet copy button with icon feedback.
+    // Code blocks and command parts: quiet copy button with icon feedback.
     document.querySelectorAll(".codeblock-copy").forEach(function (btn) {
       if (!navigator.clipboard) return;
       btn.hidden = false;
       var label = btn.querySelector(".codeblock-copy-label");
       var timer;
       btn.addEventListener("click", function () {
-        var code = btn.closest(".codeblock").querySelector("code");
+        var box = btn.closest(".codeblock, .parts-cmd");
+        var code = box && box.querySelector("code");
         if (!code) return;
-        navigator.clipboard.writeText(code.textContent).then(function () {
+        var fig = btn.closest(".parts");
+        var text;
+        if (fig) {
+          var clone = code.cloneNode(true);
+          if (!fig.classList.contains("full")) {
+            clone.querySelectorAll(".implied").forEach(function (el) { el.remove(); });
+          }
+          text = clone.textContent.trim();
+        } else {
+          text = code.textContent;
+        }
+        navigator.clipboard.writeText(text).then(function () {
           btn.classList.add("is-copied");
           if (label) label.textContent = "Copied";
           clearTimeout(timer);
