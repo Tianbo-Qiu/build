@@ -1,5 +1,5 @@
 # Links listed on /links/.
-# Sections: leaderboards, trackers, blogs, papers, orgs, conferences.
+# Sections: leaderboards, trackers, blogs, papers, references, orgs, conferences.
 # Fields: name, section, url, desc (one short scannable line),
 # optional kind (shown as a muted tag), top = true (sorted first in its
 # section), extra_name / extra_url (inline secondary link such as
@@ -113,6 +113,57 @@ name = 'Papers with Code'
 section = 'papers'
 url = 'https://paperswithcode.co'
 desc = 'ML papers indexed with methods, benchmarks, datasets, and code.'
+
+# --- References & source ---
+
+[kernel-bugzilla]
+name = 'bugzilla.kernel.org'
+section = 'references'
+url = 'https://bugzilla.kernel.org'
+desc = 'Bugzilla tracker for reporting and tracking Linux kernel bugs.'
+kind = 'Bugs'
+
+[kernel-docs]
+name = 'docs.kernel.org'
+section = 'references'
+url = 'https://docs.kernel.org'
+desc = 'Official Linux kernel documentation, including subsystem internals and the submitting-patches guide.'
+kind = 'Docs'
+
+[kernel-lore]
+name = 'lore.kernel.org'
+section = 'references'
+url = 'https://lore.kernel.org'
+desc = 'Public-inbox archive of Linux kernel mailing lists, patch discussions, and code reviews.'
+kind = 'Mailing lists'
+
+[kernel-patchwork]
+name = 'patchwork.kernel.org'
+section = 'references'
+url = 'https://patchwork.kernel.org'
+desc = 'Patch-tracking system collecting Linux kernel patches submitted to mailing lists by subsystem.'
+kind = 'Patches'
+
+[linux-kernel]
+name = 'Linux kernel source'
+section = 'references'
+url = 'https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/'
+desc = "Linus Torvalds's mainline Linux kernel Git tree, browsable over cgit on kernel.org."
+kind = 'Source tree'
+
+[linux-man-pages]
+name = 'Linux man-pages'
+section = 'references'
+url = 'https://www.kernel.org/doc/man-pages/'
+desc = 'Official Linux kernel and C library (glibc) user-space interface manual pages project.'
+kind = 'Docs'
+
+[man7]
+name = 'man7.org'
+section = 'references'
+url = 'https://man7.org'
+desc = "Michael Kerrisk's Linux systems programming site: online manual pages, articles, talks, and TLPI resources."
+kind = 'Docs'
 
 # --- Organizations & catalogs ---
 
