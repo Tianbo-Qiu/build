@@ -74,6 +74,12 @@ section = 'blogs'
 url = 'https://karpathy.ai'
 desc = 'Deep learning and LLM tutorials (Zero to Hero), essays, and open-source projects.'
 
+[bryan-cantrill]
+name = 'Bryan Cantrill'
+section = 'blogs'
+url = 'https://bcantrill.dtrace.org'
+desc = 'Systems software, debugging, engineering history, and Oxide Computer (The Observation Deck).'
+
 [sebastian-raschka]
 name = 'Sebastian Raschka'
 section = 'blogs'
