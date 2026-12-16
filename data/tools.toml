@@ -23,6 +23,13 @@ site = 'https://www.blender.org'
 docs = 'https://docs.blender.org/manual/en/latest/'
 source = 'https://projects.blender.org/blender/blender'
 
+[cgit]
+name = 'cgit'
+category = 'Git'
+desc = 'A web frontend for Git repositories, written in C, that serves repository trees, commits, and diffs with built-in caching over CGI.'
+site = 'https://git.zx2c4.com/cgit/about/'
+source = 'https://git.zx2c4.com/cgit/'
+
 [claudecode]
 name = 'Claude Code'
 org = 'Anthropic'
