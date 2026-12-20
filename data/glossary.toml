@@ -497,3 +497,48 @@ def = 'Software or firmware that creates and runs virtual machines, sharing one 
 name = 'cloud-init'
 note = '/linux/multipass'
 def = 'The standard initialization tool baked into cloud Linux images that configures users, SSH keys, networking, and packages automatically on first boot.'
+
+[kernel]
+name = 'kernel'
+note = '/linux/history'
+def = 'The core privileged part of an operating system that manages CPU scheduling, memory, devices, filesystems, and process isolation. User programs request its services through system calls.'
+
+[userspace]
+name = 'userspace'
+note = '/linux/history'
+def = 'All software that runs outside the kernel without direct hardware privileges, including the C library, shells, system daemons, and applications.'
+
+[system-call]
+name = 'system call'
+note = '/linux/history'
+def = 'A controlled entry point from userspace into the kernel, such as open, read, write, or fork, through which a process requests privileged operating system services.'
+
+[posix]
+name = 'POSIX'
+note = '/linux/history'
+def = 'Portable Operating System Interface (IEEE Std 1003.1): a family of standards specifying C APIs, shells, and utilities so source code written for one Unix-like system compiles and runs on another.'
+
+[single-unix-specification]
+name = 'Single UNIX Specification'
+note = '/linux/history'
+def = 'The Open Group standard, unified with POSIX since 2001, that defines the complete UNIX interface. Passing its conformance tests grants the right to use the UNIX trademark.'
+
+[copyleft]
+name = 'copyleft'
+note = '/linux/history'
+def = 'A software licensing approach, introduced by the GNU General Public License, that allows anyone to use, modify, and redistribute code provided distributed derivative works stay under the same license.'
+
+[bsd-license]
+name = 'BSD license'
+note = '/linux/history'
+def = 'A permissive open-source license originating at UC Berkeley that allows redistribution in source or binary form, including inside proprietary products, with minimal conditions such as keeping copyright notices.'
+
+[monolithic-kernel]
+name = 'monolithic kernel'
+note = '/linux/history'
+def = 'An operating system kernel design, used by traditional Unix and Linux, in which scheduling, memory management, filesystems, networking, and device drivers all run together in privileged kernel space.'
+
+[microkernel]
+name = 'microkernel'
+note = '/linux/history'
+def = 'An operating system kernel design, used by MINIX and Mach, that keeps only minimal primitives such as scheduling and inter-process communication in kernel space while running drivers and filesystems as separate userspace processes.'

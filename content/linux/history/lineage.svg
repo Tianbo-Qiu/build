@@ -1,0 +1,260 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1004 1320" width="1004" height="1320" role="img" aria-label="Five-track vertical timeline of Unix and Linux history from 1969 to 2024 across five eras: Bell Labs and System V, BSD and macOS, C and Standards, GNU Userspace, and Linux Kernel. Shows Unix V4 rewritten in C in 1973, Unix V7 forking into System V and BSD in 1979, Stallman starting GNU in 1983, the 1988 to 1993 Unix Wars, the 1992 to 1994 USL v. BSDi lawsuit stalling BSD as Linux 0.01 appears and merges with GNU under GPLv2, Novell transferring the UNIX trademark to X/Open in 1993, Austin Group unifying POSIX and the Single UNIX Specification in 2001, macOS earning UNIX 03 certification in 2007, Linux spawning Git in 2005 and Android and cgroups in 2008, containers and eBPF in the 2010s, Rust in Linux 6.1 in 2022, and POSIX.1-2024 in 2024.">
+<style>
+.ink{fill:#222} .muted{fill:#666} .accent{fill:#0645ad}
+.paper{fill:#fff} .band{fill:#f7f7f7} .band-alt{fill:#fff}
+.panel{fill:#f6f6f6;stroke:#ccc;stroke-width:1.4}
+.card{fill:#fff;stroke:#bbb;stroke-width:1.3}
+.card-hi{fill:#fff;stroke:#0645ad;stroke-width:1.8}
+.fight-box{fill:#fff;stroke:#0645ad;stroke-width:1.5;stroke-dasharray:5 3}
+.hdr-box{fill:#f2f2f2;stroke:#bbb;stroke-width:1.3}
+.hdr-hi{fill:#0645ad;stroke:#0645ad;stroke-width:1.3}
+.hdr-hi-txt{fill:#fff;font-weight:600}
+.track{fill:none;stroke:#444;stroke-width:3;stroke-linecap:round}
+.track-sub{fill:none;stroke:#777;stroke-width:2.6;stroke-linecap:round}
+.track-hi{fill:none;stroke:#0645ad;stroke-width:3.4;stroke-linecap:round}
+.track-dash{fill:none;stroke:#777;stroke-width:2.0;stroke-dasharray:5 4;stroke-linecap:round}
+.track-hi-dash{fill:none;stroke:#0645ad;stroke-width:2.4;stroke-dasharray:5 4;stroke-linecap:round}
+.rule{stroke:#e2e2e2;stroke-width:1}
+.dot{fill:#222;stroke:#fff;stroke-width:2}
+.dot-sub{fill:#666;stroke:#fff;stroke-width:2}
+.dot-hi{fill:#0645ad;stroke:#fff;stroke-width:2}
+.ring{fill:#fff;stroke:#555;stroke-width:2.4}
+.ring-hi{fill:#fff;stroke:#0645ad;stroke-width:2.6}
+text{font-family:"Libre Franklin",-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:15px}
+.title{font-size:23px;font-weight:600}
+.subtitle{font-size:15.5px}
+.colhdr{font-size:15px;font-weight:600}
+.yr{font-family:"JetBrains Mono",Menlo,Consolas,monospace;font-size:13px;font-weight:600}
+.era{font-size:12.5px;font-weight:600;letter-spacing:0.04em}
+.node-t{font-size:15px;font-weight:600}
+.node-s{font-size:13px}
+.badge{font-size:11.5px;font-weight:600}
+.mono{font-family:"JetBrains Mono",Menlo,Consolas,monospace;font-size:12.5px}
+@media (prefers-color-scheme: dark){
+  .ink{fill:#ddd} .muted{fill:#aaa} .accent{fill:#8ab4f8}
+  .paper{fill:#111} .band{fill:#181818} .band-alt{fill:#111}
+  .panel{fill:#1a1a1a;stroke:#444}
+  .card{fill:#161616;stroke:#555} .card-hi{fill:#161616;stroke:#8ab4f8}
+  .fight-box{fill:#161616;stroke:#8ab4f8}
+  .hdr-box{fill:#1f1f1f;stroke:#555}
+  .hdr-hi{fill:#8ab4f8;stroke:#8ab4f8}
+  .hdr-hi-txt{fill:#111}
+  .track{stroke:#bbb} .track-sub{stroke:#888} .track-hi{stroke:#8ab4f8}
+  .track-dash{stroke:#888} .track-hi-dash{stroke:#8ab4f8}
+  .rule{stroke:#2b2b2b}
+  .dot{fill:#ddd;stroke:#111} .dot-sub{fill:#999;stroke:#111}
+  .dot-hi{fill:#8ab4f8;stroke:#111}
+  .ring{fill:#111;stroke:#aaa} .ring-hi{fill:#111;stroke:#8ab4f8}
+}
+</style>
+<rect class="paper" x="0" y="0" width="1004" height="1320"/>
+<text class="ink title" x="20" y="34">Five parallel tracks of Unix and Linux history, 1969 to 2024</text>
+<text class="muted subtitle" x="20" y="58">Codebases split over portability, antitrust law, and licensing; standards and GNU+Linux pulled the ecosystem back together.</text>
+<rect class="band" x="16" y="124" width="972" height="216" rx="4"/>
+<line class="rule" x1="16" y1="124" x2="988" y2="124"/>
+<rect class="band-alt" x="16" y="340" width="972" height="180" rx="4"/>
+<line class="rule" x1="16" y1="340" x2="988" y2="340"/>
+<rect class="band" x="16" y="520" width="972" height="314" rx="4"/>
+<line class="rule" x1="16" y1="520" x2="988" y2="520"/>
+<rect class="band-alt" x="16" y="834" width="972" height="250" rx="4"/>
+<line class="rule" x1="16" y1="834" x2="988" y2="834"/>
+<rect class="band" x="16" y="1084" width="972" height="164" rx="4"/>
+<line class="rule" x1="16" y1="1084" x2="988" y2="1084"/>
+<line class="rule" x1="16" y1="1248" x2="988" y2="1248"/>
+<rect class="hdr-box" x="92" y="76" width="166" height="34" rx="6"/>
+<text class="ink colhdr" x="175.0" y="98" text-anchor="middle">1. Bell Labs &amp; SysV</text>
+<rect class="hdr-box" x="270" y="76" width="166" height="34" rx="6"/>
+<text class="ink colhdr" x="353.0" y="98" text-anchor="middle">2. BSD &amp; macOS</text>
+<rect class="hdr-box" x="448" y="76" width="166" height="34" rx="6"/>
+<text class="ink colhdr" x="531.0" y="98" text-anchor="middle">3. C &amp; Standards</text>
+<rect class="hdr-box" x="626" y="76" width="166" height="34" rx="6"/>
+<text class="ink colhdr" x="709.0" y="98" text-anchor="middle">4. GNU Userspace</text>
+<rect class="hdr-hi" x="804" y="76" width="170" height="34" rx="6"/>
+<text class="hdr-hi-txt colhdr" x="889.0" y="98" text-anchor="middle">5. Linux Kernel</text>
+<line class="track-dash" x1="104" y1="150" x2="104" y2="174"/>
+<line class="track" x1="104" y1="174" x2="104" y2="770"/>
+<line class="track-dash" x1="104" y1="770" x2="104" y2="812"/>
+<line class="track" x1="282" y1="312" x2="282" y2="646"/>
+<line class="track-hi-dash" x1="282" y1="646" x2="282" y2="770"/>
+<line class="track" x1="282" y1="770" x2="282" y2="1208"/>
+<line class="track-sub" x1="460" y1="236" x2="460" y2="1208"/>
+<line class="track-sub" x1="638" y1="390" x2="638" y2="952"/>
+<line class="track-dash" x1="638" y1="952" x2="638" y2="988"/>
+<line class="track-hi-dash" x1="816" y1="474" x2="816" y2="646"/>
+<line class="track-hi" x1="816" y1="646" x2="816" y2="1208"/>
+<path class="track-dash" d="M 104 220 Q 104 206, 120 206 L 444 206 Q 460 206, 460 224"/>
+<path class="track" d="M 104 302 Q 104 318, 122 318 L 264 318 Q 282 318, 282 312"/>
+<path class="track-hi" d="M 638 666 C 638 688.0, 816 688.0, 816 710"/>
+<path class="track-dash" d="M 104 792 Q 104 812, 124 812 L 440 812 Q 460 812, 460 792"/>
+<rect class="band" x="291.0" y="801" width="160" height="18" rx="3"/>
+<text class="muted badge" x="371.0" y="814" text-anchor="middle">UNIX mark → X/Open (1993)</text>
+<path class="track-dash" d="M 282 968 Q 282 984, 298 984 L 444 984 Q 460 984, 460 968"/>
+<rect class="band-alt" x="317.0" y="974" width="108" height="17" rx="3"/>
+<text class="muted badge" x="371.0" y="986" text-anchor="middle">UNIX 03 certified</text>
+<path class="track-dash" d="M 282 1046 Q 282 1064, 304 1064 L 794 1064 Q 816 1064, 816 1044"/>
+<rect class="band-alt" x="546.0" y="1054" width="184" height="17" rx="3"/>
+<text class="muted badge" x="638.0" y="1066" text-anchor="middle">Bionic libc derived from BSD</text>
+<rect class="band" x="22" y="128" width="318" height="20" rx="3"/>
+<text class="muted era" x="26" y="143">ERA 1  ·  BIRTH &amp; PORTABILITY (1969–1979)</text>
+<rect class="band" x="822" y="128" width="160" height="20" rx="3"/>
+<text class="muted badge" x="978" y="142" text-anchor="end">HW: PDP-7, PDP-11, VAX</text>
+<rect class="band-alt" x="22" y="344" width="360" height="20" rx="3"/>
+<text class="muted era" x="26" y="359">ERA 2  ·  COMMERCIAL SPLIT &amp; GNU (1980–1987)</text>
+<rect class="band-alt" x="822" y="344" width="160" height="20" rx="3"/>
+<text class="muted badge" x="978" y="358" text-anchor="end">HW: RISC vs. Intel 386</text>
+<rect class="band" x="22" y="524" width="390" height="20" rx="3"/>
+<text class="muted era" x="26" y="539">ERA 3  ·  UNIX WARS, LAWSUITS &amp; LINUX (1988–1994)</text>
+<rect class="band" x="822" y="524" width="160" height="20" rx="3"/>
+<text class="muted badge" x="978" y="538" text-anchor="end">HW: Commodity x86 PCs</text>
+<rect class="band-alt" x="22" y="838" width="366" height="20" rx="3"/>
+<text class="muted era" x="26" y="853">ERA 4  ·  STANDARDS PEACE &amp; SCALE (1995–2008)</text>
+<rect class="band-alt" x="822" y="838" width="160" height="20" rx="3"/>
+<text class="muted badge" x="978" y="852" text-anchor="end">HW: x86_64 servers, ARM</text>
+<rect class="band" x="22" y="1088" width="390" height="20" rx="3"/>
+<text class="muted era" x="26" y="1103">ERA 5  ·  CLOUD, MOBILE &amp; MODERN ERA (2010–2024)</text>
+<rect class="band" x="822" y="1088" width="160" height="20" rx="3"/>
+<text class="muted badge" x="978" y="1102" text-anchor="end">HW: Cloud, ARM64, GPUs</text>
+<text class="muted yr" x="80" y="178" text-anchor="end">1969</text>
+<line class="rule" x1="86" y1="174" x2="94" y2="174"/>
+<text class="muted yr" x="80" y="240" text-anchor="end">1973</text>
+<line class="rule" x1="86" y1="236" x2="94" y2="236"/>
+<text class="muted yr" x="80" y="290" text-anchor="end">1979</text>
+<line class="rule" x1="86" y1="286" x2="94" y2="286"/>
+<text class="muted yr" x="80" y="394" text-anchor="end">1983</text>
+<line class="rule" x1="86" y1="390" x2="94" y2="390"/>
+<text class="muted yr" x="80" y="478" text-anchor="end">1987</text>
+<line class="rule" x1="86" y1="474" x2="94" y2="474"/>
+<text class="muted yr" x="80" y="580" text-anchor="end">1988–89</text>
+<line class="rule" x1="86" y1="576" x2="94" y2="576"/>
+<text class="muted yr" x="80" y="650" text-anchor="end">1991</text>
+<line class="rule" x1="86" y1="646" x2="94" y2="646"/>
+<text class="muted yr" x="80" y="714" text-anchor="end">1992</text>
+<line class="rule" x1="86" y1="710" x2="94" y2="710"/>
+<text class="muted yr" x="80" y="774" text-anchor="end">1993–94</text>
+<line class="rule" x1="86" y1="770" x2="94" y2="770"/>
+<text class="muted yr" x="80" y="892" text-anchor="end">1998–01</text>
+<line class="rule" x1="86" y1="888" x2="94" y2="888"/>
+<text class="muted yr" x="80" y="956" text-anchor="end">2005–07</text>
+<line class="rule" x1="86" y1="952" x2="94" y2="952"/>
+<text class="muted yr" x="80" y="1028" text-anchor="end">2008</text>
+<line class="rule" x1="86" y1="1024" x2="94" y2="1024"/>
+<text class="muted yr" x="80" y="1138" text-anchor="end">2013</text>
+<line class="rule" x1="86" y1="1134" x2="94" y2="1134"/>
+<text class="muted yr" x="80" y="1212" text-anchor="end">2022–24</text>
+<line class="rule" x1="86" y1="1208" x2="94" y2="1208"/>
+<circle class="dot" cx="104" cy="174" r="6.5"/>
+<text class="ink node-t" x="117" y="172">Unix on PDP-7</text>
+<text class="muted node-s" x="117" y="189">Thompson &amp; Ritchie</text>
+<circle class="dot" cx="104" cy="236" r="6.5"/>
+<text class="ink node-t" x="117" y="234">Unix V4 in C</text>
+<text class="muted node-s" x="117" y="251">portable kernel</text>
+<circle class="dot-sub" cx="460" cy="236" r="6.5"/>
+<text class="ink node-t" x="473" y="234">C language</text>
+<text class="muted node-s" x="473" y="251">Dennis Ritchie</text>
+<circle class="dot" cx="104" cy="286" r="6.5"/>
+<text class="ink node-t" x="117" y="284">Unix V7</text>
+<text class="muted node-s" x="117" y="301">last shared base</text>
+<circle class="dot" cx="282" cy="312" r="6.5"/>
+<text class="ink node-t" x="295" y="310">1BSD – 3BSD</text>
+<text class="muted node-s" x="295" y="327">UC Berkeley, Bill Joy</text>
+<circle class="dot" cx="104" cy="390" r="6.5"/>
+<text class="ink node-t" x="117" y="388">System V</text>
+<text class="muted node-s" x="117" y="405">AT&amp;T breaks up (1984)</text>
+<circle class="dot" cx="282" cy="390" r="6.5"/>
+<text class="ink node-t" x="295" y="388">4.2BSD</text>
+<text class="muted node-s" x="295" y="405">TCP/IP sockets, FFS</text>
+<circle class="dot-sub" cx="638" cy="390" r="6.5"/>
+<text class="ink node-t" x="651" y="388">GNU project</text>
+<text class="muted node-s" x="651" y="405">Stallman, free OS</text>
+<circle class="dot-sub" cx="638" cy="474" r="6.5"/>
+<text class="ink node-t" x="651" y="472">FSF, GCC, Bash</text>
+<text class="muted node-s" x="651" y="489">userspace, no kernel</text>
+<circle class="ring" cx="816" cy="474" r="6.5"/>
+<text class="ink node-t" x="829" y="472">MINIX (1987)</text>
+<text class="muted node-s" x="829" y="489">Tanenbaum, inspiration</text>
+<rect class="fight-box" x="114" y="556" width="154" height="42" rx="5"/>
+<circle class="dot-hi" cx="104" cy="576" r="6.5"/>
+<text class="accent node-t" x="121" y="574">Unix Wars, SVR4</text>
+<text class="muted node-s" x="121" y="591">UI vs. OSF (1988–93)</text>
+<circle class="dot-sub" cx="460" cy="576" r="6.5"/>
+<text class="ink node-t" x="473" y="574">POSIX.1 &amp; C89</text>
+<text class="muted node-s" x="473" y="591">IEEE 1003.1 (1988)</text>
+<circle class="dot-sub" cx="638" cy="576" r="6.5"/>
+<text class="ink node-t" x="651" y="574">GPLv1 (1989)</text>
+<text class="muted node-s" x="651" y="591">copyleft license</text>
+<rect class="fight-box" x="292" y="626" width="154" height="42" rx="5"/>
+<circle class="ring-hi" cx="282" cy="646" r="6.5"/>
+<text class="accent node-t" x="299" y="644">USL v. BSDi</text>
+<text class="muted node-s" x="299" y="661">lawsuit stalls BSD</text>
+<circle class="dot-hi" cx="816" cy="646" r="6.5"/>
+<text class="accent node-t" x="829" y="644">Linux 0.01</text>
+<text class="muted node-s" x="829" y="661">Torvalds, 386 kernel</text>
+<rect class="fight-box" x="826" y="690" width="154" height="42" rx="5"/>
+<circle class="dot-hi" cx="816" cy="710" r="6.5"/>
+<text class="accent node-t" x="833" y="708">GNU + Linux</text>
+<text class="muted node-s" x="833" y="725">GPLv2, microkernel fight</text>
+<circle class="ring" cx="104" cy="770" r="6.5"/>
+<text class="ink node-t" x="117" y="768">Novell buys USL</text>
+<text class="muted node-s" x="117" y="785">SVR4 era ends (1993)</text>
+<circle class="dot" cx="282" cy="770" r="6.5"/>
+<text class="ink node-t" x="295" y="768">4.4BSD-Lite</text>
+<text class="muted node-s" x="295" y="785">FreeBSD, NetBSD</text>
+<circle class="dot-sub" cx="460" cy="770" r="6.5"/>
+<text class="ink node-t" x="473" y="768">SUS v1 (1994)</text>
+<text class="muted node-s" x="473" y="785">UNIX = spec + mark</text>
+<circle class="dot-sub" cx="638" cy="770" r="6.5"/>
+<text class="ink node-t" x="651" y="768">First distros</text>
+<text class="muted node-s" x="651" y="785">Slackware, Debian, RH</text>
+<circle class="dot-hi" cx="816" cy="770" r="6.5"/>
+<text class="accent node-t" x="829" y="768">Linux 1.0</text>
+<text class="muted node-s" x="829" y="785">March 1994</text>
+<circle class="dot" cx="282" cy="888" r="6.5"/>
+<text class="ink node-t" x="295" y="886">OpenBSD, Darwin</text>
+<text class="muted node-s" x="295" y="903">NeXTSTEP → OS X</text>
+<circle class="ring-hi" cx="460" cy="888" r="6.5"/>
+<text class="accent node-t" x="473" y="886">Austin Group</text>
+<text class="muted node-s" x="473" y="903">POSIX + SUSv3 (2001)</text>
+<circle class="dot-sub" cx="638" cy="888" r="6.5"/>
+<text class="ink node-t" x="651" y="886">OSI founded (1998)</text>
+<text class="muted node-s" x="651" y="903">Free vs. Open Source</text>
+<circle class="dot-hi" cx="816" cy="888" r="6.5"/>
+<text class="accent node-t" x="829" y="886">Linux 2.0 – 2.6</text>
+<text class="muted node-s" x="829" y="903">SMP, epoll, NPTL</text>
+<circle class="dot" cx="282" cy="952" r="6.5"/>
+<text class="ink node-t" x="295" y="950">macOS UNIX 03</text>
+<text class="muted node-s" x="295" y="967">certified UNIX (2007)</text>
+<rect class="fight-box" x="648" y="932" width="154" height="42" rx="5"/>
+<circle class="dot-hi" cx="638" cy="952" r="6.5"/>
+<text class="accent node-t" x="655" y="950">GPLv3 split (2007)</text>
+<text class="muted node-s" x="655" y="967">Linux stays GPLv2</text>
+<rect class="fight-box" x="826" y="932" width="154" height="42" rx="5"/>
+<circle class="dot-hi" cx="816" cy="952" r="6.5"/>
+<text class="accent node-t" x="833" y="950">SCO suit &amp; Git</text>
+<text class="muted node-s" x="833" y="967">BitKeeper split (2005)</text>
+<circle class="dot-sub" cx="460" cy="1024" r="6.5"/>
+<text class="ink node-t" x="473" y="1022">POSIX.1-2008</text>
+<text class="muted node-s" x="473" y="1039">SUSv4 (16-year spec)</text>
+<circle class="dot-hi" cx="816" cy="1024" r="6.5"/>
+<text class="accent node-t" x="829" y="1022">cgroups, Android</text>
+<text class="muted node-s" x="829" y="1039">kernel + Bionic/Apache</text>
+<circle class="dot-hi" cx="816" cy="1134" r="6.5"/>
+<text class="accent node-t" x="829" y="1132">systemd, Docker</text>
+<text class="muted node-s" x="829" y="1149">containers, K8s, eBPF</text>
+<circle class="dot" cx="282" cy="1208" r="6.5"/>
+<text class="ink node-t" x="295" y="1206">FreeBSD &amp; macOS</text>
+<text class="muted node-s" x="295" y="1223">BSD lineage today</text>
+<circle class="dot-sub" cx="460" cy="1208" r="6.5"/>
+<text class="ink node-t" x="473" y="1206">POSIX.1-2024</text>
+<text class="muted node-s" x="473" y="1223">SUSv5 (June 2024)</text>
+<circle class="dot-hi" cx="816" cy="1208" r="6.5"/>
+<text class="accent node-t" x="829" y="1206">Linux 6.1+</text>
+<text class="muted node-s" x="829" y="1223">Rust joins C (2022)</text>
+<line class="track" x1="24" y1="1286" x2="54" y2="1286"/>
+<text class="muted node-s" x="62" y="1290">Direct code lineage</text>
+<line class="track-dash" x1="205" y1="1286" x2="235" y2="1286"/>
+<text class="muted node-s" x="243" y="1290">Inspiration, standard, or trademark link</text>
+<rect class="fight-box" x="520" y="1276" width="26" height="18" rx="4"/>
+<text class="muted node-s" x="554" y="1290">Major fight or lawsuit</text>
+<line class="track-hi" x1="722" y1="1286" x2="752" y2="1286"/>
+<text class="accent node-s" x="760" y="1290">Linux path (clean-room kernel)</text>
+</svg>

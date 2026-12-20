@@ -2,9 +2,10 @@
 title = 'A local Linux VM on macOS with Multipass'
 linkTitle = 'Linux VM with Multipass'
 date = '2026-12-15T16:41:00Z'
+weight = 2
 +++
 
-macOS is a Unix operating system, not Linux: its kernel is XNU rather than the Linux kernel. Portable POSIX interfaces work on macOS, but Linux-specific system calls and kernel interfaces—such as `epoll`, `futex`, `inotify`, `/proc`, `/sys`, [Linux namespaces](/k8s/container/namespace/), and [cgroups](/k8s/container/cgroups/)—require a real Linux kernel. Instead of dual-booting a laptop or paying for a cloud server, Multipass launches a local Ubuntu virtual machine with its own kernel, {{< term ip-address >}}, and SSH server in one command.
+macOS is a Unix operating system, not Linux: its {{< term kernel >}} is XNU rather than the Linux kernel. Portable {{< term posix "POSIX" >}} interfaces work on macOS, but Linux-specific {{< term system-call "system calls" >}} and kernel interfaces—such as `epoll`, `futex`, `inotify`, `/proc`, `/sys`, [Linux namespaces](/k8s/container/namespace/), and [cgroups](/k8s/container/cgroups/)—require a real Linux kernel. Instead of dual-booting a laptop or paying for a cloud server, Multipass launches a local Ubuntu virtual machine with its own kernel, {{< term ip-address >}}, and SSH server in one command.
 
 This note compares the four common ways to run Linux on macOS, walks through building a permanent Ubuntu lab with Multipass, and connects it over SSH and VS Code Remote SSH.
 
