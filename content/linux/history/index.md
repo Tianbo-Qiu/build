@@ -10,7 +10,7 @@ The history of Unix and Linux is not a single family tree of code. It is a fifty
 Five parallel tracks move through this history and collide at specific moments:
 
 - Bell Labs and System V: the original AT&T codebase, which moved from research labs into commercial Unix variants such as Solaris, AIX, and HP-UX.
-- BSD: the University of California, Berkeley branch, which added virtual memory and TCP/IP networking before being rewritten free of AT&T code to become FreeBSD, NetBSD, OpenBSD, and the foundation of macOS.
+- BSD: the University of California, Berkeley branch, which added {{< term virtual-memory "virtual memory" >}} and TCP/IP networking before being rewritten free of AT&T code to become FreeBSD, NetBSD, OpenBSD, and the foundation of macOS.
 - C and standards: the programming language that made Unix portable across hardware, followed by ANSI C, {{< term posix "POSIX" >}}, and the {{< term single-unix-specification "Single UNIX Specification" >}} that re-unified the programming interface.
 - GNU: Richard Stallman's free-software project, which built a complete Unix-compatible {{< term userspace >}} and toolchain—compiler, C library, shell, and utilities—while waiting for a production {{< term kernel >}}.
 - Linux: Linus Torvalds's clean-room kernel, written from scratch without Bell Labs or MINIX code, which paired with GNU userspace on servers and later with a BSD-derived C library on Android.

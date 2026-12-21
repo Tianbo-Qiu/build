@@ -500,17 +500,17 @@ def = 'The standard initialization tool baked into cloud Linux images that confi
 
 [kernel]
 name = 'kernel'
-note = '/linux/history'
+note = '/linux/kernel'
 def = 'The core privileged part of an operating system that manages CPU scheduling, memory, devices, filesystems, and process isolation. User programs request its services through system calls.'
 
 [userspace]
 name = 'userspace'
-note = '/linux/history'
+note = '/linux/kernel'
 def = 'All software that runs outside the kernel without direct hardware privileges, including the C library, shells, system daemons, and applications.'
 
 [system-call]
 name = 'system call'
-note = '/linux/history'
+note = '/linux/kernel'
 def = 'A controlled entry point from userspace into the kernel, such as open, read, write, or fork, through which a process requests privileged operating system services.'
 
 [posix]
@@ -542,3 +542,33 @@ def = 'An operating system kernel design, used by traditional Unix and Linux, in
 name = 'microkernel'
 note = '/linux/history'
 def = 'An operating system kernel design, used by MINIX and Mach, that keeps only minimal primitives such as scheduling and inter-process communication in kernel space while running drivers and filesystems as separate userspace processes.'
+
+[user-mode]
+name = 'user mode'
+note = '/linux/kernel'
+def = 'The unprivileged CPU execution state (Ring 3 on x86-64, EL0 on ARM64) in which ordinary processes run. Hardware blocks privileged instructions and kernel memory access in this mode.'
+
+[kernel-mode]
+name = 'kernel mode'
+note = '/linux/kernel'
+def = 'The privileged CPU execution state (Ring 0 on x86-64, EL1 on ARM64) in which the operating system kernel runs with access to privileged instructions, devices, and kernel memory.'
+
+[interrupt]
+name = 'hardware interrupt'
+note = '/linux/kernel'
+def = 'An asynchronous signal from a hardware device, such as a timer, disk controller, or network card, that pauses the CPU and switches it into kernel mode to run an interrupt handler.'
+
+[context-switch]
+name = 'context switch'
+note = '/linux/kernel'
+def = "The kernel operation that saves one running task's CPU registers and execution state and loads another task's state so a single core can share time among many processes."
+
+[virtual-memory]
+name = 'virtual memory'
+note = '/linux/kernel'
+def = 'A hardware-and-kernel abstraction that gives each process its own private address space, mapped onto physical RAM frames through per-process page tables managed by the MMU.'
+
+[page-fault]
+name = 'page fault'
+note = '/linux/kernel'
+def = 'A CPU exception raised when an instruction accesses a virtual memory address that has no valid mapping or permission in the page table, trapping into the kernel to map the page or terminate the process.'

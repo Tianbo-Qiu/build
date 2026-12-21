@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 588" width="860" height="588" role="img" aria-label="Layered diagram of a Linux system. At the top, Userspace in user mode (x86-64 Ring 3 or ARM64 EL0) holds shells, applications, system daemons, containers, and the C library. A highlighted hardware privilege boundary separates userspace from the Linux kernel, crossed only by system calls, exceptions, and hardware interrupts. Inside the Linux kernel in kernel mode (Ring 0 or EL1) sit six core subsystems—process scheduler, memory management, virtual filesystem, process lifecycle and IPC, networking stack, and device drivers—plus security and isolation primitives and loadable modules and eBPF. At the bottom sits physical hardware: CPU cores and MMU, physical RAM, storage devices, and network and peripherals.">
+<style>
+.ink{fill:#222} .muted{fill:#666} .accent{fill:#0645ad}
+.paper{fill:#fff} .band{fill:#f7f7f7} .band-hi{fill:#f2f6fc}
+.panel{fill:#f6f6f6;stroke:#ccc;stroke-width:1.3}
+.card{fill:#fff;stroke:#bbb;stroke-width:1.3}
+.card-hi{fill:#fff;stroke:#0645ad;stroke-width:1.8}
+.box-hi{fill:#f2f6fc;stroke:#0645ad;stroke-width:1.2}
+.pill-hi{fill:#0645ad} .pill-hi-txt{fill:#fff;font-weight:600}
+.pill-sub{fill:#eee;stroke:#bbb;stroke-width:1.1}
+.line{fill:none;stroke:#555;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.line-hi{fill:none;stroke:#0645ad;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.wall{fill:none;stroke:#0645ad;stroke-width:2.2;stroke-dasharray:7 5}
+.rule{stroke:#e0e0e0;stroke-width:1}
+.arrow{fill:#555} .arrow-hi{fill:#0645ad}
+.seg-a{fill:#dce8fb;stroke:#0645ad;stroke-width:1.3}
+.seg-b{fill:#efefef;stroke:#999;stroke-width:1.2}
+.seg-k{fill:#0645ad;stroke:#0645ad;stroke-width:1.2}
+.seg-f{fill:#fff;stroke:#ccc;stroke-width:1.2;stroke-dasharray:3 2}
+text{font-family:"Libre Franklin",-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:14.5px}
+.title{font-size:20px;font-weight:600}
+.subtitle{font-size:14px}
+.sec{font-size:12px;font-weight:600;letter-spacing:0.05em}
+.hdr{font-size:15px;font-weight:600}
+.node-t{font-size:14px;font-weight:600}
+.node-s{font-size:12.5px}
+.mono{font-family:"JetBrains Mono",Menlo,Consolas,monospace;font-size:12px}
+.step-num{font-family:"JetBrains Mono",Menlo,Consolas,monospace;font-size:12px;font-weight:700;fill:#fff}
+@media (prefers-color-scheme: dark){
+  .ink{fill:#ddd} .muted{fill:#aaa} .accent{fill:#8ab4f8}
+  .paper{fill:#111} .band{fill:#181818} .band-hi{fill:#151d2b}
+  .panel{fill:#1a1a1a;stroke:#444}
+  .card{fill:#161616;stroke:#555} .card-hi{fill:#161616;stroke:#8ab4f8}
+  .box-hi{fill:#151d2b;stroke:#8ab4f8}
+  .pill-hi{fill:#8ab4f8} .pill-hi-txt{fill:#111}
+  .pill-sub{fill:#222;stroke:#555}
+  .line{stroke:#aaa} .line-hi{stroke:#8ab4f8}
+  .wall{stroke:#8ab4f8} .rule{stroke:#2c2c2c}
+  .arrow{fill:#aaa} .arrow-hi{fill:#8ab4f8}
+  .seg-a{fill:#1a2b49;stroke:#8ab4f8}
+  .seg-b{fill:#222;stroke:#777}
+  .seg-k{fill:#8ab4f8;stroke:#8ab4f8}
+  .seg-f{fill:#141414;stroke:#444}
+  .step-num{fill:#111}
+}
+</style>
+<rect class="paper" x="0" y="0" width="860" height="588"/>
+<text class="ink title" x="20" y="32">How the Linux kernel sits between userspace and hardware</text>
+<text class="muted subtitle" x="20" y="54">User programs run without hardware privileges and reach the kernel only through controlled CPU traps.</text>
+<rect class="panel" x="20" y="72" width="820" height="146" rx="8"/>
+<text class="ink sec" x="34" y="92">USERSPACE</text>
+<text class="muted node-s" x="128" y="92">User mode (x86-64 Ring 3 / ARM64 EL0) · unprivileged</text>
+<rect class="card" x="34" y="104" width="186" height="48" rx="6"/>
+<text class="ink node-t" x="127.0" y="124" text-anchor="middle">Shells &amp; utilities</text>
+<text class="muted node-s" x="127.0" y="142" text-anchor="middle">bash, ls, grep, curl</text>
+<rect class="card" x="236" y="104" width="186" height="48" rx="6"/>
+<text class="ink node-t" x="329.0" y="124" text-anchor="middle">Applications</text>
+<text class="muted node-s" x="329.0" y="142" text-anchor="middle">web servers, databases, editors</text>
+<rect class="card" x="438" y="104" width="186" height="48" rx="6"/>
+<text class="ink node-t" x="531.0" y="124" text-anchor="middle">System daemons</text>
+<text class="muted node-s" x="531.0" y="142" text-anchor="middle">systemd, sshd, kubelet</text>
+<rect class="card" x="640" y="104" width="186" height="48" rx="6"/>
+<text class="ink node-t" x="733.0" y="124" text-anchor="middle">Containers</text>
+<text class="muted node-s" x="733.0" y="142" text-anchor="middle">isolated user processes</text>
+<rect class="card" x="34" y="164" width="792" height="42" rx="6"/>
+<text class="ink node-t" x="430" y="182" text-anchor="middle">C library (glibc, musl, Bionic)</text>
+<text class="muted node-s" x="430" y="198" text-anchor="middle">Wraps system calls as C functions (open, read, write, fork); Go and static binaries can also invoke traps directly</text>
+<line class="wall" x1="20" y1="248" x2="840" y2="248"/>
+<rect class="card-hi" x="172" y="230" width="516" height="36" rx="18"/>
+<text class="accent node-t" x="430" y="253" text-anchor="middle">Hardware privilege boundary · syscalls, exceptions, &amp; interrupts</text>
+<line class="line-hi" x1="96" y1="224" x2="96" y2="272"/>
+<polygon class="arrow-hi" points="91,268 101,268 96,276"/>
+<polygon class="arrow-hi" points="91,228 101,228 96,220"/>
+<line class="line-hi" x1="764" y1="224" x2="764" y2="272"/>
+<polygon class="arrow-hi" points="759,268 769,268 764,276"/>
+<polygon class="arrow-hi" points="759,228 769,228 764,220"/>
+<rect class="band-hi" x="20" y="278" width="820" height="206" rx="8"/>
+<rect class="card-hi" style="fill:none" x="20" y="278" width="820" height="206" rx="8"/>
+<text class="accent sec" x="34" y="298">LINUX KERNEL</text>
+<text class="muted node-s" x="152" y="298">Kernel mode (x86-64 Ring 0 / ARM64 EL1) · full hardware privilege</text>
+<rect class="card" x="34" y="310" width="254" height="56" rx="6"/>
+<text class="ink node-t" x="46" y="333">Process scheduler</text>
+<text class="muted node-s" x="46" y="352">Time-slices CPU cores, context switches</text>
+<rect class="card" x="303" y="310" width="254" height="56" rx="6"/>
+<text class="ink node-t" x="315" y="333">Memory management</text>
+<text class="muted node-s" x="315" y="352">Virtual memory, page tables, page cache</text>
+<rect class="card" x="572" y="310" width="254" height="56" rx="6"/>
+<text class="ink node-t" x="584" y="333">Virtual filesystem (VFS)</text>
+<text class="muted node-s" x="584" y="352">Unified tree (/), ext4, XFS, /proc, /sys</text>
+<rect class="card" x="34" y="378" width="254" height="56" rx="6"/>
+<text class="ink node-t" x="46" y="401">Process lifecycle &amp; IPC</text>
+<text class="muted node-s" x="46" y="420">clone, execve, signals, pipes, futex</text>
+<rect class="card" x="303" y="378" width="254" height="56" rx="6"/>
+<text class="ink node-t" x="315" y="401">Networking stack</text>
+<text class="muted node-s" x="315" y="420">BSD sockets, TCP/IP, routing, netfilter</text>
+<rect class="card" x="572" y="378" width="254" height="56" rx="6"/>
+<text class="ink node-t" x="584" y="401">Device drivers</text>
+<text class="muted node-s" x="584" y="420">Block, char, NIC, USB, interrupts, DMA</text>
+<rect class="card" x="34" y="444" width="388" height="28" rx="5"/>
+<text class="ink node-s" x="228" y="462" text-anchor="middle">Security &amp; isolation: UID/GID, capabilities, namespaces, cgroups</text>
+<rect class="card" x="438" y="444" width="388" height="28" rx="5"/>
+<text class="ink node-s" x="632" y="462" text-anchor="middle">Extensibility: loadable kernel modules (.ko) &amp; verified eBPF</text>
+<line class="line" x1="128" y1="484" x2="128" y2="510"/>
+<polygon class="arrow" points="123,504 133,504 128,512"/>
+<line class="line" x1="329" y1="484" x2="329" y2="510"/>
+<polygon class="arrow" points="324,504 334,504 329,512"/>
+<line class="line" x1="531" y1="484" x2="531" y2="510"/>
+<polygon class="arrow" points="526,504 536,504 531,512"/>
+<line class="line" x1="732" y1="484" x2="732" y2="510"/>
+<polygon class="arrow" points="727,504 737,504 732,512"/>
+<rect class="panel" x="20" y="514" width="820" height="58" rx="8"/>
+<rect class="card" x="34" y="522" width="186" height="42" rx="5"/>
+<text class="ink node-t" x="127.0" y="540" text-anchor="middle">CPU cores &amp; MMU</text>
+<text class="muted node-s" x="127.0" y="556" text-anchor="middle">Registers, timer, paging</text>
+<rect class="card" x="236" y="522" width="186" height="42" rx="5"/>
+<text class="ink node-t" x="329.0" y="540" text-anchor="middle">Physical RAM</text>
+<text class="muted node-s" x="329.0" y="556" text-anchor="middle">DRAM frames</text>
+<rect class="card" x="438" y="522" width="186" height="42" rx="5"/>
+<text class="ink node-t" x="531.0" y="540" text-anchor="middle">Storage devices</text>
+<text class="muted node-s" x="531.0" y="556" text-anchor="middle">NVMe, SSD, block I/O</text>
+<rect class="card" x="640" y="522" width="186" height="42" rx="5"/>
+<text class="ink node-t" x="733.0" y="540" text-anchor="middle">Network &amp; peripherals</text>
+<text class="muted node-s" x="733.0" y="556" text-anchor="middle">NIC, USB, keyboard</text>
+</svg>

@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 412" width="860" height="412" role="img" aria-label="Side-by-side comparison of the process view and the kernel view of the same running machine. On the left, Process A sees a continuous private CPU stream, a private contiguous virtual address space (code, heap, gap, stack), and simple file paths and descriptors like /etc/hostname and fd 3. On the right, the kernel multiplexes physical hardware: CPU cores alternate rapidly between processes A, B, and C with kernel and interrupt stops; physical RAM holds scattered page frames belonging to A, B, C, the kernel, page cache, and free memory mapped through page tables; and I/O passes through VFS, ext4, page cache, the NVMe driver, and DMA.">
+<style>
+.ink{fill:#222} .muted{fill:#666} .accent{fill:#0645ad}
+.paper{fill:#fff} .band{fill:#f7f7f7} .band-hi{fill:#f2f6fc}
+.panel{fill:#f6f6f6;stroke:#ccc;stroke-width:1.3}
+.card{fill:#fff;stroke:#bbb;stroke-width:1.3}
+.card-hi{fill:#fff;stroke:#0645ad;stroke-width:1.8}
+.box-hi{fill:#f2f6fc;stroke:#0645ad;stroke-width:1.2}
+.pill-hi{fill:#0645ad} .pill-hi-txt{fill:#fff;font-weight:600}
+.pill-sub{fill:#eee;stroke:#bbb;stroke-width:1.1}
+.line{fill:none;stroke:#555;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.line-hi{fill:none;stroke:#0645ad;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.wall{fill:none;stroke:#0645ad;stroke-width:2.2;stroke-dasharray:7 5}
+.rule{stroke:#e0e0e0;stroke-width:1}
+.arrow{fill:#555} .arrow-hi{fill:#0645ad}
+.seg-a{fill:#dce8fb;stroke:#0645ad;stroke-width:1.3}
+.seg-b{fill:#efefef;stroke:#999;stroke-width:1.2}
+.seg-k{fill:#0645ad;stroke:#0645ad;stroke-width:1.2}
+.seg-f{fill:#fff;stroke:#ccc;stroke-width:1.2;stroke-dasharray:3 2}
+text{font-family:"Libre Franklin",-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:14.5px}
+.title{font-size:20px;font-weight:600}
+.subtitle{font-size:14px}
+.sec{font-size:12px;font-weight:600;letter-spacing:0.05em}
+.hdr{font-size:15px;font-weight:600}
+.node-t{font-size:14px;font-weight:600}
+.node-s{font-size:12.5px}
+.mono{font-family:"JetBrains Mono",Menlo,Consolas,monospace;font-size:12px}
+.step-num{font-family:"JetBrains Mono",Menlo,Consolas,monospace;font-size:12px;font-weight:700;fill:#fff}
+@media (prefers-color-scheme: dark){
+  .ink{fill:#ddd} .muted{fill:#aaa} .accent{fill:#8ab4f8}
+  .paper{fill:#111} .band{fill:#181818} .band-hi{fill:#151d2b}
+  .panel{fill:#1a1a1a;stroke:#444}
+  .card{fill:#161616;stroke:#555} .card-hi{fill:#161616;stroke:#8ab4f8}
+  .box-hi{fill:#151d2b;stroke:#8ab4f8}
+  .pill-hi{fill:#8ab4f8} .pill-hi-txt{fill:#111}
+  .pill-sub{fill:#222;stroke:#555}
+  .line{stroke:#aaa} .line-hi{stroke:#8ab4f8}
+  .wall{stroke:#8ab4f8} .rule{stroke:#2c2c2c}
+  .arrow{fill:#aaa} .arrow-hi{fill:#8ab4f8}
+  .seg-a{fill:#1a2b49;stroke:#8ab4f8}
+  .seg-b{fill:#222;stroke:#777}
+  .seg-k{fill:#8ab4f8;stroke:#8ab4f8}
+  .seg-f{fill:#141414;stroke:#444}
+  .step-num{fill:#111}
+}
+</style>
+<rect class="paper" x="0" y="0" width="860" height="412"/>
+<text class="ink title" x="20" y="32">Two views of the same running machine</text>
+<text class="muted subtitle" x="20" y="54">Each process sees a private, sequential computer; the kernel multiplexes shared hardware underneath.</text>
+<rect class="card" x="20" y="72" width="398" height="320" rx="8"/>
+<rect class="panel" x="32" y="84" width="374" height="40" rx="6"/>
+<text class="ink hdr" x="219.0" y="109" text-anchor="middle">Process view (Process A)</text>
+<text class="muted sec" x="38" y="148">CPU EXECUTION</text>
+<rect class="seg-a" x="38" y="158" width="362" height="34" rx="5"/>
+<text class="accent node-t" x="219.0" y="180" text-anchor="middle">Continuous private stream: A running alone</text>
+<text class="muted node-s" x="38" y="209">Unaware of timer pauses or other processes</text>
+<line class="rule" x1="38" y1="224" x2="400" y2="224"/>
+<text class="muted sec" x="38" y="244">MEMORY</text>
+<rect class="seg-a" x="38" y="254" width="82" height="34" rx="4"/>
+<text class="accent mono" x="79.0" y="275" text-anchor="middle">code</text>
+<rect class="seg-a" x="120" y="254" width="94" height="34" rx="4"/>
+<text class="accent mono" x="167.0" y="275" text-anchor="middle">heap</text>
+<rect class="seg-f" x="214" y="254" width="100" height="34" rx="4"/>
+<text class="muted mono" x="264.0" y="275" text-anchor="middle">free gap</text>
+<rect class="seg-a" x="314" y="254" width="86" height="34" rx="4"/>
+<text class="accent mono" x="357.0" y="275" text-anchor="middle">stack</text>
+<text class="muted node-s" x="38" y="305">Private virtual addresses, isolated from every other process</text>
+<line class="rule" x1="38" y1="320" x2="400" y2="320"/>
+<text class="muted sec" x="38" y="340">FILES &amp; DEVICES</text>
+<rect class="panel" x="38" y="350" width="362" height="28" rx="5"/>
+<text class="ink mono" x="219.0" y="369" text-anchor="middle">/etc/hostname · fd 3 · read() / write()</text>
+<rect class="card-hi" x="442" y="72" width="398" height="320" rx="8"/>
+<rect class="pill-hi" x="454" y="84" width="374" height="40" rx="6"/>
+<text class="pill-hi-txt hdr" x="641.0" y="109" text-anchor="middle">Kernel view (shared hardware)</text>
+<text class="accent sec" x="460" y="148">CPU CORES</text>
+<rect class="seg-a" x="460" y="158" width="68" height="34" rx="3"/>
+<text class="accent mono" x="494.0" y="179" text-anchor="middle">A</text>
+<rect class="seg-k" x="528" y="158" width="26" height="34" rx="3"/>
+<text class="pill-hi-txt mono" x="541.0" y="179" text-anchor="middle">K</text>
+<rect class="seg-b" x="554" y="158" width="74" height="34" rx="3"/>
+<text class="ink mono" x="591.0" y="179" text-anchor="middle">B</text>
+<rect class="seg-k" x="628" y="158" width="34" height="34" rx="3"/>
+<text class="pill-hi-txt mono" x="645.0" y="179" text-anchor="middle">IRQ</text>
+<rect class="seg-b" x="662" y="158" width="66" height="34" rx="3"/>
+<text class="ink mono" x="695.0" y="179" text-anchor="middle">C</text>
+<rect class="seg-k" x="728" y="158" width="26" height="34" rx="3"/>
+<text class="pill-hi-txt mono" x="741.0" y="179" text-anchor="middle">K</text>
+<rect class="seg-a" x="754" y="158" width="68" height="34" rx="3"/>
+<text class="accent mono" x="788.0" y="179" text-anchor="middle">A</text>
+<text class="muted node-s" x="460" y="209">Rapid time slices across A, B, C with kernel (K) &amp; IRQ stops</text>
+<line class="rule" x1="460" y1="224" x2="822" y2="224"/>
+<text class="accent sec" x="460" y="244">PHYSICAL RAM FRAMES</text>
+<rect class="seg-a" x="460" y="254" width="42" height="34" rx="4"/>
+<text class="accent mono" style="font-size:11px" x="481.0" y="275" text-anchor="middle">A</text>
+<rect class="seg-b" x="505.7" y="254" width="42" height="34" rx="4"/>
+<text class="ink mono" style="font-size:11px" x="526.7" y="275" text-anchor="middle">B</text>
+<rect class="seg-k" x="551.4" y="254" width="42" height="34" rx="4"/>
+<text class="pill-hi-txt mono" style="font-size:11px" x="572.4" y="275" text-anchor="middle">K</text>
+<rect class="seg-a" x="597.1" y="254" width="42" height="34" rx="4"/>
+<text class="accent mono" style="font-size:11px" x="618.1" y="275" text-anchor="middle">A</text>
+<rect class="seg-b" x="642.8000000000001" y="254" width="42" height="34" rx="4"/>
+<text class="muted mono" style="font-size:11px" x="663.8" y="275" text-anchor="middle">cache</text>
+<rect class="seg-b" x="688.5000000000001" y="254" width="42" height="34" rx="4"/>
+<text class="ink mono" style="font-size:11px" x="709.5" y="275" text-anchor="middle">C</text>
+<rect class="seg-a" x="734.2000000000002" y="254" width="42" height="34" rx="4"/>
+<text class="accent mono" style="font-size:11px" x="755.2" y="275" text-anchor="middle">A</text>
+<rect class="seg-f" x="779.9000000000002" y="254" width="42" height="34" rx="4"/>
+<text class="muted mono" style="font-size:11px" x="800.9" y="275" text-anchor="middle">free</text>
+<text class="muted node-s" x="460" y="305">Scattered RAM frames mapped per process by page tables</text>
+<line class="rule" x1="460" y1="320" x2="822" y2="320"/>
+<text class="accent sec" x="460" y="340">SHARED I/O STACK</text>
+<rect class="box-hi" x="460" y="350" width="362" height="28" rx="5"/>
+<text class="accent mono" x="641.0" y="369" text-anchor="middle">VFS → ext4 → page cache → NVMe driver → DMA</text>
+</svg>
