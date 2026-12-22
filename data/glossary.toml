@@ -572,3 +572,20 @@ def = 'A hardware-and-kernel abstraction that gives each process its own private
 name = 'page fault'
 note = '/linux/kernel'
 def = 'A CPU exception raised when an instruction accesses a virtual memory address that has no valid mapping or permission in the page table, trapping into the kernel to map the page or terminate the process.'
+
+[unix-domain-socket]
+name = 'Unix domain socket'
+note = '/networking/unix-domain-sockets'
+def = 'A local inter-process communication channel (AF_UNIX) that uses the BSD socket API with a filesystem path or Linux abstract name instead of an IP address and port, copying bytes directly between kernel buffers in RAM.'
+
+[ipc]
+name = 'inter-process communication (IPC)'
+def = 'Kernel-provided mechanisms—such as pipes, Unix domain sockets, signals, message queues, and shared memory—that let separate processes exchange data or coordinate work across isolated address spaces.'
+
+[socket]
+name = 'socket'
+def = 'A kernel communication endpoint, referenced by a process through a file descriptor, that exposes a uniform system-call interface (bind, connect, send, recv) across network protocols and local Unix domain sockets.'
+
+[file-descriptor]
+name = 'file descriptor'
+def = 'A small non-negative integer inside a process that indexes into the kernel table of open files, sockets, pipes, and devices held by that process.'

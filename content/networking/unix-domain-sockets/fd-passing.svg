@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 444" width="860" height="444" role="img" aria-label="Diagram of file descriptor passing via SCM_RIGHTS. Process A holds fd 8 pointing to an open file description for secret.txt and fd 3 on a Unix domain socket. Step 1: Process A calls sendmsg on fd 3 with SCM_RIGHTS for fd 8. Step 2: the kernel queues a reference to the open file description rather than the raw integer 8. Step 3: Process B calls recvmsg on fd 4, and the kernel allocates a free descriptor fd 9 in Process B pointing to the exact same kernel open file description, raising its reference count to 2.">
+<style>
+.ink{fill:#222} .muted{fill:#666} .accent{fill:#0645ad}
+.paper{fill:#fff} .band{fill:#f7f7f7} .band-hi{fill:#f2f6fc}
+.panel{fill:#f6f6f6;stroke:#ccc;stroke-width:1.3}
+.panel-hi{fill:#f2f6fc;stroke:#0645ad;stroke-width:1.5}
+.card{fill:#fff;stroke:#bbb;stroke-width:1.3}
+.card-hi{fill:#fff;stroke:#0645ad;stroke-width:1.8}
+.card-dash{fill:#fff;stroke:#999;stroke-width:1.2;stroke-dasharray:5 4}
+.box-hi{fill:#dce8fb;stroke:#0645ad;stroke-width:1.4}
+.pill-hi{fill:#0645ad} .pill-sub{fill:#eee;stroke:#bbb;stroke-width:1.1}
+.line{fill:none;stroke:#666;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.line-hi{fill:none;stroke:#0645ad;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.line-dash{fill:none;stroke:#0645ad;stroke-width:1.6;stroke-dasharray:5 4;stroke-linecap:round}
+.wall{fill:none;stroke:#999;stroke-width:1.3;stroke-dasharray:6 4}
+.arrow{fill:#666} .arrow-hi{fill:#0645ad}
+text{font-family:"Libre Franklin",-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:14px}
+.title{font-size:19.5px;font-weight:600}
+.subtitle{font-size:13.5px}
+.sec{font-size:12px;font-weight:600;letter-spacing:0.05em}
+.hdr{font-size:14.5px;font-weight:600}
+.node-t{font-size:13.5px;font-weight:600}
+.node-s{font-size:12px}
+.mono{font-family:"JetBrains Mono",Menlo,Consolas,monospace;font-size:11.8px}
+.step-num{font-family:"JetBrains Mono",Menlo,Consolas,monospace;font-size:11.5px;font-weight:700;fill:#fff}
+@media (prefers-color-scheme: dark){
+  .ink{fill:#ddd} .muted{fill:#aaa} .accent{fill:#8ab4f8}
+  .paper{fill:#111} .band{fill:#181818} .band-hi{fill:#151d2b}
+  .panel{fill:#1a1a1a;stroke:#444}
+  .panel-hi{fill:#151d2b;stroke:#8ab4f8}
+  .card{fill:#161616;stroke:#555} .card-hi{fill:#161616;stroke:#8ab4f8}
+  .card-dash{fill:#161616;stroke:#666}
+  .box-hi{fill:#1a2b49;stroke:#8ab4f8}
+  .pill-hi{fill:#8ab4f8} .pill-sub{fill:#222;stroke:#555}
+  .line{stroke:#aaa} .line-hi{stroke:#8ab4f8} .line-dash{stroke:#8ab4f8}
+  .wall{stroke:#555}
+  .arrow{fill:#aaa} .arrow-hi{fill:#8ab4f8}
+  .step-num{fill:#111}
+}
+</style>
+<rect class="paper" x="0" y="0" width="860" height="444"/>
+<text class="ink title" x="20" y="32">Passing an open file descriptor with SCM_RIGHTS</text>
+<text class="muted subtitle" x="20" y="54">The kernel does not send a raw integer or copy file bytes; it wires a new descriptor in Process B to the same open file.</text>
+<rect class="panel" x="20" y="72" width="820" height="148" rx="8"/>
+<text class="muted sec" x="36" y="92">USERSPACE</text>
+<rect class="card" x="36" y="102" width="332" height="104" rx="6"/>
+<text class="ink hdr" x="52" y="124">Process A (sender)</text>
+<text class="muted node-s" x="206" y="124">privileged helper</text>
+<text class="muted mono" x="52" y="148">sendmsg(fd 3, SCM_RIGHTS [8])</text>
+<rect class="box-hi" x="52" y="164" width="144" height="28" rx="4"/>
+<text class="accent mono" x="124" y="182" text-anchor="middle">fd 8 -&gt; secret.txt</text>
+<rect class="pill-sub" x="208" y="164" width="144" height="28" rx="4"/>
+<text class="ink mono" x="280" y="182" text-anchor="middle">fd 3 -&gt; AF_UNIX</text>
+<rect class="card-hi" x="492" y="102" width="332" height="104" rx="6"/>
+<text class="ink hdr" x="508" y="124">Process B (receiver)</text>
+<text class="muted node-s" x="676" y="124">unprivileged worker</text>
+<text class="accent mono" x="508" y="148">recvmsg(fd 4) -&gt; new fd 9</text>
+<rect class="pill-sub" x="508" y="164" width="144" height="28" rx="4"/>
+<text class="ink mono" x="580" y="182" text-anchor="middle">fd 4 -&gt; AF_UNIX</text>
+<rect class="box-hi" x="664" y="164" width="144" height="28" rx="4"/>
+<text class="accent mono" x="736" y="182" text-anchor="middle">fd 9 -&gt; secret.txt</text>
+<rect class="band-hi" x="20" y="240" width="820" height="186" rx="8" stroke="#0645ad" stroke-width="1.4"/>
+<text class="accent sec" x="36" y="262">KERNEL</text>
+<rect class="card" x="228" y="260" width="404" height="52" rx="6"/>
+<text class="ink node-t" x="430" y="282" text-anchor="middle">AF_UNIX ancillary message (SCM_RIGHTS)</text>
+<text class="muted node-s" x="430" y="300" text-anchor="middle">Queues a kernel file reference, not the integer 8</text>
+<rect class="box-hi" x="228" y="354" width="404" height="54" rx="6"/>
+<text class="accent node-t" x="430" y="376" text-anchor="middle">Open file description (secret.txt)</text>
+<text class="ink node-s" x="430" y="395" text-anchor="middle">Shared file offset, status flags, and kernel inode · refcount = 2</text>
+<line class="line-hi" x1="280" y1="192" x2="280" y2="258"/>
+<polygon class="arrow-hi" points="275,252 285,252 280,260"/>
+<circle class="pill-hi" cx="280" cy="228" r="10.5"/><text class="step-num" x="280" y="232" text-anchor="middle">1</text>
+<text class="muted node-s" x="296" y="232">sendmsg()</text>
+<line class="line-dash" x1="430" y1="312" x2="430" y2="352"/>
+<polygon class="arrow-hi" points="425,346 435,346 430,354"/>
+<circle class="pill-hi" cx="430" cy="330" r="10.5"/><text class="step-num" x="430" y="334" text-anchor="middle">2</text>
+<text class="muted node-s" x="448" y="334">resolve &amp; ref</text>
+<line class="line-hi" x1="580" y1="260" x2="580" y2="194"/>
+<polygon class="arrow-hi" points="575,200 585,200 580,192"/>
+<circle class="pill-hi" cx="580" cy="228" r="10.5"/><text class="step-num" x="580" y="232" text-anchor="middle">3</text>
+<text class="muted node-s" x="596" y="232">recvmsg()</text>
+<path class="line" d="M 124 192 L 124 381 L 226 381"/>
+<polygon class="arrow" points="220,376 220,386 228,381"/>
+<text class="muted node-s" x="114" y="316" text-anchor="end">existing ref</text>
+<path class="line-hi" d="M 736 192 L 736 381 L 634 381"/>
+<polygon class="arrow-hi" points="640,376 640,386 632,381"/>
+<text class="accent node-s" x="726" y="312" text-anchor="end">new ref</text>
+<text class="muted node-s" x="726" y="328" text-anchor="end">same open file</text>
+</svg>
