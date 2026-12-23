@@ -54,7 +54,7 @@ As Linux's [unix(7)](https://man7.org/linux/man-pages/man7/unix.7.html) manual d
 
 | Address form | How it is named | Visible on disk | Cleanup on exit | Namespace scope |
 | --- | --- | --- | --- | --- |
-| Pathname | Null-terminated path such as `/tmp/app.sock` | Yes, inode type `s` (`srw-rw----`), size 0 | Manual (`unlink()`); stays behind after a crash | Mount namespace |
+| Pathname | Null-terminated path such as `/tmp/app.sock` | Yes, {{< term inode >}} type `s` (`srw-rw----`), size 0 | Manual (`unlink()`); stays behind after a crash | Mount namespace |
 | Unnamed | Created in pairs via [socketpair(2)](https://man7.org/linux/man-pages/man2/socketpair.2.html) | No | Automatic when all FDs close | Inherited across `fork()` or passed via `SCM_RIGHTS` |
 | Abstract (Linux only) | `sun_path[0]` is a NUL byte (`\0name`) | No | Automatic when all references close | Network namespace |
 

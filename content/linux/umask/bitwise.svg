@@ -1,0 +1,241 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 546" width="860" height="546" role="img" aria-label="Bitwise permission tables for two examples. Case 1: mode 0666 with umask 0022 clears group write and other write to produce 0644. Case 2: mode 0666 with umask 0011 targets group execute and other execute, which are already 0, leaving 0666 rather than 0655.">
+<style>
+.ink{fill:#222} .muted{fill:#666} .accent{fill:#0645ad}
+.paper{fill:#fff} .band{fill:#f7f7f7} .band-hi{fill:#f2f6fc}
+.panel{fill:#f6f6f6;stroke:#ccc;stroke-width:1.3}
+.card{fill:#fff;stroke:#bbb;stroke-width:1.3}
+.card-hi{fill:#fff;stroke:#0645ad;stroke-width:1.8}
+.box-hi{fill:#f2f6fc;stroke:#0645ad;stroke-width:1.4}
+.bit{fill:#fff;stroke:#ccc;stroke-width:1.1}
+.bit-hi{fill:#e8f0fe;stroke:#0645ad;stroke-width:1.6}
+.pill-hi{fill:#0645ad} .pill-hi-txt{fill:#fff;font-weight:600}
+.pill-sub{fill:#eee;stroke:#bbb;stroke-width:1.1}
+.line{fill:none;stroke:#555;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.line-hi{fill:none;stroke:#0645ad;stroke-width:2.0;stroke-linecap:round;stroke-linejoin:round}
+.dash{fill:none;stroke:#888;stroke-width:1.4;stroke-dasharray:5 4;stroke-linecap:round}
+.rule{stroke:#e0e0e0;stroke-width:1}
+.arrow{fill:#555} .arrow-hi{fill:#0645ad}
+text{font-family:"Libre Franklin",-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:14px}
+.title{font-size:19px;font-weight:600}
+.subtitle{font-size:13.5px}
+.sec{font-size:11.5px;font-weight:600;letter-spacing:0.05em}
+.node-t{font-size:13.5px;font-weight:600}
+.node-s{font-size:12px}
+.mono{font-family:"JetBrains Mono",Menlo,Consolas,monospace;font-size:12.5px}
+.mono-b{font-family:"JetBrains Mono",Menlo,Consolas,monospace;font-size:12.5px;font-weight:600}
+.mono-sm{font-family:"JetBrains Mono",Menlo,Consolas,monospace;font-size:11.5px}
+.step-num{font-family:"JetBrains Mono",Menlo,Consolas,monospace;font-size:11.5px;font-weight:700;fill:#fff}
+@media (prefers-color-scheme: dark){
+  .ink{fill:#ddd} .muted{fill:#aaa} .accent{fill:#8ab4f8}
+  .paper{fill:#111} .band{fill:#181818} .band-hi{fill:#151d2b}
+  .panel{fill:#1a1a1a;stroke:#444}
+  .card{fill:#161616;stroke:#555} .card-hi{fill:#161616;stroke:#8ab4f8}
+  .box-hi{fill:#151d2b;stroke:#8ab4f8}
+  .bit{fill:#161616;stroke:#444}
+  .bit-hi{fill:#1a2b49;stroke:#8ab4f8}
+  .pill-hi{fill:#8ab4f8} .pill-hi-txt{fill:#111}
+  .pill-sub{fill:#222;stroke:#555}
+  .line{stroke:#aaa} .line-hi{stroke:#8ab4f8}
+  .dash{stroke:#777} .rule{stroke:#2c2c2c}
+  .arrow{fill:#aaa} .arrow-hi{fill:#8ab4f8}
+  .step-num{fill:#111}
+}
+</style>
+<rect class="paper" x="0" y="0" width="860" height="546"/>
+<text class="ink title" x="20" y="32">Bitwise AND-NOT: why umask is not octal subtraction</text>
+<text class="muted subtitle" x="20" y="54">Each permission bit is evaluated independently with mode &amp; ~umask. Highlighted columns show bits masked by umask.</text>
+<rect class="panel" x="20" y="74" width="820" height="218" rx="8"/>
+<text class="ink node-t" x="36" y="100">Case 1: Regular file (0666) with default umask 0022 -&gt; 0644 (rw-r--r--)</text>
+<text class="muted node-s" x="278.0" y="122" text-anchor="middle">owner (u)</text>
+<text class="muted node-s" x="422.0" y="122" text-anchor="middle">group (g)</text>
+<text class="muted node-s" x="566.0" y="122" text-anchor="middle">others (o)</text>
+<text class="muted mono-sm" x="236.0" y="138" text-anchor="middle">r</text>
+<text class="muted mono-sm" x="278.0" y="138" text-anchor="middle">w</text>
+<text class="muted mono-sm" x="320.0" y="138" text-anchor="middle">x</text>
+<text class="muted mono-sm" x="380.0" y="138" text-anchor="middle">r</text>
+<text class="accent mono-b" x="422.0" y="138" text-anchor="middle">w</text>
+<text class="muted mono-sm" x="464.0" y="138" text-anchor="middle">x</text>
+<text class="muted mono-sm" x="524.0" y="138" text-anchor="middle">r</text>
+<text class="accent mono-b" x="566.0" y="138" text-anchor="middle">w</text>
+<text class="muted mono-sm" x="608.0" y="138" text-anchor="middle">x</text>
+<text class="muted node-s" x="648" y="138">octal / symbolic</text>
+<text class="ink node-s" x="36" y="164">requested mode</text>
+<rect class="bit" x="216" y="146" width="40" height="26" rx="3"/>
+<text class="ink mono" x="236.0" y="163" text-anchor="middle">1</text>
+<rect class="bit" x="258" y="146" width="40" height="26" rx="3"/>
+<text class="ink mono" x="278.0" y="163" text-anchor="middle">1</text>
+<rect class="bit" x="300" y="146" width="40" height="26" rx="3"/>
+<text class="ink mono" x="320.0" y="163" text-anchor="middle">0</text>
+<rect class="bit" x="360" y="146" width="40" height="26" rx="3"/>
+<text class="ink mono" x="380.0" y="163" text-anchor="middle">1</text>
+<rect class="bit" x="402" y="146" width="40" height="26" rx="3"/>
+<text class="ink mono" x="422.0" y="163" text-anchor="middle">1</text>
+<rect class="bit" x="444" y="146" width="40" height="26" rx="3"/>
+<text class="ink mono" x="464.0" y="163" text-anchor="middle">0</text>
+<rect class="bit" x="504" y="146" width="40" height="26" rx="3"/>
+<text class="ink mono" x="524.0" y="163" text-anchor="middle">1</text>
+<rect class="bit" x="546" y="146" width="40" height="26" rx="3"/>
+<text class="ink mono" x="566.0" y="163" text-anchor="middle">1</text>
+<rect class="bit" x="588" y="146" width="40" height="26" rx="3"/>
+<text class="ink mono" x="608.0" y="163" text-anchor="middle">0</text>
+<text class="muted mono" x="648" y="163">0666</text>
+<text class="ink node-s" x="36" y="192">umask (blocks 1s)</text>
+<rect class="bit" x="216" y="174" width="40" height="26" rx="3"/>
+<text class="ink mono" x="236.0" y="191" text-anchor="middle">0</text>
+<rect class="bit" x="258" y="174" width="40" height="26" rx="3"/>
+<text class="ink mono" x="278.0" y="191" text-anchor="middle">0</text>
+<rect class="bit" x="300" y="174" width="40" height="26" rx="3"/>
+<text class="ink mono" x="320.0" y="191" text-anchor="middle">0</text>
+<rect class="bit" x="360" y="174" width="40" height="26" rx="3"/>
+<text class="ink mono" x="380.0" y="191" text-anchor="middle">0</text>
+<rect class="bit-hi" x="402" y="174" width="40" height="26" rx="3"/>
+<text class="accent mono-b" x="422.0" y="191" text-anchor="middle">1</text>
+<rect class="bit" x="444" y="174" width="40" height="26" rx="3"/>
+<text class="ink mono" x="464.0" y="191" text-anchor="middle">0</text>
+<rect class="bit" x="504" y="174" width="40" height="26" rx="3"/>
+<text class="ink mono" x="524.0" y="191" text-anchor="middle">0</text>
+<rect class="bit-hi" x="546" y="174" width="40" height="26" rx="3"/>
+<text class="accent mono-b" x="566.0" y="191" text-anchor="middle">1</text>
+<rect class="bit" x="588" y="174" width="40" height="26" rx="3"/>
+<text class="ink mono" x="608.0" y="191" text-anchor="middle">0</text>
+<text class="muted mono" x="648" y="191">0022</text>
+<text class="ink node-s" x="36" y="220">~umask (allowed)</text>
+<rect class="bit" x="216" y="202" width="40" height="26" rx="3"/>
+<text class="ink mono" x="236.0" y="219" text-anchor="middle">1</text>
+<rect class="bit" x="258" y="202" width="40" height="26" rx="3"/>
+<text class="ink mono" x="278.0" y="219" text-anchor="middle">1</text>
+<rect class="bit" x="300" y="202" width="40" height="26" rx="3"/>
+<text class="ink mono" x="320.0" y="219" text-anchor="middle">1</text>
+<rect class="bit" x="360" y="202" width="40" height="26" rx="3"/>
+<text class="ink mono" x="380.0" y="219" text-anchor="middle">1</text>
+<rect class="bit-hi" x="402" y="202" width="40" height="26" rx="3"/>
+<text class="accent mono-b" x="422.0" y="219" text-anchor="middle">0</text>
+<rect class="bit" x="444" y="202" width="40" height="26" rx="3"/>
+<text class="ink mono" x="464.0" y="219" text-anchor="middle">1</text>
+<rect class="bit" x="504" y="202" width="40" height="26" rx="3"/>
+<text class="ink mono" x="524.0" y="219" text-anchor="middle">1</text>
+<rect class="bit-hi" x="546" y="202" width="40" height="26" rx="3"/>
+<text class="accent mono-b" x="566.0" y="219" text-anchor="middle">0</text>
+<rect class="bit" x="588" y="202" width="40" height="26" rx="3"/>
+<text class="ink mono" x="608.0" y="219" text-anchor="middle">1</text>
+<text class="muted mono" x="648" y="219">0755</text>
+<line class="rule" x1="36" y1="232" x2="824" y2="232"/>
+<text class="ink node-t" x="36" y="253">final = mode &amp; ~umask</text>
+<rect class="card" x="216" y="235" width="40" height="26" rx="3"/>
+<text class="ink mono-b" x="236.0" y="252" text-anchor="middle">1</text>
+<rect class="card" x="258" y="235" width="40" height="26" rx="3"/>
+<text class="ink mono-b" x="278.0" y="252" text-anchor="middle">1</text>
+<rect class="card" x="300" y="235" width="40" height="26" rx="3"/>
+<text class="ink mono-b" x="320.0" y="252" text-anchor="middle">0</text>
+<rect class="card" x="360" y="235" width="40" height="26" rx="3"/>
+<text class="ink mono-b" x="380.0" y="252" text-anchor="middle">1</text>
+<rect class="bit-hi" x="402" y="235" width="40" height="26" rx="3"/>
+<text class="accent mono-b" x="422.0" y="252" text-anchor="middle">0</text>
+<rect class="card" x="444" y="235" width="40" height="26" rx="3"/>
+<text class="ink mono-b" x="464.0" y="252" text-anchor="middle">0</text>
+<rect class="card" x="504" y="235" width="40" height="26" rx="3"/>
+<text class="ink mono-b" x="524.0" y="252" text-anchor="middle">1</text>
+<rect class="bit-hi" x="546" y="235" width="40" height="26" rx="3"/>
+<text class="accent mono-b" x="566.0" y="252" text-anchor="middle">0</text>
+<rect class="card" x="588" y="235" width="40" height="26" rx="3"/>
+<text class="ink mono-b" x="608.0" y="252" text-anchor="middle">0</text>
+<text class="accent mono-b" x="648" y="252">0644  rw-r--r--</text>
+<text class="muted node-s" x="36" y="280">Masked bits (g:w and o:w) were 1 in mode, so clearing them drops 6 to 4 in both group and others.</text>
+<rect class="panel" x="20" y="308" width="820" height="218" rx="8"/>
+<text class="ink node-t" x="36" y="334">Case 2: Regular file (0666) with umask 0011 -&gt; 0666 (not 0655)</text>
+<text class="muted node-s" x="278.0" y="356" text-anchor="middle">owner (u)</text>
+<text class="muted node-s" x="422.0" y="356" text-anchor="middle">group (g)</text>
+<text class="muted node-s" x="566.0" y="356" text-anchor="middle">others (o)</text>
+<text class="muted mono-sm" x="236.0" y="372" text-anchor="middle">r</text>
+<text class="muted mono-sm" x="278.0" y="372" text-anchor="middle">w</text>
+<text class="muted mono-sm" x="320.0" y="372" text-anchor="middle">x</text>
+<text class="muted mono-sm" x="380.0" y="372" text-anchor="middle">r</text>
+<text class="muted mono-sm" x="422.0" y="372" text-anchor="middle">w</text>
+<text class="accent mono-b" x="464.0" y="372" text-anchor="middle">x</text>
+<text class="muted mono-sm" x="524.0" y="372" text-anchor="middle">r</text>
+<text class="muted mono-sm" x="566.0" y="372" text-anchor="middle">w</text>
+<text class="accent mono-b" x="608.0" y="372" text-anchor="middle">x</text>
+<text class="muted node-s" x="648" y="372">octal / symbolic</text>
+<text class="ink node-s" x="36" y="398">requested mode</text>
+<rect class="bit" x="216" y="380" width="40" height="26" rx="3"/>
+<text class="ink mono" x="236.0" y="397" text-anchor="middle">1</text>
+<rect class="bit" x="258" y="380" width="40" height="26" rx="3"/>
+<text class="ink mono" x="278.0" y="397" text-anchor="middle">1</text>
+<rect class="bit" x="300" y="380" width="40" height="26" rx="3"/>
+<text class="ink mono" x="320.0" y="397" text-anchor="middle">0</text>
+<rect class="bit" x="360" y="380" width="40" height="26" rx="3"/>
+<text class="ink mono" x="380.0" y="397" text-anchor="middle">1</text>
+<rect class="bit" x="402" y="380" width="40" height="26" rx="3"/>
+<text class="ink mono" x="422.0" y="397" text-anchor="middle">1</text>
+<rect class="bit" x="444" y="380" width="40" height="26" rx="3"/>
+<text class="ink mono" x="464.0" y="397" text-anchor="middle">0</text>
+<rect class="bit" x="504" y="380" width="40" height="26" rx="3"/>
+<text class="ink mono" x="524.0" y="397" text-anchor="middle">1</text>
+<rect class="bit" x="546" y="380" width="40" height="26" rx="3"/>
+<text class="ink mono" x="566.0" y="397" text-anchor="middle">1</text>
+<rect class="bit" x="588" y="380" width="40" height="26" rx="3"/>
+<text class="ink mono" x="608.0" y="397" text-anchor="middle">0</text>
+<text class="muted mono" x="648" y="397">0666</text>
+<text class="ink node-s" x="36" y="426">umask (blocks 1s)</text>
+<rect class="bit" x="216" y="408" width="40" height="26" rx="3"/>
+<text class="ink mono" x="236.0" y="425" text-anchor="middle">0</text>
+<rect class="bit" x="258" y="408" width="40" height="26" rx="3"/>
+<text class="ink mono" x="278.0" y="425" text-anchor="middle">0</text>
+<rect class="bit" x="300" y="408" width="40" height="26" rx="3"/>
+<text class="ink mono" x="320.0" y="425" text-anchor="middle">0</text>
+<rect class="bit" x="360" y="408" width="40" height="26" rx="3"/>
+<text class="ink mono" x="380.0" y="425" text-anchor="middle">0</text>
+<rect class="bit" x="402" y="408" width="40" height="26" rx="3"/>
+<text class="ink mono" x="422.0" y="425" text-anchor="middle">0</text>
+<rect class="bit-hi" x="444" y="408" width="40" height="26" rx="3"/>
+<text class="accent mono-b" x="464.0" y="425" text-anchor="middle">1</text>
+<rect class="bit" x="504" y="408" width="40" height="26" rx="3"/>
+<text class="ink mono" x="524.0" y="425" text-anchor="middle">0</text>
+<rect class="bit" x="546" y="408" width="40" height="26" rx="3"/>
+<text class="ink mono" x="566.0" y="425" text-anchor="middle">0</text>
+<rect class="bit-hi" x="588" y="408" width="40" height="26" rx="3"/>
+<text class="accent mono-b" x="608.0" y="425" text-anchor="middle">1</text>
+<text class="muted mono" x="648" y="425">0011</text>
+<text class="ink node-s" x="36" y="454">~umask (allowed)</text>
+<rect class="bit" x="216" y="436" width="40" height="26" rx="3"/>
+<text class="ink mono" x="236.0" y="453" text-anchor="middle">1</text>
+<rect class="bit" x="258" y="436" width="40" height="26" rx="3"/>
+<text class="ink mono" x="278.0" y="453" text-anchor="middle">1</text>
+<rect class="bit" x="300" y="436" width="40" height="26" rx="3"/>
+<text class="ink mono" x="320.0" y="453" text-anchor="middle">1</text>
+<rect class="bit" x="360" y="436" width="40" height="26" rx="3"/>
+<text class="ink mono" x="380.0" y="453" text-anchor="middle">1</text>
+<rect class="bit" x="402" y="436" width="40" height="26" rx="3"/>
+<text class="ink mono" x="422.0" y="453" text-anchor="middle">1</text>
+<rect class="bit-hi" x="444" y="436" width="40" height="26" rx="3"/>
+<text class="accent mono-b" x="464.0" y="453" text-anchor="middle">0</text>
+<rect class="bit" x="504" y="436" width="40" height="26" rx="3"/>
+<text class="ink mono" x="524.0" y="453" text-anchor="middle">1</text>
+<rect class="bit" x="546" y="436" width="40" height="26" rx="3"/>
+<text class="ink mono" x="566.0" y="453" text-anchor="middle">1</text>
+<rect class="bit-hi" x="588" y="436" width="40" height="26" rx="3"/>
+<text class="accent mono-b" x="608.0" y="453" text-anchor="middle">0</text>
+<text class="muted mono" x="648" y="453">0766</text>
+<line class="rule" x1="36" y1="466" x2="824" y2="466"/>
+<text class="ink node-t" x="36" y="487">final = mode &amp; ~umask</text>
+<rect class="card" x="216" y="469" width="40" height="26" rx="3"/>
+<text class="ink mono-b" x="236.0" y="486" text-anchor="middle">1</text>
+<rect class="card" x="258" y="469" width="40" height="26" rx="3"/>
+<text class="ink mono-b" x="278.0" y="486" text-anchor="middle">1</text>
+<rect class="card" x="300" y="469" width="40" height="26" rx="3"/>
+<text class="ink mono-b" x="320.0" y="486" text-anchor="middle">0</text>
+<rect class="card" x="360" y="469" width="40" height="26" rx="3"/>
+<text class="ink mono-b" x="380.0" y="486" text-anchor="middle">1</text>
+<rect class="card" x="402" y="469" width="40" height="26" rx="3"/>
+<text class="ink mono-b" x="422.0" y="486" text-anchor="middle">1</text>
+<rect class="bit-hi" x="444" y="469" width="40" height="26" rx="3"/>
+<text class="accent mono-b" x="464.0" y="486" text-anchor="middle">0</text>
+<rect class="card" x="504" y="469" width="40" height="26" rx="3"/>
+<text class="ink mono-b" x="524.0" y="486" text-anchor="middle">1</text>
+<rect class="card" x="546" y="469" width="40" height="26" rx="3"/>
+<text class="ink mono-b" x="566.0" y="486" text-anchor="middle">1</text>
+<rect class="bit-hi" x="588" y="469" width="40" height="26" rx="3"/>
+<text class="accent mono-b" x="608.0" y="486" text-anchor="middle">0</text>
+<text class="accent mono-b" x="648" y="486">0666  rw-rw-rw-</text>
+<text class="muted node-s" x="36" y="514">Masked bits (g:x and o:x) were already 0 in mode, so clearing them changes nothing. Subtraction (666 - 011 = 655) is wrong.</text>
+</svg>

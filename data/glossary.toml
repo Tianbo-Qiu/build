@@ -589,3 +589,20 @@ def = 'A kernel communication endpoint, referenced by a process through a file d
 [file-descriptor]
 name = 'file descriptor'
 def = 'A small non-negative integer inside a process that indexes into the kernel table of open files, sockets, pipes, and devices held by that process.'
+
+[umask]
+name = 'umask'
+note = '/linux/umask'
+def = 'A per-process 9-bit file mode creation mask that tells the kernel which permission bits to strip off whenever the process creates a new file, directory, FIFO, or pathname socket (final = mode & ~umask).'
+
+[inode]
+name = 'inode'
+def = 'A filesystem metadata record describing one file, directory, or other filesystem object—storing its type, permissions, owner, group, size, timestamps, and block pointers, separate from its directory name.'
+
+[setgid]
+name = 'setgid'
+def = "A special Unix permission bit (02000). On an executable, it runs the process with the file's group ID; on a directory, new files and subdirectories created inside inherit the directory's group rather than the creator's primary group."
+
+[acl]
+name = 'POSIX ACL'
+def = 'Access Control List: fine-grained filesystem permissions extending the standard owner, group, and others bits to specific users or groups. On Linux, a default ACL on a directory overrides umask for new entries created inside it.'

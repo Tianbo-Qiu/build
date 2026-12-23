@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 404" width="860" height="404" role="img" aria-label="Diagram showing how umask 0022 filters three file creation requests: a data file requesting 0666 becomes 0644, a directory or binary requesting 0777 becomes 0755, and a secret key requesting 0600 stays 0600.">
+<style>
+.ink{fill:#222} .muted{fill:#666} .accent{fill:#0645ad}
+.paper{fill:#fff} .band{fill:#f7f7f7} .band-hi{fill:#f2f6fc}
+.panel{fill:#f6f6f6;stroke:#ccc;stroke-width:1.3}
+.card{fill:#fff;stroke:#bbb;stroke-width:1.3}
+.card-hi{fill:#fff;stroke:#0645ad;stroke-width:1.8}
+.box-hi{fill:#f2f6fc;stroke:#0645ad;stroke-width:1.4}
+.bit{fill:#fff;stroke:#ccc;stroke-width:1.1}
+.bit-hi{fill:#e8f0fe;stroke:#0645ad;stroke-width:1.6}
+.pill-hi{fill:#0645ad} .pill-hi-txt{fill:#fff;font-weight:600}
+.pill-sub{fill:#eee;stroke:#bbb;stroke-width:1.1}
+.line{fill:none;stroke:#555;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.line-hi{fill:none;stroke:#0645ad;stroke-width:2.0;stroke-linecap:round;stroke-linejoin:round}
+.dash{fill:none;stroke:#888;stroke-width:1.4;stroke-dasharray:5 4;stroke-linecap:round}
+.rule{stroke:#e0e0e0;stroke-width:1}
+.arrow{fill:#555} .arrow-hi{fill:#0645ad}
+text{font-family:"Libre Franklin",-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:14px}
+.title{font-size:19px;font-weight:600}
+.subtitle{font-size:13.5px}
+.sec{font-size:11.5px;font-weight:600;letter-spacing:0.05em}
+.node-t{font-size:13.5px;font-weight:600}
+.node-s{font-size:12px}
+.mono{font-family:"JetBrains Mono",Menlo,Consolas,monospace;font-size:12.5px}
+.mono-b{font-family:"JetBrains Mono",Menlo,Consolas,monospace;font-size:12.5px;font-weight:600}
+.mono-sm{font-family:"JetBrains Mono",Menlo,Consolas,monospace;font-size:11.5px}
+.step-num{font-family:"JetBrains Mono",Menlo,Consolas,monospace;font-size:11.5px;font-weight:700;fill:#fff}
+@media (prefers-color-scheme: dark){
+  .ink{fill:#ddd} .muted{fill:#aaa} .accent{fill:#8ab4f8}
+  .paper{fill:#111} .band{fill:#181818} .band-hi{fill:#151d2b}
+  .panel{fill:#1a1a1a;stroke:#444}
+  .card{fill:#161616;stroke:#555} .card-hi{fill:#161616;stroke:#8ab4f8}
+  .box-hi{fill:#151d2b;stroke:#8ab4f8}
+  .bit{fill:#161616;stroke:#444}
+  .bit-hi{fill:#1a2b49;stroke:#8ab4f8}
+  .pill-hi{fill:#8ab4f8} .pill-hi-txt{fill:#111}
+  .pill-sub{fill:#222;stroke:#555}
+  .line{stroke:#aaa} .line-hi{stroke:#8ab4f8}
+  .dash{stroke:#777} .rule{stroke:#2c2c2c}
+  .arrow{fill:#aaa} .arrow-hi{fill:#8ab4f8}
+  .step-num{fill:#111}
+}
+</style>
+<rect class="paper" x="0" y="0" width="860" height="404"/>
+<text class="ink title" x="20" y="32">How umask filters a new file's permissions at creation time</text>
+<text class="muted subtitle" x="20" y="54">The program picks the maximum mode for the object type; the kernel masks off bits set in the process's umask.</text>
+<rect class="panel" x="20" y="74" width="270" height="310" rx="8"/>
+<circle class="pill-hi" cx="40" cy="96" r="10"/><text class="step-num" x="40" y="100" text-anchor="middle">1</text>
+<text class="ink sec" x="58" y="100">PROGRAM REQUESTS MODE</text>
+<rect class="box-hi" x="322" y="74" width="236" height="310" rx="8"/>
+<circle class="pill-hi" cx="342" cy="96" r="10"/><text class="step-num" x="342" y="100" text-anchor="middle">2</text>
+<text class="accent sec" x="360" y="100">KERNEL APPLIES UMASK</text>
+<rect class="panel" x="590" y="74" width="250" height="310" rx="8"/>
+<circle class="pill-hi" cx="610" cy="96" r="10"/><text class="step-num" x="610" y="100" text-anchor="middle">3</text>
+<text class="ink sec" x="628" y="100">RESULT ON DISK</text>
+<rect class="card-hi" x="336" y="118" width="208" height="82" rx="6"/>
+<text class="accent mono-b" x="440.0" y="142" text-anchor="middle">umask = 0022</text>
+<text class="ink mono" x="440.0" y="164" text-anchor="middle">final = mode &amp; ~umask</text>
+<text class="muted node-s" x="440.0" y="186" text-anchor="middle">Blocks group write &amp; other write</text>
+<text class="muted node-s" x="440.0" y="224" text-anchor="middle">9-bit stencil (1 = blocked)</text>
+<rect class="bit" x="336.0" y="236" width="20" height="28" rx="3"/>
+<text class="muted mono-sm" x="346.0" y="254" text-anchor="middle">r</text>
+<text class="muted mono-sm" x="346.0" y="280" text-anchor="middle">0</text>
+<rect class="bit" x="357.0" y="236" width="20" height="28" rx="3"/>
+<text class="muted mono-sm" x="367.0" y="254" text-anchor="middle">w</text>
+<text class="muted mono-sm" x="367.0" y="280" text-anchor="middle">0</text>
+<rect class="bit" x="378.0" y="236" width="20" height="28" rx="3"/>
+<text class="muted mono-sm" x="388.0" y="254" text-anchor="middle">x</text>
+<text class="muted mono-sm" x="388.0" y="280" text-anchor="middle">0</text>
+<rect class="bit" x="409.0" y="236" width="20" height="28" rx="3"/>
+<text class="muted mono-sm" x="419.0" y="254" text-anchor="middle">r</text>
+<text class="muted mono-sm" x="419.0" y="280" text-anchor="middle">0</text>
+<rect class="bit-hi" x="430.0" y="236" width="20" height="28" rx="3"/>
+<text class="accent mono-b" x="440.0" y="254" text-anchor="middle">w</text>
+<text class="accent mono-b" x="440.0" y="280" text-anchor="middle">1</text>
+<rect class="bit" x="451.0" y="236" width="20" height="28" rx="3"/>
+<text class="muted mono-sm" x="461.0" y="254" text-anchor="middle">x</text>
+<text class="muted mono-sm" x="461.0" y="280" text-anchor="middle">0</text>
+<rect class="bit" x="482.0" y="236" width="20" height="28" rx="3"/>
+<text class="muted mono-sm" x="492.0" y="254" text-anchor="middle">r</text>
+<text class="muted mono-sm" x="492.0" y="280" text-anchor="middle">0</text>
+<rect class="bit-hi" x="503.0" y="236" width="20" height="28" rx="3"/>
+<text class="accent mono-b" x="513.0" y="254" text-anchor="middle">w</text>
+<text class="accent mono-b" x="513.0" y="280" text-anchor="middle">1</text>
+<rect class="bit" x="524.0" y="236" width="20" height="28" rx="3"/>
+<text class="muted mono-sm" x="534.0" y="254" text-anchor="middle">x</text>
+<text class="muted mono-sm" x="534.0" y="280" text-anchor="middle">0</text>
+<text class="muted node-s" x="367.0" y="298" text-anchor="middle">u (0)</text>
+<text class="accent node-s" x="440.0" y="298" text-anchor="middle">g (2)</text>
+<text class="accent node-s" x="513.0" y="298" text-anchor="middle">o (2)</text>
+<text class="muted node-s" x="440.0" y="340" text-anchor="middle">Only removes bits;</text>
+<text class="muted node-s" x="440.0" y="357" text-anchor="middle">never adds permissions.</text>
+<rect class="card" x="32" y="118" width="246" height="76" rx="6"/>
+<text class="ink node-t" x="44" y="144">Data file (touch, fopen)</text>
+<text class="muted mono" x="44" y="170">mode 0666  rw-rw-rw-</text>
+<rect class="card-hi" x="602" y="118" width="226" height="76" rx="6"/>
+<text class="accent mono-b" x="614" y="146">0644  rw-r--r--</text>
+<text class="muted node-s" x="614" y="170">g:w and o:w blocked</text>
+<line class="line" x1="290" y1="156.0" x2="318" y2="156.0"/>
+<polygon class="arrow" points="314,151.0 314,161.0 322,156.0"/>
+<line class="line-hi" x1="558" y1="156.0" x2="586" y2="156.0"/>
+<polygon class="arrow-hi" points="582,151.0 582,161.0 590,156.0"/>
+<rect class="card" x="32" y="206" width="246" height="76" rx="6"/>
+<text class="ink node-t" x="44" y="232">Directory / binary (mkdir, cc)</text>
+<text class="muted mono" x="44" y="258">mode 0777  rwxrwxrwx</text>
+<rect class="card-hi" x="602" y="206" width="226" height="76" rx="6"/>
+<text class="accent mono-b" x="614" y="234">0755  rwxr-xr-x</text>
+<text class="muted node-s" x="614" y="258">g:w and o:w blocked</text>
+<line class="line" x1="290" y1="244.0" x2="318" y2="244.0"/>
+<polygon class="arrow" points="314,239.0 314,249.0 322,244.0"/>
+<line class="line-hi" x1="558" y1="244.0" x2="586" y2="244.0"/>
+<polygon class="arrow-hi" points="582,239.0 582,249.0 590,244.0"/>
+<rect class="card" x="32" y="294" width="246" height="76" rx="6"/>
+<text class="ink node-t" x="44" y="320">Secret key (ssh-keygen)</text>
+<text class="muted mono" x="44" y="346">mode 0600  rw-------</text>
+<rect class="card" x="602" y="294" width="226" height="76" rx="6"/>
+<text class="ink mono-b" x="614" y="322">0600  rw-------</text>
+<text class="muted node-s" x="614" y="346">already private; unchanged</text>
+<line class="line" x1="290" y1="332.0" x2="318" y2="332.0"/>
+<polygon class="arrow" points="314,327.0 314,337.0 322,332.0"/>
+<line class="line" x1="558" y1="332.0" x2="586" y2="332.0"/>
+<polygon class="arrow" points="582,327.0 582,337.0 590,332.0"/>
+</svg>
