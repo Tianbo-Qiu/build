@@ -606,3 +606,13 @@ def = "A special Unix permission bit (02000). On an executable, it runs the proc
 [acl]
 name = 'POSIX ACL'
 def = 'Access Control List: fine-grained filesystem permissions extending the standard owner, group, and others bits to specific users or groups. On Linux, a default ACL on a directory overrides umask for new entries created inside it.'
+
+[peer-credentials]
+name = 'peer credentials'
+note = '/linux/peer-credentials'
+def = 'Kernel-verified process identity (PID, effective UID, and effective GID) attached to a Unix domain socket connection or message, letting local peers authenticate each other without passwords or tokens.'
+
+[pidfd]
+name = 'pidfd'
+note = '/linux/peer-credentials'
+def = 'A Linux process file descriptor referencing one specific kernel process instance rather than a recyclable numeric PID, preventing PID-reuse race conditions.'

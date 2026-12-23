@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 476" width="860" height="476" role="img" aria-label="Diagram of peer credential verification over a Unix domain socket. Step 1: client process psql (PID 4120, UID 1000 alice, GID 1000) calls connect() on the PostgreSQL socket without sending a password. Step 2: the Linux kernel copies the caller&#x27;s PID, effective UID, and effective GID from its own process credential table into the connected AF_UNIX socket state. Step 3: server process postgres (PID 812, UID 114) calls getsockopt(SO_PEERCRED), receives struct ucred {4120, 1000, 1000} from the kernel, and maps UID 1000 to role alice. A note on the right shows the mechanism is mutual: the client can also verify the server&#x27;s listen() credentials.">
+<style>
+.ink{fill:#222} .muted{fill:#666} .accent{fill:#0645ad}
+.paper{fill:#fff} .band{fill:#f7f7f7} .band-hi{fill:#f2f6fc}
+.panel{fill:#f6f6f6;stroke:#ccc;stroke-width:1.3}
+.panel-hi{fill:#f2f6fc;stroke:#0645ad;stroke-width:1.5}
+.card{fill:#fff;stroke:#bbb;stroke-width:1.3}
+.card-hi{fill:#fff;stroke:#0645ad;stroke-width:1.8}
+.card-dash{fill:#fff;stroke:#999;stroke-width:1.2;stroke-dasharray:5 4}
+.box-hi{fill:#dce8fb;stroke:#0645ad;stroke-width:1.4}
+.pill-hi{fill:#0645ad} .pill-sub{fill:#eee;stroke:#bbb;stroke-width:1.1}
+.line{fill:none;stroke:#666;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.line-hi{fill:none;stroke:#0645ad;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.line-dash{fill:none;stroke:#0645ad;stroke-width:1.6;stroke-dasharray:5 4;stroke-linecap:round}
+.wall{fill:none;stroke:#999;stroke-width:1.3;stroke-dasharray:6 4}
+.arrow{fill:#666} .arrow-hi{fill:#0645ad}
+text{font-family:"Libre Franklin",-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:14px}
+.title{font-size:19.5px;font-weight:600}
+.subtitle{font-size:13.5px}
+.sec{font-size:12px;font-weight:600;letter-spacing:0.05em}
+.hdr{font-size:14.5px;font-weight:600}
+.node-t{font-size:13.5px;font-weight:600}
+.node-s{font-size:12px}
+.mono{font-family:"JetBrains Mono",Menlo,Consolas,monospace;font-size:11.6px}
+.step-num{font-family:"JetBrains Mono",Menlo,Consolas,monospace;font-size:11.5px;font-weight:700;fill:#fff}
+@media (prefers-color-scheme: dark){
+  .ink{fill:#ddd} .muted{fill:#aaa} .accent{fill:#8ab4f8}
+  .paper{fill:#111} .band{fill:#181818} .band-hi{fill:#151d2b}
+  .panel{fill:#1a1a1a;stroke:#444}
+  .panel-hi{fill:#151d2b;stroke:#8ab4f8}
+  .card{fill:#161616;stroke:#555} .card-hi{fill:#161616;stroke:#8ab4f8}
+  .card-dash{fill:#161616;stroke:#666}
+  .box-hi{fill:#1a2b49;stroke:#8ab4f8}
+  .pill-hi{fill:#8ab4f8} .pill-sub{fill:#222;stroke:#555}
+  .line{stroke:#aaa} .line-hi{stroke:#8ab4f8} .line-dash{stroke:#8ab4f8}
+  .wall{stroke:#555}
+  .arrow{fill:#aaa} .arrow-hi{fill:#8ab4f8}
+  .step-num{fill:#111}
+}
+</style>
+<rect class="paper" x="0" y="0" width="860" height="476"/>
+<text class="ink title" x="20" y="32">Peer credentials: the kernel vouches for the caller</text>
+<text class="muted subtitle" x="20" y="54">No password or token crosses the socket; the server reads the identity the kernel stamped at connect().</text>
+<rect class="band" x="20" y="72" width="820" height="148" rx="8"/>
+<text class="muted sec" x="36" y="92">USERSPACE (SEPARATE PROCESSES)</text>
+<rect class="card" x="36" y="106" width="246" height="98" rx="6"/>
+<text class="ink hdr" x="52" y="128">Client process (psql)</text>
+<text class="muted mono" x="52" y="149">PID 4120 · UID 1000 (alice)</text>
+<text class="muted mono" x="52" y="167">GID 1000 · sends no password</text>
+<text class="accent mono" x="52" y="191">connect("/run/postgresql/...")</text>
+<rect class="card-hi" x="536" y="106" width="288" height="98" rx="6"/>
+<text class="ink hdr" x="552" y="128">Server daemon (postgres)</text>
+<text class="muted mono" x="552" y="149">PID 812 · UID 114 (postgres)</text>
+<text class="accent mono" x="552" y="170">getsockopt(fd, SO_PEERCRED)</text>
+<text class="ink node-s" x="552" y="191">Maps UID 1000 → role "alice"</text>
+<rect class="card-dash" x="304" y="124" width="210" height="58" rx="6"/>
+<text class="ink node-s" x="409" y="147" text-anchor="middle">Application payload</text>
+<text class="muted node-s" x="409" y="167" text-anchor="middle">Carries SQL only, no secret</text>
+<line class="wall" x1="20" y1="248" x2="840" y2="248"/>
+<rect class="paper" x="309" y="238" width="200" height="20"/>
+<text class="muted sec" x="409" y="252" text-anchor="middle">SYSTEM CALL BOUNDARY</text>
+<rect class="panel-hi" x="20" y="276" width="820" height="180" rx="8"/>
+<text class="accent sec" x="358" y="298" text-anchor="middle">LINUX KERNEL (SHARED TRUSTED AUTHORITY)</text>
+<rect class="card" x="36" y="314" width="234" height="124" rx="6"/>
+<text class="ink node-t" x="52" y="336">Process credential table</text>
+<text class="muted node-s" x="52" y="356">Kernel-owned struct cred:</text>
+<text class="mono ink" x="52" y="379">pid  = 4120</text>
+<text class="mono ink" x="52" y="398">euid = 1000</text>
+<text class="mono ink" x="52" y="417">egid = 1000</text>
+<rect class="box-hi" x="328" y="314" width="286" height="124" rx="6"/>
+<text class="accent node-t" x="344" y="336">Connected AF_UNIX socket</text>
+<text class="muted node-s" x="344" y="356">Snapshot saved at connect():</text>
+<text class="accent mono" x="344" y="379">sk_peer_pid  = 4120</text>
+<text class="accent mono" x="344" y="398">sk_peer_cred = {1000, 1000}</text>
+<text class="muted node-s" x="344" y="422">Unforgeable by unprivileged client</text>
+<rect class="card" x="636" y="314" width="188" height="124" rx="6"/>
+<text class="ink node-t" x="650" y="336">Works both ways</text>
+<text class="muted node-s" x="650" y="358">Client can also query</text>
+<text class="muted node-s" x="650" y="375">SO_PEERCRED to verify</text>
+<text class="muted node-s" x="650" y="392">who called listen()</text>
+<text class="mono muted" x="650" y="418">(pid=812, uid=114)</text>
+<path class="line-hi" d="M 153 204 L 153 308"/>
+<polygon class="arrow-hi" points="148,306 158,306 153,314"/>
+<rect class="paper" x="112" y="234" width="128" height="28" rx="4"/>
+<path class="line-hi" d="M 153 234 L 153 262"/>
+<circle class="pill-hi" cx="132" cy="248" r="10.5"/><text class="step-num" x="132" y="252" text-anchor="middle">1</text>
+<text class="accent mono" x="164" y="252">connect()</text>
+<path class="line-hi" d="M 270 376 L 322 376"/>
+<polygon class="arrow-hi" points="320,371 320,381 328,376"/>
+<circle class="pill-hi" cx="299" cy="353" r="10.5"/><text class="step-num" x="299" y="357" text-anchor="middle">2</text>
+<path class="line-hi" d="M 564 314 L 564 210"/>
+<polygon class="arrow-hi" points="559,212 569,212 564,204"/>
+<rect class="paper" x="550" y="234" width="160" height="28" rx="4"/>
+<path class="line-hi" d="M 564 234 L 564 262"/>
+<circle class="pill-hi" cx="586" cy="248" r="10.5"/><text class="step-num" x="586" y="252" text-anchor="middle">3</text>
+<text class="accent mono" x="604" y="252">struct ucred</text>
+</svg>

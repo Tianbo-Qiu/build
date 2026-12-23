@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 480" width="860" height="480" role="img" aria-label="Two-panel comparison of raw PID lookup versus SO_PEERPIDFD. Top panel (unsafe TOCTOU race): Step 1, untrusted client PID 4120 connects, sends a request, exits, and is reaped; Step 2, the kernel recycles PID 4120 to an unrelated privileged process; Step 3, the server reads /proc/4120/cgroup using the raw integer from SO_PEERCRED and inspects the wrong process. Bottom panel (race-free with SO_PEERPIDFD on Linux 6.5+): Step 1, the socket holds a kernel reference to the caller&#x27;s struct pid instance A; Step 2, getsockopt(SO_PEERPIDFD) returns a file descriptor pinned to instance A; Step 3, even if PID 4120 is recycled, PIDFD_GET_INFO or poll() on the pidfd reports instance A&#x27;s state and never switches to the new process.">
+<style>
+.ink{fill:#222} .muted{fill:#666} .accent{fill:#0645ad}
+.paper{fill:#fff} .band{fill:#f7f7f7} .band-hi{fill:#f2f6fc}
+.panel{fill:#f6f6f6;stroke:#ccc;stroke-width:1.3}
+.panel-hi{fill:#f2f6fc;stroke:#0645ad;stroke-width:1.5}
+.card{fill:#fff;stroke:#bbb;stroke-width:1.3}
+.card-hi{fill:#fff;stroke:#0645ad;stroke-width:1.8}
+.card-dash{fill:#fff;stroke:#999;stroke-width:1.2;stroke-dasharray:5 4}
+.box-hi{fill:#dce8fb;stroke:#0645ad;stroke-width:1.4}
+.pill-hi{fill:#0645ad} .pill-sub{fill:#eee;stroke:#bbb;stroke-width:1.1}
+.line{fill:none;stroke:#666;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.line-hi{fill:none;stroke:#0645ad;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.line-dash{fill:none;stroke:#0645ad;stroke-width:1.6;stroke-dasharray:5 4;stroke-linecap:round}
+.wall{fill:none;stroke:#999;stroke-width:1.3;stroke-dasharray:6 4}
+.arrow{fill:#666} .arrow-hi{fill:#0645ad}
+text{font-family:"Libre Franklin",-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:14px}
+.title{font-size:19.5px;font-weight:600}
+.subtitle{font-size:13.5px}
+.sec{font-size:12px;font-weight:600;letter-spacing:0.05em}
+.hdr{font-size:14.5px;font-weight:600}
+.node-t{font-size:13.5px;font-weight:600}
+.node-s{font-size:12px}
+.mono{font-family:"JetBrains Mono",Menlo,Consolas,monospace;font-size:11.6px}
+.step-num{font-family:"JetBrains Mono",Menlo,Consolas,monospace;font-size:11.5px;font-weight:700;fill:#fff}
+@media (prefers-color-scheme: dark){
+  .ink{fill:#ddd} .muted{fill:#aaa} .accent{fill:#8ab4f8}
+  .paper{fill:#111} .band{fill:#181818} .band-hi{fill:#151d2b}
+  .panel{fill:#1a1a1a;stroke:#444}
+  .panel-hi{fill:#151d2b;stroke:#8ab4f8}
+  .card{fill:#161616;stroke:#555} .card-hi{fill:#161616;stroke:#8ab4f8}
+  .card-dash{fill:#161616;stroke:#666}
+  .box-hi{fill:#1a2b49;stroke:#8ab4f8}
+  .pill-hi{fill:#8ab4f8} .pill-sub{fill:#222;stroke:#555}
+  .line{stroke:#aaa} .line-hi{stroke:#8ab4f8} .line-dash{stroke:#8ab4f8}
+  .wall{stroke:#555}
+  .arrow{fill:#aaa} .arrow-hi{fill:#8ab4f8}
+  .step-num{fill:#111}
+}
+</style>
+<rect class="paper" x="0" y="0" width="860" height="480"/>
+<text class="ink title" x="20" y="32">Why a raw PID races—and how SO_PEERPIDFD closes the window</text>
+<text class="muted subtitle" x="20" y="54">Inspecting /proc/&lt;pid&gt; after SO_PEERCRED trusts a recyclable number; a pidfd pins the exact process instance.</text>
+<rect class="panel" x="20" y="72" width="820" height="186" rx="8"/>
+<text class="ink hdr" x="36" y="96">Raw PID lookup (SO_PEERCRED + /proc/&lt;pid&gt;)</text>
+<text class="muted mono" x="386" y="96">TOCTOU race window</text>
+<rect class="card" x="36" y="112" width="224" height="106" rx="6"/>
+<circle class="pill-hi" cx="56" cy="132" r="10.5"/><text class="step-num" x="56" y="136" text-anchor="middle">1</text>
+<text class="ink node-t" x="74" y="137">Client connects &amp; exits</text>
+<text class="muted node-s" x="48" y="159">Untrusted process (PID 4120)</text>
+<text class="muted node-s" x="48" y="177">connects, sends request, exits,</text>
+<text class="muted node-s" x="48" y="195">and is reaped by its parent.</text>
+<path class="line" d="M 260 165 L 298 165"/>
+<polygon class="arrow" points="296,160 296,170 304,165"/>
+<rect class="card-dash" x="304" y="112" width="234" height="106" rx="6"/>
+<circle class="pill-hi" cx="324" cy="132" r="10.5"/><text class="step-num" x="324" y="136" text-anchor="middle">2</text>
+<text class="ink node-t" x="342" y="137">Kernel recycles PID 4120</text>
+<text class="muted node-s" x="316" y="159">An unrelated privileged process</text>
+<text class="muted node-s" x="316" y="177">starts and receives the same</text>
+<text class="mono ink" x="316" y="197">PID 4120 → /proc/4120/...</text>
+<path class="line" d="M 538 165 L 576 165"/>
+<polygon class="arrow" points="574,160 574,170 582,165"/>
+<rect class="card" x="582" y="112" width="242" height="106" rx="6"/>
+<circle class="pill-hi" cx="602" cy="132" r="10.5"/><text class="step-num" x="602" y="136" text-anchor="middle">3</text>
+<text class="ink node-t" x="620" y="137">Wrong process checked</text>
+<text class="muted node-s" x="594" y="159">Server gets pid=4120, opens</text>
+<text class="mono ink" x="594" y="178">/proc/4120/cgroup</text>
+<text class="muted node-s" x="594" y="198">and reads the newcomer's metadata.</text>
+<text class="muted node-s" x="430" y="242" text-anchor="middle">A numeric PID identifies a slot in the process table, not a single process lifetime.</text>
+<rect class="panel-hi" x="20" y="274" width="820" height="186" rx="8"/>
+<text class="accent hdr" x="36" y="298">Process file descriptor (SO_PEERPIDFD, Linux 6.5+)</text>
+<text class="muted mono" x="434" y="298">Pinned to original instance</text>
+<rect class="card" x="36" y="314" width="224" height="106" rx="6"/>
+<circle class="pill-hi" cx="56" cy="334" r="10.5"/><text class="step-num" x="56" y="338" text-anchor="middle">1</text>
+<text class="ink node-t" x="74" y="339">Kernel pins struct pid</text>
+<text class="muted node-s" x="48" y="361">At connect(), the socket holds a</text>
+<text class="muted node-s" x="48" y="379">reference to the caller's kernel</text>
+<text class="mono accent" x="48" y="399">struct pid (instance A)</text>
+<path class="line-hi" d="M 260 367 L 298 367"/>
+<polygon class="arrow-hi" points="296,362 296,372 304,367"/>
+<rect class="box-hi" x="304" y="314" width="234" height="106" rx="6"/>
+<circle class="pill-hi" cx="324" cy="334" r="10.5"/><text class="step-num" x="324" y="338" text-anchor="middle">2</text>
+<text class="accent node-t" x="342" y="339">Server fetches pidfd</text>
+<text class="mono accent" x="316" y="361">getsockopt(SO_PEERPIDFD)</text>
+<text class="muted node-s" x="316" y="381">Returns a file descriptor bound</text>
+<text class="muted node-s" x="316" y="399">strictly to instance A, not "4120".</text>
+<path class="line-hi" d="M 538 367 L 576 367"/>
+<polygon class="arrow-hi" points="574,362 574,372 582,367"/>
+<rect class="card-hi" x="582" y="314" width="242" height="106" rx="6"/>
+<circle class="pill-hi" cx="602" cy="334" r="10.5"/><text class="step-num" x="602" y="338" text-anchor="middle">3</text>
+<text class="ink node-t" x="620" y="339">Checks original process</text>
+<text class="muted node-s" x="594" y="361">Even if PID 4120 is reused,</text>
+<text class="mono accent" x="594" y="380">PIDFD_GET_INFO / poll()</text>
+<text class="muted node-s" x="594" y="399">sees instance A exited—never B.</text>
+<text class="muted node-s" x="430" y="444" text-anchor="middle">For datagram sockets, SO_PASSPIDFD delivers the same race-free pidfd per message via SCM_PIDFD.</text>
+</svg>
