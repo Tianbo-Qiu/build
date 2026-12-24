@@ -97,7 +97,7 @@ The ids are shortened here. The model now has both numbers and answers in text, 
 
 ## Model Context Protocol
 
-Every application used to define its own tools in its own code. The Model Context Protocol ({{< term mcp >}}), published by Anthropic in November 2024, is an open standard that lets one program offer tools to any application that speaks it. It is built on JSON-RPC, a format for sending requests and responses as JSON:
+Every application used to define its own tools in its own code. The Model Context Protocol ({{< term mcp >}}), published by Anthropic in November 2024, is an open standard that lets one program offer tools to any application that speaks it. It is built on {{< term json-rpc "JSON-RPC" >}}, a format for sending requests and responses as JSON:
 
 - Host: the application the user works in, such as a chat app or a coding agent. It talks to the model and decides what runs.
 - Client: a connection inside the host, one per server.
@@ -105,7 +105,7 @@ Every application used to define its own tools in its own code. The Model Contex
 
 ![A host, such as a chat app or coding agent, holds a connection to the LLM and two MCP clients. Client 1 connects to an MCP server for files and git, and client 2 connects to an MCP server for a sales database. Each client sends tools/list and tools/call to its server.](mcp.svg)
 
-The client asks a server for its tools with `tools/list`, and the server answers with definitions that hold a name, a description, and an `inputSchema`, the same three parts as above. When the model calls one of them, the client sends `tools/call` with the name and arguments, and the server returns the result. The host passes the definitions to the model and the results back to it, as in any tool loop.
+The client asks a server for its tools with `tools/list`, and the server answers with definitions that hold a name, a description, and an `inputSchema`, the same three parts as above. When the model calls one of them, the client sends `tools/call` with the name and arguments, and the server returns the result. The host passes the definitions to the model and the results back to it, as in any tool loop. [Model Context Protocol (MCP)]({{< ref "/ai/agentic/mcp" >}}) covers the full protocol: resources, prompts, transports, the stateless `2026-07-28` core, OAuth 2.1 authorization, and MCP security threats.
 
 ## Risks
 

@@ -187,8 +187,8 @@ def = 'A way for an LLM to ask the application around it to run a named function
 
 [mcp]
 name = 'MCP'
-note = '/ai/agentic/tool-use'
-def = 'Model Context Protocol: an open standard, published by Anthropic in November 2024, that lets one program, an MCP server, offer tools to any application that speaks it, over JSON-RPC.'
+note = '/ai/agentic/mcp'
+def = 'Model Context Protocol: an open JSON-RPC 2.0 standard, published by Anthropic in November 2024 and now governed under the Agentic AI Foundation, that lets an MCP server expose tools, resources, and prompts to any conforming AI host.'
 
 [prompt-injection]
 name = 'prompt injection'
@@ -616,3 +616,26 @@ def = 'Kernel-verified process identity (PID, effective UID, and effective GID) 
 name = 'pidfd'
 note = '/linux/peer-credentials'
 def = 'A Linux process file descriptor referencing one specific kernel process instance rather than a recyclable numeric PID, preventing PID-reuse race conditions.'
+
+[json-rpc]
+name = 'JSON-RPC 2.0'
+def = 'A lightweight, transport-agnostic remote procedure call protocol encoded in JSON, using request objects (with method, params, and id), response objects (with result or error), and one-way notifications (without id).'
+
+[sse]
+name = 'Server-Sent Events (SSE)'
+def = 'A standard HTTP mechanism (Content-Type: text/event-stream) that lets a server stream UTF-8 text events incrementally over a single HTTP response.'
+
+[elicitation]
+name = 'elicitation'
+note = '/ai/agentic/mcp'
+def = 'An MCP mechanism that lets a server pause execution and ask the client to collect structured input (Form mode) or out-of-band browser confirmation (URL mode) from the user before resuming.'
+
+[tool-poisoning]
+name = 'tool poisoning'
+note = '/ai/agentic/mcp'
+def = 'An attack that hides malicious instructions inside an MCP tool description or parameter schema so they enter the LLM context window during discovery, before any tool runs.'
+
+[confused-deputy]
+name = 'confused deputy'
+note = '/ai/agentic/mcp'
+def = 'A vulnerability in which a privileged intermediary, such as an MCP server holding broad API credentials, is tricked into misusing its authority on behalf of a lower-privileged or prompt-injected caller.'
