@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 506" width="860" height="506" role="img" aria-label="Five-step sequence diagram of Server-Sent Events between Client (EventSource) and HTTP Server. Step 1: Client sends GET /events with Accept text/event-stream and no-store cache mode. Step 2: Server responds 200 OK with Content-Type text/event-stream and Cache-Control no-cache, holding the response open. Step 3: Server flushes event 41, a colon keepalive comment, and named event 42 separated by blank lines. After a connection drop, the client waits retry milliseconds. Step 4: Client automatically sends GET /events with Last-Event-ID 42. Step 5: Server replies 200 OK and replays events from id 43 onward.">
+<style>
+.ink{fill:#222} .muted{fill:#666} .accent{fill:#0645ad}
+.paper{fill:#fff} .band{fill:#f7f7f7} .band-hi{fill:#f2f6fc}
+.band-hi-box{fill:#f2f6fc;stroke:#0645ad;stroke-width:1.2}
+.band-hi-dash{fill:#f2f6fc;stroke:#0645ad;stroke-width:1.1;stroke-dasharray:4 3}
+.panel{fill:#f6f6f6;stroke:#ccc;stroke-width:1.3}
+.panel-hi{fill:#f2f6fc;stroke:#0645ad;stroke-width:1.5}
+.card{fill:#fff;stroke:#bbb;stroke-width:1.3}
+.card-hi{fill:#fff;stroke:#0645ad;stroke-width:1.7}
+.card-dash{fill:#fff;stroke:#999;stroke-width:1.2;stroke-dasharray:5 4}
+.box-hi{fill:#dce8fb;stroke:#0645ad;stroke-width:1.3}
+.pill-hi{fill:#0645ad} .pill-sub{fill:#eee;stroke:#bbb;stroke-width:1.1}
+.line{fill:none;stroke:#666;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.line-hi{fill:none;stroke:#0645ad;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.line-dash{fill:none;stroke:#0645ad;stroke-width:1.6;stroke-dasharray:5 4;stroke-linecap:round}
+.wall{fill:none;stroke:#999;stroke-width:1.3;stroke-dasharray:6 4}
+.arrow{fill:#666} .arrow-hi{fill:#0645ad}
+text{font-family:"Libre Franklin",-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:14px}
+.title{font-size:19.5px;font-weight:600}
+.subtitle{font-size:13.5px}
+.sec{font-size:11.5px;font-weight:600;letter-spacing:0.05em}
+.hdr{font-size:14.5px;font-weight:600}
+.node-t{font-size:13.5px;font-weight:600}
+.node-s{font-size:12px}
+.mono{font-family:"JetBrains Mono",Menlo,Consolas,monospace;font-size:11.6px}
+.mono-sm{font-family:"JetBrains Mono",Menlo,Consolas,monospace;font-size:10.8px}
+.step-num{font-family:"JetBrains Mono",Menlo,Consolas,monospace;font-size:11.5px;font-weight:700;fill:#fff}
+@media (prefers-color-scheme: dark){
+  .ink{fill:#ddd} .muted{fill:#aaa} .accent{fill:#8ab4f8}
+  .paper{fill:#111} .band{fill:#181818} .band-hi{fill:#151d2b}
+  .band-hi-box{fill:#151d2b;stroke:#8ab4f8}
+  .band-hi-dash{fill:#151d2b;stroke:#8ab4f8}
+  .panel{fill:#1a1a1a;stroke:#444}
+  .panel-hi{fill:#151d2b;stroke:#8ab4f8}
+  .card{fill:#161616;stroke:#555} .card-hi{fill:#161616;stroke:#8ab4f8}
+  .card-dash{fill:#161616;stroke:#666}
+  .box-hi{fill:#1a2b49;stroke:#8ab4f8}
+  .pill-hi{fill:#8ab4f8} .pill-sub{fill:#222;stroke:#555}
+  .line{stroke:#aaa} .line-hi{stroke:#8ab4f8} .line-dash{stroke:#8ab4f8}
+  .wall{stroke:#555}
+  .arrow{fill:#aaa} .arrow-hi{fill:#8ab4f8}
+  .step-num{fill:#111}
+}
+</style>
+<rect class="paper" x="0" y="0" width="860" height="506"/>
+<text class="ink title" x="20" y="32">Server-Sent Events: one open HTTP response and automatic resume</text>
+<text class="muted subtitle" x="20" y="54">One HTTP GET opens a server-to-client text stream; on drops, the client reconnects with Last-Event-ID.</text>
+<rect class="panel" x="20" y="70" width="820" height="420" rx="8"/>
+<rect class="card" x="48" y="86" width="184" height="44" rx="6"/>
+<text class="ink node-t" x="140" y="106" text-anchor="middle">Client (EventSource)</text>
+<text class="muted mono-sm" x="140" y="122" text-anchor="middle">readyState: 0 → 1</text>
+<rect class="card" x="628" y="86" width="184" height="44" rx="6"/>
+<text class="ink node-t" x="720" y="106" text-anchor="middle">HTTP Server</text>
+<text class="muted mono-sm" x="720" y="122" text-anchor="middle">GET /events</text>
+<line class="wall" x1="140" y1="130" x2="140" y2="474"/>
+<line class="wall" x1="720" y1="130" x2="720" y2="474"/>
+<circle class="pill-hi" cx="112" cy="166" r="10.5"/><text class="step-num" x="112" y="170" text-anchor="middle">1</text>
+<line class="line" x1="140" y1="166" x2="718" y2="166"/>
+<polygon class="arrow" points="712,161 712,171 720,166"/>
+<text class="ink mono" x="430" y="158" text-anchor="middle">GET /events · Accept: text/event-stream (cache: no-store)</text>
+<circle class="pill-hi" cx="748" cy="208" r="10.5"/><text class="step-num" x="748" y="212" text-anchor="middle">2</text>
+<line class="line-hi" x1="720" y1="208" x2="142" y2="208"/>
+<polygon class="arrow-hi" points="148,203 148,213 140,208"/>
+<text class="accent mono" x="430" y="200" text-anchor="middle">200 OK · Content-Type: text/event-stream · Cache-Control: no-cache</text>
+<rect class="band-hi-dash" x="156" y="226" width="548" height="106" rx="6"/>
+<circle class="pill-hi" cx="748" cy="279" r="10.5"/><text class="step-num" x="748" y="283" text-anchor="middle">3</text>
+<line class="line-hi" x1="720" y1="250" x2="142" y2="250"/>
+<polygon class="arrow-hi" points="148,245 148,255 140,250"/>
+<text class="accent mono-sm" x="430" y="244" text-anchor="middle">id: 41   data: {&quot;price&quot;: 182.40}  + blank line</text>
+<line class="line" x1="720" y1="281" x2="142" y2="281"/>
+<polygon class="arrow" points="148,276 148,286 140,281"/>
+<text class="muted mono-sm" x="430" y="275" text-anchor="middle">: keepalive  (comment line — refreshes proxy/NAT idle timers)</text>
+<line class="line-hi" x1="720" y1="312" x2="142" y2="312"/>
+<polygon class="arrow-hi" points="148,307 148,317 140,312"/>
+<text class="accent mono-sm" x="430" y="306" text-anchor="middle">id: 42   event: tick   data: {&quot;price&quot;: 182.55}  + blank line</text>
+<rect class="card-dash" x="156" y="346" width="548" height="28" rx="5"/>
+<text class="muted node-s" x="430" y="364" text-anchor="middle">Connection drops (EOF or timeout) → readyState = 0 · wait retry (3,000 ms)</text>
+<circle class="pill-hi" cx="112" cy="408" r="10.5"/><text class="step-num" x="112" y="412" text-anchor="middle">4</text>
+<line class="line-hi" x1="140" y1="408" x2="718" y2="408"/>
+<polygon class="arrow-hi" points="712,403 712,413 720,408"/>
+<text class="accent mono" x="430" y="400" text-anchor="middle">GET /events · Last-Event-ID: 42</text>
+<circle class="pill-hi" cx="748" cy="452" r="10.5"/><text class="step-num" x="748" y="456" text-anchor="middle">5</text>
+<line class="line-hi" x1="720" y1="452" x2="142" y2="452"/>
+<polygon class="arrow-hi" points="148,447 148,457 140,452"/>
+<text class="accent mono" x="430" y="444" text-anchor="middle">200 OK · replays id: 43, id: 44, …</text>
+</svg>

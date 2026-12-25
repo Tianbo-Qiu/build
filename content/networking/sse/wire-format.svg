@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 474" width="860" height="474" role="img" aria-label="Two-column diagram mapping raw UTF-8 text/event-stream lines to parsed client events. Top row: a colon keepalive comment line followed by a blank line is ignored and refreshes proxy idle timers. Middle row: retry 3000 and data hello followed by a blank line updates reconnect delay to 3,000 ms and dispatches a default message event. Bottom row: id 42, event tick, and two data lines followed by a blank line set lastEventId to 42, join the two data lines with a newline while stripping only one leading space after the colon, and dispatch a named tick event. Footer notes that EOF without a blank line discards buffered fields.">
+<style>
+.ink{fill:#222} .muted{fill:#666} .accent{fill:#0645ad}
+.paper{fill:#fff} .band{fill:#f7f7f7} .band-hi{fill:#f2f6fc}
+.band-hi-box{fill:#f2f6fc;stroke:#0645ad;stroke-width:1.2}
+.band-hi-dash{fill:#f2f6fc;stroke:#0645ad;stroke-width:1.1;stroke-dasharray:4 3}
+.panel{fill:#f6f6f6;stroke:#ccc;stroke-width:1.3}
+.panel-hi{fill:#f2f6fc;stroke:#0645ad;stroke-width:1.5}
+.card{fill:#fff;stroke:#bbb;stroke-width:1.3}
+.card-hi{fill:#fff;stroke:#0645ad;stroke-width:1.7}
+.card-dash{fill:#fff;stroke:#999;stroke-width:1.2;stroke-dasharray:5 4}
+.box-hi{fill:#dce8fb;stroke:#0645ad;stroke-width:1.3}
+.pill-hi{fill:#0645ad} .pill-sub{fill:#eee;stroke:#bbb;stroke-width:1.1}
+.line{fill:none;stroke:#666;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.line-hi{fill:none;stroke:#0645ad;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.line-dash{fill:none;stroke:#0645ad;stroke-width:1.6;stroke-dasharray:5 4;stroke-linecap:round}
+.wall{fill:none;stroke:#999;stroke-width:1.3;stroke-dasharray:6 4}
+.arrow{fill:#666} .arrow-hi{fill:#0645ad}
+text{font-family:"Libre Franklin",-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:14px}
+.title{font-size:19.5px;font-weight:600}
+.subtitle{font-size:13.5px}
+.sec{font-size:11.5px;font-weight:600;letter-spacing:0.05em}
+.hdr{font-size:14.5px;font-weight:600}
+.node-t{font-size:13.5px;font-weight:600}
+.node-s{font-size:12px}
+.mono{font-family:"JetBrains Mono",Menlo,Consolas,monospace;font-size:11.6px}
+.mono-sm{font-family:"JetBrains Mono",Menlo,Consolas,monospace;font-size:10.8px}
+.step-num{font-family:"JetBrains Mono",Menlo,Consolas,monospace;font-size:11.5px;font-weight:700;fill:#fff}
+@media (prefers-color-scheme: dark){
+  .ink{fill:#ddd} .muted{fill:#aaa} .accent{fill:#8ab4f8}
+  .paper{fill:#111} .band{fill:#181818} .band-hi{fill:#151d2b}
+  .band-hi-box{fill:#151d2b;stroke:#8ab4f8}
+  .band-hi-dash{fill:#151d2b;stroke:#8ab4f8}
+  .panel{fill:#1a1a1a;stroke:#444}
+  .panel-hi{fill:#151d2b;stroke:#8ab4f8}
+  .card{fill:#161616;stroke:#555} .card-hi{fill:#161616;stroke:#8ab4f8}
+  .card-dash{fill:#161616;stroke:#666}
+  .box-hi{fill:#1a2b49;stroke:#8ab4f8}
+  .pill-hi{fill:#8ab4f8} .pill-sub{fill:#222;stroke:#555}
+  .line{stroke:#aaa} .line-hi{stroke:#8ab4f8} .line-dash{stroke:#8ab4f8}
+  .wall{stroke:#555}
+  .arrow{fill:#aaa} .arrow-hi{fill:#8ab4f8}
+  .step-num{fill:#111}
+}
+</style>
+<rect class="paper" x="0" y="0" width="860" height="474"/>
+<text class="ink title" x="20" y="32">How text/event-stream bytes parse into client events</text>
+<text class="muted subtitle" x="20" y="54">Each block is plain UTF-8 lines of field: value; a blank line dispatches the buffered event and resets it.</text>
+<rect class="panel" x="20" y="72" width="388" height="332" rx="8"/>
+<text class="muted sec" x="36" y="94">RAW UTF-8 RESPONSE BODY (ON THE WIRE)</text>
+<rect class="panel" x="452" y="72" width="388" height="332" rx="8"/>
+<text class="muted sec" x="468" y="94">PARSED CLIENT STATE &amp; DISPATCHED EVENT</text>
+<rect class="card" x="34" y="108" width="360" height="62" rx="6"/>
+<text class="muted mono" x="48" y="132">: keepalive</text>
+<text class="muted mono-sm" x="48" y="154">(ends at newline; blank line optional)</text>
+<line class="line" x1="394" y1="139" x2="464" y2="139"/>
+<polygon class="arrow" points="458,134 458,144 466,139"/>
+<rect class="card" x="466" y="108" width="360" height="62" rx="6"/>
+<text class="ink node-t" x="480" y="131">Comment line — ignored</text>
+<text class="muted node-s" x="480" y="152">No event fired; traffic resets proxy idle timers.</text>
+<rect class="card" x="34" y="184" width="360" height="78" rx="6"/>
+<text class="ink mono" x="48" y="206"><tspan class="accent">retry:</tspan> 3000</text>
+<text class="ink mono" x="48" y="226"><tspan class="accent">data:</tspan> hello</text>
+<text class="accent mono-sm" x="48" y="248">(blank line → dispatch)</text>
+<line class="line-hi" x1="394" y1="223" x2="464" y2="223"/>
+<polygon class="arrow-hi" points="458,218 458,228 466,223"/>
+<rect class="card-hi" x="466" y="184" width="360" height="78" rx="6"/>
+<text class="ink node-t" x="480" y="206">Default message event</text>
+<text class="accent mono-sm" x="480" y="226">type = "message" · data = "hello"</text>
+<text class="muted node-s" x="480" y="248">Reconnect delay updated to 3,000 ms.</text>
+<rect class="card-hi" x="34" y="276" width="360" height="114" rx="6"/>
+<text class="ink mono" x="48" y="298"><tspan class="accent">id:</tspan> 42</text>
+<text class="ink mono" x="48" y="317"><tspan class="accent">event:</tspan> tick</text>
+<text class="ink mono" x="48" y="336"><tspan class="accent">data:</tspan> {"sym":"AAPL",</text>
+<text class="ink mono" x="48" y="355"><tspan class="accent">data:</tspan>  "px":182.55}</text>
+<text class="accent mono-sm" x="48" y="376">(blank line → dispatch)</text>
+<line class="line-hi" x1="394" y1="333" x2="464" y2="333"/>
+<polygon class="arrow-hi" points="458,328 458,338 466,333"/>
+<rect class="card-hi" x="466" y="276" width="360" height="114" rx="6"/>
+<text class="ink node-t" x="480" y="298">Named event ("tick")</text>
+<text class="accent mono-sm" x="480" y="318">lastEventId = "42" (persists across events)</text>
+<text class="ink mono-sm" x="480" y="338">data = "{"sym":"AAPL",\n "px":182.55}"</text>
+<text class="muted node-s" x="480" y="359">Lines join with \n; one space after ":" is stripped.</text>
+<text class="muted node-s" x="480" y="377">Dispatched to addEventListener("tick", …).</text>
+<rect class="band-hi-box" x="20" y="418" width="820" height="40" rx="6"/>
+<text class="ink node-s" x="430" y="443" text-anchor="middle">A blank line (\n\n, \r\n\r\n, or \r\r) dispatches the event; EOF without a trailing blank line discards buffered fields.</text>
+</svg>

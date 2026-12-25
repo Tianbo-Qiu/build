@@ -123,7 +123,7 @@ The server process was stopped with `SIGSTOP`, 3.1 s after two clients connected
 | Protocol | Heartbeat | Defaults |
 |---|---|---|
 | HTTP/2 | PING frame, type 0x6, with 8 bytes of any data; the peer must answer with a PING with the ACK flag and the same 8 bytes | None in the protocol |
-| WebSocket | Ping control frame, opcode 0x9; the peer must answer with a Pong, opcode 0xA. An unsolicited Pong is a one-way heartbeat | None in the protocol |
+| {{< term websocket "WebSocket" >}} | Ping control frame, opcode 0x9; the peer must answer with a Pong, opcode 0xA. An unsolicited Pong is a one-way heartbeat | None in the protocol |
 | gRPC | HTTP/2 PING after `KEEPALIVE_TIME`, closed if no answer within `KEEPALIVE_TIMEOUT` | Client: off. Server: every 2 hours. Timeout 20 s |
 | SSH | `ServerAliveInterval` sends a request through the encrypted channel; `ServerAliveCountMax` misses disconnect | Off; 3 misses. `TCPKeepAlive` is on |
 | BGP | KEEPALIVE message every third of the hold time | Hold time 180 s in FRR, so 60 s |

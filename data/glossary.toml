@@ -623,7 +623,17 @@ def = 'A lightweight, transport-agnostic remote procedure call protocol encoded 
 
 [sse]
 name = 'Server-Sent Events (SSE)'
+note = '/networking/sse'
 def = 'A standard HTTP mechanism (Content-Type: text/event-stream) that lets a server stream UTF-8 text events incrementally over a single HTTP response.'
+
+[eventsource]
+name = 'EventSource'
+note = '/networking/sse'
+def = 'The browser JavaScript API (WHATWG HTML Standard) that opens an HTTP GET Server-Sent Events stream, parses text/event-stream blocks, and automatically reconnects with Last-Event-ID.'
+
+[websocket]
+name = 'WebSocket'
+def = 'A full-duplex messaging protocol (RFC 6455) that typically upgrades an HTTP/1.1 connection with 101 Switching Protocols into a persistent channel carrying text and binary frames in both directions.'
 
 [elicitation]
 name = 'elicitation'

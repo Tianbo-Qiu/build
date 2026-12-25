@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 488" width="860" height="488" role="img" aria-label="Two-part diagram of HTTP versions and reverse-proxy buffering for SSE. Top panel compares HTTP/1.1, where browsers limit an origin to 6 TCP connections across tabs so 6 open SSE tabs block further requests, against HTTP/2 and HTTP/3, which multiplex many SSE and normal streams on one connection up to HTTP/2 SETTINGS_MAX_CONCURRENT_STREAMS or QUIC bidirectional stream limits (often 100 or more). Bottom panel compares a proxy with default buffering or gzip enabled, which holds small flushed events until a 4 to 8 KiB buffer fills and delivers delayed bursts, against a proxy with buffering disabled via X-Accel-Buffering no and periodic colon keepalive comments, which forwards each event live and prevents idle timeouts.">
+<style>
+.ink{fill:#222} .muted{fill:#666} .accent{fill:#0645ad}
+.paper{fill:#fff} .band{fill:#f7f7f7} .band-hi{fill:#f2f6fc}
+.band-hi-box{fill:#f2f6fc;stroke:#0645ad;stroke-width:1.2}
+.band-hi-dash{fill:#f2f6fc;stroke:#0645ad;stroke-width:1.1;stroke-dasharray:4 3}
+.panel{fill:#f6f6f6;stroke:#ccc;stroke-width:1.3}
+.panel-hi{fill:#f2f6fc;stroke:#0645ad;stroke-width:1.5}
+.card{fill:#fff;stroke:#bbb;stroke-width:1.3}
+.card-hi{fill:#fff;stroke:#0645ad;stroke-width:1.7}
+.card-dash{fill:#fff;stroke:#999;stroke-width:1.2;stroke-dasharray:5 4}
+.box-hi{fill:#dce8fb;stroke:#0645ad;stroke-width:1.3}
+.pill-hi{fill:#0645ad} .pill-sub{fill:#eee;stroke:#bbb;stroke-width:1.1}
+.line{fill:none;stroke:#666;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.line-hi{fill:none;stroke:#0645ad;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.line-dash{fill:none;stroke:#0645ad;stroke-width:1.6;stroke-dasharray:5 4;stroke-linecap:round}
+.wall{fill:none;stroke:#999;stroke-width:1.3;stroke-dasharray:6 4}
+.arrow{fill:#666} .arrow-hi{fill:#0645ad}
+text{font-family:"Libre Franklin",-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:14px}
+.title{font-size:19.5px;font-weight:600}
+.subtitle{font-size:13.5px}
+.sec{font-size:11.5px;font-weight:600;letter-spacing:0.05em}
+.hdr{font-size:14.5px;font-weight:600}
+.node-t{font-size:13.5px;font-weight:600}
+.node-s{font-size:12px}
+.mono{font-family:"JetBrains Mono",Menlo,Consolas,monospace;font-size:11.6px}
+.mono-sm{font-family:"JetBrains Mono",Menlo,Consolas,monospace;font-size:10.8px}
+.step-num{font-family:"JetBrains Mono",Menlo,Consolas,monospace;font-size:11.5px;font-weight:700;fill:#fff}
+@media (prefers-color-scheme: dark){
+  .ink{fill:#ddd} .muted{fill:#aaa} .accent{fill:#8ab4f8}
+  .paper{fill:#111} .band{fill:#181818} .band-hi{fill:#151d2b}
+  .band-hi-box{fill:#151d2b;stroke:#8ab4f8}
+  .band-hi-dash{fill:#151d2b;stroke:#8ab4f8}
+  .panel{fill:#1a1a1a;stroke:#444}
+  .panel-hi{fill:#151d2b;stroke:#8ab4f8}
+  .card{fill:#161616;stroke:#555} .card-hi{fill:#161616;stroke:#8ab4f8}
+  .card-dash{fill:#161616;stroke:#666}
+  .box-hi{fill:#1a2b49;stroke:#8ab4f8}
+  .pill-hi{fill:#8ab4f8} .pill-sub{fill:#222;stroke:#555}
+  .line{stroke:#aaa} .line-hi{stroke:#8ab4f8} .line-dash{stroke:#8ab4f8}
+  .wall{stroke:#555}
+  .arrow{fill:#aaa} .arrow-hi{fill:#8ab4f8}
+  .step-num{fill:#111}
+}
+</style>
+<rect class="paper" x="0" y="0" width="860" height="488"/>
+<text class="ink title" x="20" y="32">HTTP versions and reverse-proxy buffering</text>
+<text class="muted subtitle" x="20" y="54">HTTP/2 and HTTP/3 remove the 6-tab HTTP/1.1 limit; proxies must disable buffering so events arrive live.</text>
+<rect class="panel" x="20" y="72" width="820" height="190" rx="8"/>
+<text class="muted sec" x="36" y="94">1. CONNECTION LIMITS ACROSS BROWSER TABS (SAME ORIGIN)</text>
+<rect class="card" x="36" y="106" width="380" height="142" rx="6"/>
+<text class="ink hdr" x="50" y="129">HTTP/1.1 (Transfer-Encoding: chunked)</text>
+<text class="muted node-s" x="50" y="149">Browser cap: 6 TCP connections per origin across tabs</text>
+<rect class="pill-sub" x="50" y="162" width="42" height="28" rx="4"/>
+<text class="ink mono-sm" x="71" y="180" text-anchor="middle">SSE 1</text>
+<rect class="pill-sub" x="98" y="162" width="42" height="28" rx="4"/>
+<text class="ink mono-sm" x="119" y="180" text-anchor="middle">SSE 2</text>
+<rect class="pill-sub" x="146" y="162" width="42" height="28" rx="4"/>
+<text class="ink mono-sm" x="167" y="180" text-anchor="middle">SSE 3</text>
+<rect class="pill-sub" x="194" y="162" width="42" height="28" rx="4"/>
+<text class="ink mono-sm" x="215" y="180" text-anchor="middle">SSE 4</text>
+<rect class="pill-sub" x="242" y="162" width="42" height="28" rx="4"/>
+<text class="ink mono-sm" x="263" y="180" text-anchor="middle">SSE 5</text>
+<rect class="pill-sub" x="290" y="162" width="42" height="28" rx="4"/>
+<text class="ink mono-sm" x="311" y="180" text-anchor="middle">SSE 6</text>
+<rect class="card-dash" x="342" y="162" width="60" height="28" rx="4"/>
+<text class="muted mono-sm" x="372" y="180" text-anchor="middle">WAIT</text>
+<text class="muted node-s" x="50" y="212">6 open SSE tabs exhaust the origin pool; a 7th tab or</text>
+<text class="muted node-s" x="50" y="230">API request to the same host stalls until one closes.</text>
+<rect class="card-hi" x="436" y="106" width="388" height="142" rx="6"/>
+<text class="accent hdr" x="450" y="129">HTTP/2 &amp; HTTP/3 (multiplexed DATA streams)</text>
+<text class="muted node-s" x="450" y="149">1 connection carries many SSE + API streams at once</text>
+<rect class="box-hi" x="450" y="162" width="68" height="28" rx="4"/>
+<text class="accent mono-sm" x="484.0" y="180" text-anchor="middle">SSE A</text>
+<rect class="box-hi" x="526" y="162" width="68" height="28" rx="4"/>
+<text class="accent mono-sm" x="560.0" y="180" text-anchor="middle">SSE B</text>
+<rect class="box-hi" x="602" y="162" width="68" height="28" rx="4"/>
+<text class="accent mono-sm" x="636.0" y="180" text-anchor="middle">SSE C</text>
+<rect class="pill-sub" x="678" y="162" width="66" height="28" rx="4"/>
+<text class="ink mono-sm" x="711.0" y="180" text-anchor="middle">GET</text>
+<rect class="pill-sub" x="752" y="162" width="58" height="28" rx="4"/>
+<text class="ink mono-sm" x="781.0" y="180" text-anchor="middle">… 100</text>
+<text class="muted node-s" x="450" y="212">Bounded by HTTP/2 MAX_CONCURRENT_STREAMS</text>
+<text class="muted node-s" x="450" y="230">or QUIC max streams (often 100+). No chunking.</text>
+<rect class="panel-hi" x="20" y="278" width="820" height="194" rx="8"/>
+<text class="muted sec" x="36" y="300">2. REVERSE-PROXY BUFFERING AND IDLE TIMEOUTS</text>
+<rect class="card" x="36" y="314" width="174" height="58" rx="6"/>
+<text class="ink node-t" x="123" y="337" text-anchor="middle">App server</text>
+<text class="muted mono-sm" x="123" y="356" text-anchor="middle">Flush() every 1 s</text>
+<line class="line" x1="210" y1="343" x2="262" y2="343"/>
+<polygon class="arrow" points="256,338 256,348 264,343"/>
+<rect class="card-dash" x="264" y="314" width="320" height="58" rx="6"/>
+<text class="ink node-t" x="424" y="337" text-anchor="middle">Proxy (default buffering / gzip on)</text>
+<text class="muted node-s" x="424" y="356" text-anchor="middle">Holds small events until 4–8 KiB buffer fills</text>
+<line class="wall" x1="584" y1="343" x2="636" y2="343"/>
+<polygon class="arrow" points="630,338 630,348 638,343"/>
+<rect class="card" x="638" y="314" width="186" height="58" rx="6"/>
+<text class="ink node-t" x="731" y="337" text-anchor="middle">Client stalls</text>
+<text class="muted node-s" x="731" y="356" text-anchor="middle">Receives delayed bursts</text>
+<rect class="card-hi" x="36" y="388" width="174" height="68" rx="6"/>
+<text class="ink node-t" x="123" y="410" text-anchor="middle">App server</text>
+<text class="accent mono-sm" x="123" y="428" text-anchor="middle">X-Accel-Buffering: no</text>
+<text class="muted mono-sm" x="123" y="444" text-anchor="middle">Flush() + : keepalive</text>
+<line class="line-hi" x1="210" y1="422" x2="262" y2="422"/>
+<polygon class="arrow-hi" points="256,417 256,427 264,422"/>
+<rect class="card-hi" x="264" y="388" width="320" height="68" rx="6"/>
+<text class="accent node-t" x="424" y="410" text-anchor="middle">Proxy (buffering off, no gzip)</text>
+<text class="muted node-s" x="424" y="429" text-anchor="middle">Forwards each chunk immediately; heartbeats</text>
+<text class="muted node-s" x="424" y="446" text-anchor="middle">keep 60 s read / ALB idle timeouts alive</text>
+<line class="line-hi" x1="584" y1="422" x2="636" y2="422"/>
+<polygon class="arrow-hi" points="630,417 630,427 638,422"/>
+<rect class="card-hi" x="638" y="388" width="186" height="68" rx="6"/>
+<text class="accent node-t" x="731" y="414" text-anchor="middle">Client receives live</text>
+<text class="muted node-s" x="731" y="434" text-anchor="middle">Events arrive as flushed</text>
+</svg>
