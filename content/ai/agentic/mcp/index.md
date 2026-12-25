@@ -139,7 +139,7 @@ The same revision deprecated legacy client-side features that assumed bidirectio
 | `2025-11-25` | Nov 2025 | OIDC discovery, URL-mode elicitation, incremental scopes, experimental Tasks |
 | `2026-07-28` | Jul 2026 | Stateless core (no handshake or sessions), `server/discover`, `_meta` per request, `Mcp-Method` headers, MRTR, extensions |
 
-In December 2025, Anthropic contributed MCP to the [Agentic AI Foundation (AAIF)](https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation-aaif-anchored-by-new-project-contributions-including-model-context-protocol-mcp-goose-and-agents-md), a directed fund under the Linux Foundation. The foundation provides vendor-neutral governance for MCP alongside Block's Goose agent framework and OpenAI's `AGENTS.md`, and publishes specification revisions on a regular twice-a-year cadence.
+In December 2025, Anthropic contributed MCP to the [Agentic AI Foundation (AAIF)](https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation-aaif-anchored-by-new-project-contributions-including-model-context-protocol-mcp-goose-and-agents-md), a directed fund under the Linux Foundation. The foundation provides vendor-neutral governance for MCP alongside Block's Goose agent framework and OpenAI's {{< term agents-md "AGENTS.md" >}}, and publishes specification revisions on a regular twice-a-year cadence.
 
 ## Authorization and security
 

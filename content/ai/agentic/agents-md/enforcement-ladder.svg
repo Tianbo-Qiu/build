@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 412" width="860" height="412" role="img" aria-label="Four-rung enforcement ladder showing where rules belong from probabilistic to hard boundaries: 1. AGENTS.md (advisory prompt text, probabilistic) for judgment calls, repo gotchas, fast commands, and doc pointers; 2. Linters, formatters, and test suites (deterministic) for style, types, and invariants; 3. Pre-commit and agent hooks (automated gate) to block secrets and verify schemas on every edit; and 4. OS sandboxes, IAM, and branch protection (hard boundary) to block destructive commands, exfiltration, and force-pushes.">
+<style>
+.ink{fill:#222} .muted{fill:#666} .accent{fill:#0645ad}
+.paper{fill:#fff} .band{fill:#f7f7f7} .band-hi{fill:#f2f6fc}
+.band-box{fill:#f7f7f7;stroke:#ccc;stroke-width:1}
+.band-hi-box{fill:#f2f6fc;stroke:#0645ad;stroke-width:1.2}
+.panel{fill:#f6f6f6;stroke:#ccc;stroke-width:1.3}
+.panel-hi{fill:#f2f6fc;stroke:#0645ad;stroke-width:1.5}
+.card{fill:#fff;stroke:#bbb;stroke-width:1.3}
+.card-hi{fill:#fff;stroke:#0645ad;stroke-width:1.7}
+.card-dash{fill:#fff;stroke:#999;stroke-width:1.2;stroke-dasharray:5 4}
+.box-hi{fill:#dce8fb;stroke:#0645ad;stroke-width:1.3}
+.pill-hi{fill:#0645ad} .pill-sub{fill:#eee;stroke:#bbb;stroke-width:1.1}
+.line{fill:none;stroke:#666;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.line-hi{fill:none;stroke:#0645ad;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.wall{fill:none;stroke:#999;stroke-width:1.3;stroke-dasharray:6 4}
+.arrow{fill:#666} .arrow-hi{fill:#0645ad}
+text{font-family:"Libre Franklin",-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:14px}
+.title{font-size:19.5px;font-weight:600}
+.subtitle{font-size:13.5px}
+.sec{font-size:11.5px;font-weight:600;letter-spacing:0.05em}
+.hdr{font-size:14.5px;font-weight:600}
+.node-t{font-size:13.5px;font-weight:600}
+.node-s{font-size:12px}
+.mono{font-family:"JetBrains Mono",Menlo,Consolas,monospace;font-size:11.4px}
+.mono-sm{font-family:"JetBrains Mono",Menlo,Consolas,monospace;font-size:10.6px}
+.step-num{font-family:"JetBrains Mono",Menlo,Consolas,monospace;font-size:11.5px;font-weight:700;fill:#fff}
+@media (prefers-color-scheme: dark){
+  .ink{fill:#ddd} .muted{fill:#aaa} .accent{fill:#8ab4f8}
+  .paper{fill:#111} .band{fill:#181818} .band-hi{fill:#151d2b}
+  .band-box{fill:#181818;stroke:#444}
+  .band-hi-box{fill:#151d2b;stroke:#8ab4f8}
+  .panel{fill:#1a1a1a;stroke:#444}
+  .panel-hi{fill:#151d2b;stroke:#8ab4f8}
+  .card{fill:#161616;stroke:#555} .card-hi{fill:#161616;stroke:#8ab4f8}
+  .card-dash{fill:#161616;stroke:#666}
+  .box-hi{fill:#1a2b49;stroke:#8ab4f8}
+  .pill-hi{fill:#8ab4f8} .pill-sub{fill:#222;stroke:#555}
+  .line{stroke:#aaa} .line-hi{stroke:#8ab4f8}
+  .wall{stroke:#555}
+  .arrow{fill:#aaa} .arrow-hi{fill:#8ab4f8}
+  .step-num{fill:#111}
+}
+</style>
+<rect class="paper" x="0" y="0" width="860" height="412"/>
+<text class="ink title" x="20" y="32">The enforcement ladder: what belongs in AGENTS.md</text>
+<text class="muted subtitle" x="20" y="54">AGENTS.md is advisory prompt text; push mechanical checks and safety rules down to harder layers.</text>
+<rect class="panel" x="20" y="74" width="820" height="320" rx="8"/>
+<rect class="card" x="46" y="92" width="778" height="58" rx="6"/>
+<circle class="pill-hi" cx="36" cy="121" r="10.5"/><text class="step-num" x="36" y="125" text-anchor="middle">1</text>
+<text class="ink hdr" x="62" y="116">AGENTS.md (advisory prompt text)</text>
+<text class="muted node-s" x="62" y="136">Judgment calls, repo gotchas, fast test commands, pointers to docs</text>
+<rect class="pill-sub" x="664" y="107" width="144" height="28" rx="5"/>
+<text class="ink mono-sm" x="736" y="125" text-anchor="middle">Probabilistic</text>
+<rect class="card" x="46" y="164" width="778" height="58" rx="6"/>
+<circle class="pill-hi" cx="36" cy="193" r="10.5"/><text class="step-num" x="36" y="197" text-anchor="middle">2</text>
+<text class="ink hdr" x="62" y="188">Linters, formatters, and test suites</text>
+<text class="muted node-s" x="62" y="208">Code style, import order, type safety, unit and integration tests</text>
+<rect class="pill-sub" x="664" y="179" width="144" height="28" rx="5"/>
+<text class="ink mono-sm" x="736" y="197" text-anchor="middle">Deterministic</text>
+<rect class="card-hi" x="46" y="236" width="778" height="58" rx="6"/>
+<circle class="pill-hi" cx="36" cy="265" r="10.5"/><text class="step-num" x="36" y="269" text-anchor="middle">3</text>
+<text class="accent hdr" x="62" y="260">Pre-commit and agent hooks</text>
+<text class="muted node-s" x="62" y="280">Block secrets, verify schemas, auto-run formatters on every edit</text>
+<rect class="box-hi" x="664" y="251" width="144" height="28" rx="5"/>
+<text class="accent mono-sm" x="736" y="269" text-anchor="middle">Automated gate</text>
+<rect class="card-hi" x="46" y="308" width="778" height="58" rx="6"/>
+<circle class="pill-hi" cx="36" cy="337" r="10.5"/><text class="step-num" x="36" y="341" text-anchor="middle">4</text>
+<text class="accent hdr" x="62" y="332">OS sandboxes, IAM, and branch protection</text>
+<text class="muted node-s" x="62" y="352">Block destructive shell commands, network exfiltration, force-push</text>
+<rect class="box-hi" x="664" y="323" width="144" height="28" rx="5"/>
+<text class="accent mono-sm" x="736" y="341" text-anchor="middle">Hard boundary</text>
+</svg>

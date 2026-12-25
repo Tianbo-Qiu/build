@@ -654,3 +654,8 @@ def = 'A vulnerability in which a privileged intermediary, such as an MCP server
 name = 'OpenAI-compatible API'
 note = '/ai/llm/openai-compatible-apis'
 def = 'An HTTP inference interface that implements OpenAI wire conventions (most commonly POST /v1/chat/completions, GET /v1/models, Bearer auth, and SSE streaming) so one client can target different cloud providers, routers, or local servers by changing base_url, api_key, and model.'
+
+[agents-md]
+name = 'AGENTS.md'
+note = '/ai/agentic/agents-md'
+def = 'An open plain-Markdown convention (governed under the Agentic AI Foundation) for placing persistent, hierarchical repository instructions—build commands, gotchas, and boundaries—that coding agents load automatically.'
