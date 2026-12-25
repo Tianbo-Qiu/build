@@ -649,3 +649,8 @@ def = 'An attack that hides malicious instructions inside an MCP tool descriptio
 name = 'confused deputy'
 note = '/ai/agentic/mcp'
 def = 'A vulnerability in which a privileged intermediary, such as an MCP server holding broad API credentials, is tricked into misusing its authority on behalf of a lower-privileged or prompt-injected caller.'
+
+[openai-compatible-api]
+name = 'OpenAI-compatible API'
+note = '/ai/llm/openai-compatible-apis'
+def = 'An HTTP inference interface that implements OpenAI wire conventions (most commonly POST /v1/chat/completions, GET /v1/models, Bearer auth, and SSE streaming) so one client can target different cloud providers, routers, or local servers by changing base_url, api_key, and model.'

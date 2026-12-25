@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 444" width="860" height="444" role="img" aria-label="Side-by-side comparison of Chat Completions (POST /v1/chat/completions) and Responses API / Open Responses (POST /v1/responses). Chat Completions uses a stateless messages array, flat choices output with non-standard reasoning extensions, unnamed SSE chunks ending in data [DONE], and universal ecosystem support. Responses uses typed input and output items with optional previous_response_id state, first-class reasoning items, named semantic SSE events such as response.output_text.delta and response.completed, and growing open-source adoption via Open Responses.">
+<style>
+.ink{fill:#222} .muted{fill:#666} .accent{fill:#0645ad}
+.paper{fill:#fff} .band{fill:#f7f7f7} .band-hi{fill:#f2f6fc}
+.band-box{fill:#f7f7f7;stroke:#ccc;stroke-width:1}
+.band-hi-box{fill:#f2f6fc;stroke:#0645ad;stroke-width:1.2}
+.band-hi-dash{fill:#f2f6fc;stroke:#0645ad;stroke-width:1.1;stroke-dasharray:4 3}
+.panel{fill:#f6f6f6;stroke:#ccc;stroke-width:1.3}
+.panel-hi{fill:#f2f6fc;stroke:#0645ad;stroke-width:1.5}
+.card{fill:#fff;stroke:#bbb;stroke-width:1.3}
+.card-hi{fill:#fff;stroke:#0645ad;stroke-width:1.7}
+.card-dash{fill:#fff;stroke:#999;stroke-width:1.2;stroke-dasharray:5 4}
+.box-hi{fill:#dce8fb;stroke:#0645ad;stroke-width:1.3}
+.pill-hi{fill:#0645ad} .pill-sub{fill:#eee;stroke:#bbb;stroke-width:1.1}
+.line{fill:none;stroke:#666;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.line-hi{fill:none;stroke:#0645ad;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.line-dash{fill:none;stroke:#0645ad;stroke-width:1.6;stroke-dasharray:5 4;stroke-linecap:round}
+.wall{fill:none;stroke:#999;stroke-width:1.3;stroke-dasharray:6 4}
+.arrow{fill:#666} .arrow-hi{fill:#0645ad}
+text{font-family:"Libre Franklin",-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:14px}
+.title{font-size:19.5px;font-weight:600}
+.subtitle{font-size:13.5px}
+.sec{font-size:11.5px;font-weight:600;letter-spacing:0.05em}
+.hdr{font-size:14.5px;font-weight:600}
+.node-t{font-size:13.5px;font-weight:600}
+.node-s{font-size:12px}
+.mono{font-family:"JetBrains Mono",Menlo,Consolas,monospace;font-size:11.4px}
+.mono-sm{font-family:"JetBrains Mono",Menlo,Consolas,monospace;font-size:10.5px}
+.step-num{font-family:"JetBrains Mono",Menlo,Consolas,monospace;font-size:11.5px;font-weight:700;fill:#fff}
+@media (prefers-color-scheme: dark){
+  .ink{fill:#ddd} .muted{fill:#aaa} .accent{fill:#8ab4f8}
+  .paper{fill:#111} .band{fill:#181818} .band-hi{fill:#151d2b}
+  .band-box{fill:#181818;stroke:#444}
+  .band-hi-box{fill:#151d2b;stroke:#8ab4f8}
+  .band-hi-dash{fill:#151d2b;stroke:#8ab4f8}
+  .panel{fill:#1a1a1a;stroke:#444}
+  .panel-hi{fill:#151d2b;stroke:#8ab4f8}
+  .card{fill:#161616;stroke:#555} .card-hi{fill:#161616;stroke:#8ab4f8}
+  .card-dash{fill:#161616;stroke:#666}
+  .box-hi{fill:#1a2b49;stroke:#8ab4f8}
+  .pill-hi{fill:#8ab4f8} .pill-sub{fill:#222;stroke:#555}
+  .line{stroke:#aaa} .line-hi{stroke:#8ab4f8} .line-dash{stroke:#8ab4f8}
+  .wall{stroke:#555}
+  .arrow{fill:#aaa} .arrow-hi{fill:#8ab4f8}
+  .step-num{fill:#111}
+}
+</style>
+<rect class="paper" x="0" y="0" width="860" height="444"/>
+<text class="ink title" x="20" y="32">Two contracts: Chat Completions vs. Responses API</text>
+<text class="muted subtitle" x="20" y="54">Chat Completions is the common baseline; /v1/responses standardizes typed items and reasoning.</text>
+<rect class="panel" x="20" y="72" width="400" height="354" rx="8"/>
+<text class="ink hdr" x="34" y="98">Chat Completions</text>
+<text class="muted mono-sm" x="406" y="98" text-anchor="end">POST /v1/chat/completions</text>
+<rect class="card" x="34" y="114" width="372" height="68" rx="6"/>
+<text class="ink node-t" x="46" y="134">Input: stateless messages[] array</text>
+<text class="muted node-s" x="46" y="153">Client resends full transcript every turn:</text>
+<text class="muted mono-sm" x="46" y="170">[{role:&quot;system&quot;}, {role:&quot;user&quot;}, {role:&quot;tool&quot;}]</text>
+<rect class="card" x="34" y="194" width="372" height="68" rx="6"/>
+<text class="ink node-t" x="46" y="214">Output: choices[0].message</text>
+<text class="muted node-s" x="46" y="233">Flat text + tool_calls[]; reasoning traces sit in</text>
+<text class="muted node-s" x="46" y="250">non-standard reasoning_content or reasoning fields</text>
+<rect class="card" x="34" y="274" width="372" height="68" rx="6"/>
+<text class="ink node-t" x="46" y="294">Streaming: unnamed SSE data chunks</text>
+<text class="muted node-s" x="46" y="313">Every event is chat.completion.chunk;</text>
+<text class="muted mono-sm" x="46" y="330">ends with literal data: [DONE] sentinel</text>
+<rect class="card" x="34" y="354" width="372" height="58" rx="6"/>
+<text class="ink node-t" x="46" y="374">Ecosystem role</text>
+<text class="muted node-s" x="46" y="393">Universal baseline across cloud compat layers,</text>
+<text class="muted node-s" x="46" y="406">routers, vLLM, Ollama, llama.cpp, and oMLX</text>
+<rect class="panel-hi" x="440" y="72" width="400" height="354" rx="8"/>
+<text class="accent hdr" x="454" y="98">Responses / Open Responses</text>
+<text class="accent mono-sm" x="826" y="98" text-anchor="end">POST /v1/responses</text>
+<rect class="card-hi" x="454" y="114" width="372" height="68" rx="6"/>
+<text class="accent node-t" x="466" y="134">Input: typed items (+ optional state)</text>
+<text class="muted node-s" x="466" y="153">Accepts instructions + typed input items, or</text>
+<text class="ink mono-sm" x="466" y="170">previous_response_id for server-side history</text>
+<rect class="card-hi" x="454" y="194" width="372" height="68" rx="6"/>
+<text class="accent node-t" x="466" y="214">Output: typed output[] items</text>
+<text class="muted node-s" x="466" y="233">First-class items for text, tool calls, and</text>
+<text class="muted node-s" x="466" y="250">reasoning blocks (summary or encrypted)</text>
+<rect class="card-hi" x="454" y="274" width="372" height="68" rx="6"/>
+<text class="accent node-t" x="466" y="294">Streaming: named semantic SSE events</text>
+<text class="muted node-s" x="466" y="313">Uses explicit SSE event: names:</text>
+<text class="ink mono-sm" x="466" y="330">response.output_text.delta · response.completed</text>
+<rect class="card-hi" x="454" y="354" width="372" height="58" rx="6"/>
+<text class="accent node-t" x="466" y="374">Ecosystem role</text>
+<text class="muted node-s" x="466" y="393">OpenAI default; openresponses.org brings a</text>
+<text class="muted node-s" x="466" y="406">shared schema to Hugging Face, vLLM, and Ollama</text>
+</svg>

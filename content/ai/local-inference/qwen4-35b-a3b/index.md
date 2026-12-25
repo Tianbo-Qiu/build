@@ -90,7 +90,7 @@ The {{< term context-window "context window" >}} is capped at 65,536 tokens (~45
 
 ## Wiring OpenCode to oMLX
 
-oMLX exposes an OpenAI-compatible API at `http://127.0.0.1:8000/v1`, authenticated with the API key in `~/.omlx/settings.json`. Adding an `omlx` provider to `~/.config/opencode/opencode.json` (with `chmod 600`) points OpenCode at the local model:
+oMLX exposes an {{< term openai-compatible-api "OpenAI-compatible API" >}} at `http://127.0.0.1:8000/v1`, authenticated with the API key in `~/.omlx/settings.json`. Adding an `omlx` provider to `~/.config/opencode/opencode.json` (with `chmod 600`) points OpenCode at the local model:
 
 ```json
 {
