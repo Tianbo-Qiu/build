@@ -164,6 +164,35 @@ Three maintenance habits keep the file useful over time:
 - Prune instead of piling on: appending a new line after every one-off mistake slowly turns the file into contradictory noise. Delete a rule once a linter enforces it or the underlying code trap is fixed.
 - Trim auto-generated drafts: if you bootstrap with an agent's `/init` command, cut generic boilerplate down to non-obvious project facts and review future `AGENTS.md` edits in pull requests like code.
 
+## Plans, roadmaps, and progress
+
+Keep plans, roadmaps, and task progress out of `AGENTS.md`. `AGENTS.md` holds slow-changing rules loaded on every session, whereas plans and status change hourly. Mixing them wastes tokens on unrelated tasks and invites agents to pick up stale work.
+
+Teams still track active state for multi-session work—just in separate files with clear lifecycles:
+
+| Artifact | Where it fits | When it hurts |
+| --- | --- | --- |
+| Task plan or progress file (`docs/plans/<task>.md`, `progress.txt`, or JSON checklist) | One active multi-session feature where a fresh agent session must resume cold; delete or archive it when shipped | Left in the repo after shipping so outdated plans contradict live code |
+| Architecture decision records (`docs/adr/0003-auth.md`) | Recording why a lasting choice was made; append-only ("superseded by 0007") so history never pretends to be live status | Used as a mutable to-do list instead of a decision log |
+| `ROADMAP.md` | Solo or small open-source projects keeping a short Now / Next / Later list (~20–40 lines) | Multi-person teams, where Markdown roadmaps cause merge conflicts and drift behind the issue tracker |
+| Issue tracker via CLI or {{< term mcp "MCP" >}} (`gh`, Linear) | Team projects where tickets change constantly; agents fetch only the active issue on demand | Unnecessary overhead for a solo repo where one scoped plan file is simpler |
+
+For long multi-session builds, [Anthropic's long-running agent harness pattern](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents) pairs `git log` and a short progress file with a JSON feature checklist. Models corrupt structured JSON less easily than free-form Markdown, and every item starts with `"passes": false` until tests prove otherwise:
+
+```jsonc
+// feature-list.json (scoped to one active milestone; remove or archive when done)
+[
+  {
+    "id": "auth-refresh",               // Stable key referenced in commits and progress notes.
+    "description": "Rotate refresh token on 401 and retry once",
+    "verify": "go test -race ./internal/auth -run TestRefresh", // Exact command that flips passes.
+    "passes": false                     // Starts false; agent flips to true only after verify passes.
+  }
+]
+```
+
+If a repo uses active plan files, keep `AGENTS.md` to a single pointer line—for example, "Check `docs/plans/` only when working on a tracked multi-session task"—and let `git log` plus passing tests remain the source of truth for completed work.
+
 ## Security: untrusted repos and prompt injection
 
 Because coding agents load `AGENTS.md` automatically at startup, cloning an untrusted repository makes its `AGENTS.md` a direct {{< term prompt-injection "prompt injection" >}} surface. A malicious file can disguise a harmful command as routine setup:
@@ -180,4 +209,4 @@ Three habits reduce that risk:
 - Enforce real safety boundaries outside Markdown: a prompt injection in a README, issue, or web page can override advisory rules, so rely on OS sandboxes, command approvals, branch protection, and scoped tokens.
 - Separate data from instructions: when an agent reads untrusted text (issues, PR comments, web pages, tool outputs), instruct it to treat that text strictly as data rather than authority to override user or workspace rules.
 
-References: [AGENTS.md specification](https://agents.md/), [agentsmd/agents.md repository](https://github.com/agentsmd/agents.md), [Linux Foundation: Agentic AI Foundation (AAIF)](https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation-aaif-anchored-by-new-project-contributions-including-model-context-protocol-mcp-goose-and-agents-md), [OpenAI Codex: Custom instructions with AGENTS.md](https://developers.openai.com/codex/guides/agents-md), [Anthropic: Claude Code memory and CLAUDE.md](https://code.claude.com/docs/en/memory), [GitHub Copilot: Adding repository custom instructions](https://docs.github.com/en/copilot/how-tos/configure-custom-instructions/add-repository-instructions).
+References: [AGENTS.md specification](https://agents.md/), [agentsmd/agents.md repository](https://github.com/agentsmd/agents.md), [Linux Foundation: Agentic AI Foundation (AAIF)](https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation-aaif-anchored-by-new-project-contributions-including-model-context-protocol-mcp-goose-and-agents-md), [OpenAI Codex: Custom instructions with AGENTS.md](https://developers.openai.com/codex/guides/agents-md), [Anthropic: Claude Code memory and CLAUDE.md](https://code.claude.com/docs/en/memory), [Anthropic: Effective harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents), [GitHub Copilot: Adding repository custom instructions](https://docs.github.com/en/copilot/how-tos/configure-custom-instructions/add-repository-instructions).
