@@ -88,6 +88,12 @@ desc = 'LLM architectures, training, and open-weight releases (Ahead of AI).'
 
 # --- Papers ---
 
+[acm-dl]
+name = 'ACM Digital Library'
+section = 'papers'
+url = 'https://dl.acm.org'
+desc = 'Full-text archive of ACM computing journals, magazines, and conference proceedings.'
+
 [hf-trending-papers]
 name = 'Hugging Face Trending Papers'
 section = 'papers'
