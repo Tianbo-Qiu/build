@@ -22,6 +22,12 @@ desc = 'Blind pairwise human votes across text, code, vision, image, video, and 
 note = '/ai/llm/overview'
 top = true
 
+[code-review-bench]
+name = 'Code Review Bench'
+section = 'leaderboards'
+url = 'https://codereview.withmartian.com'
+desc = 'Open-source benchmark by Martian comparing AI code review tools on bug detection (precision, recall, F1) and developer adoption.'
+
 [openrouter-rankings]
 name = 'OpenRouter Rankings'
 section = 'leaderboards'

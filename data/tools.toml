@@ -46,6 +46,13 @@ desc = 'A cloud network and developer platform for DNS, CDN caching, DDoS mitiga
 site = 'https://www.cloudflare.com'
 docs = 'https://developers.cloudflare.com'
 
+[coderabbit]
+name = 'CodeRabbit'
+category = 'Code review'
+desc = 'An AI code review tool that summarizes and reviews pull requests, flags bugs and security issues, and runs in Git platforms, IDEs, and a CLI.'
+site = 'https://www.coderabbit.ai'
+docs = 'https://docs.coderabbit.ai'
+
 [d2]
 name = 'D2'
 org = 'Terrastruct'
@@ -158,6 +165,16 @@ site = 'https://opencode.ai'
 docs = 'https://opencode.ai/docs/'
 source = 'https://github.com/anomalyco/opencode'
 note = '/ai/local-inference/qwen4-35b-a3b'
+
+[opencodereview]
+name = 'Open Code Review'
+org = 'Alibaba'
+org_url = 'https://www.alibabagroup.com'
+category = 'Code review'
+desc = 'An open-source AI code review CLI that combines deterministic pipelines with a tool-using LLM agent to review Git diffs, pull requests, and whole files across configurable model providers.'
+site = 'https://open-codereview.ai'
+docs = 'https://open-codereview.ai/docs'
+source = 'https://github.com/alibaba/open-code-review'
 
 [pagefind]
 name = 'Pagefind'
